@@ -14,7 +14,15 @@ benchmarks, which Emu68's older binary lacks.
 
 Each bar is the 68040's time divided by the emulator's, so longer bars are
 faster. The axis is logarithmic: the emulators are up to two orders of
-magnitude apart.
+magnitude apart. The 68040 column and the volamos one run as below, the
+other emulators as [How the emulators were run](#how-the-emulators-were-run)
+describes:
+
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+volamos --jit --cpu 68040 --stack 65536 -- benchwork REPEAT 3 MINTIME 1000
+```
 
 ![Speed of each benchmark relative to a 25 MHz 68040](emulators-040.svg)
 
@@ -94,7 +102,7 @@ appeared about twice as fast as they do here.
 
 - vamos[^vamos], which emulates the CPU with Musashi: `vamos --cpu 68040
   -m 8192 -s 64`.
-- volamos 0.23.0[^volamos]: `volamos --jit --cpu 68040 --stack 65536`.
+- volamos 0.23.0[^volamos], as above.
 - Amiberry[^amiberry]: an A4000 with a 68040 and its FPU, 32 MB of fast
   memory, no MMU and `cpu_speed=max`, the JIT with its FPU and a 16 MB
   translation cache, and no sound.

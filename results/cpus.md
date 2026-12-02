@@ -18,6 +18,13 @@ runs on any 68020 or later with an FPU.
 68040. Up to rc18 they were calls to `__muldi3`; rc19 inlines them
 (AmigaPorts/gcc#112).
 
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc release-binaries
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork-000 REPEAT 1
+```
+
+`benchwork-020`, `benchwork-020-060fp` and `benchwork-040` run the same way.
+
 | benchmark | 68000 | 68020 | 68020-60-FP | 68040-FP |
 |---|---:|---:|---:|---:|
 | dhrystone | 462 | 440 (-4.85%) | 432 (-6.58%) | 433 (-6.23%) |
@@ -52,8 +59,12 @@ runs on any 68020 or later with an FPU.
 
 There is no point in building with `-m68060`: it generates practically
 the same code as `-m68020-60`, which also runs on every other 68020+. Emulated 50 MHz 68060 with its
-caches modeled[^cache], built by rc27[^rc27] with
-`volamos --clock-mhz 50 --cpu 68060 --fpu --cache --fpsp-emulate`:
+caches modeled[^cache], built by rc27[^rc27] with each column's flags:
+
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68020-60 -m68881" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 50 --cpu 68060 --fpu --cache --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+```
 
 | benchmark | -m68020-60 -m68881 | -m68060 -m68881 |
 |---|---:|---:|

@@ -21,15 +21,22 @@
 ### Timing
 
 Every number is the fastest repetition of a benchmark, in milliseconds,
-under [volamos](https://github.com/sidick/volamos) 0.13.0 with `--clock-mhz`:
+under [volamos](https://github.com/sidick/volamos) 0.24 with `--clock-mhz`:
 the emulated time is derived from the CPU's cycle count, so all repetitions
-of a run time the same and host load changes nothing. Unless a page says
-otherwise, the CPU is a 25 MHz 68040:
+of a run time the same and host load changes nothing. Each page shows how
+its builds were made and run, above its chart or table, for example:
 
-    volamos --clock-mhz 25 --cpu 68040 --fpu <binary> REPEAT 1
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+```
 
-volamos has no bus wait states and runs native library calls in zero
-cycles, so absolute times are lower than on hardware; the comparisons
+`<toolchain>` is the compiler's installation, and `<Libs>` a directory with
+the 68k code of the four mathieee libraries, so that the soft-float builds
+pay for their floating point (see [Raw data](#raw-data)).
+
+volamos has no bus wait states and runs the other native library calls in
+zero cycles, so absolute times are lower than on hardware; the comparisons
 between builds are what these pages are for.
 
 ### What is timed

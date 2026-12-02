@@ -10,7 +10,13 @@ its 256-byte instruction cache modeled[^cache].
 ## Speed relative to -O2
 
 Each bar is `-O2`'s time divided by the build's, so longer is faster;
-`-O2` itself is the line at 1.0.
+`-O2` itself is the line at 1.0. The other builds replace `-O2` with
+`-Os`, `-O3` or `-O2 -flto`.
+
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68030 -m68881" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 25 --cpu 68030 --fpu --cache --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+```
 
 ![Speed of each benchmark relative to -O2](opt-levels-030.svg)
 

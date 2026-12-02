@@ -20,6 +20,11 @@ so equal slopes are equal percentage changes.
 
 ### 68040 (FPU)
 
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+```
+
 ![Time of each application workload in the 16.2 releases from rc5 to rc27, in ms](gcc-releases-040.svg)
 
 ### 68000 (soft-float)
@@ -28,6 +33,11 @@ On a 68000, benchwork-000 is 16% faster today than with 16.2-rc5, 13% of
 it from rc27: x25519 takes 65% less time, chacha20poly1305 51%, scene-2d
 39%, and ftgrays and json-print 17% to 18%. png-decode has been 11% faster
 since rc14, and png-encode is also 11% faster, half of that from rc24.
+
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68000" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 7.09 --cpu 68000 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+```
 
 ![Time of each application workload in the 16.2 releases on a 68000, in seconds](gcc-releases-000.svg)
 
@@ -39,7 +49,8 @@ geomean, so that their large swings do not hide the application workloads.
 ### 68040 (FPU)
 
 The inline block copies of rc14 and the `memmove()` of rc18's newlib made
-memcpy-small and memmove-large three times faster.
+memcpy-small and memmove-large three times faster. The same runs as the
+[application workloads](#68040-fpu) on the 68040.
 
 ![Time of each memory benchmark in the 16.2 releases from rc5 to rc27, in ms](gcc-releases-memory-040.svg)
 
@@ -47,7 +58,8 @@ memcpy-small and memmove-large three times faster.
 
 The memory group takes 17% less time than with rc5. Since rc18 and rc19,
 memmove-large takes 60% less time; since rc14, memcpy-small takes 23% less
-and Dhrystone 9% less, but memcpy-large takes 26% more.
+and Dhrystone 9% less, but memcpy-large takes 26% more. The same runs as
+the [application workloads](#68000-soft-float) on the 68000.
 
 ![Time of each memory benchmark in the 16.2 releases on a 68000, in seconds](gcc-releases-memory-000.svg)
 

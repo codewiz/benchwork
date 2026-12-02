@@ -12,6 +12,14 @@ its runtime.
 ## Speed relative to gcc 6.5.0b
 
 Each bar is gcc 6.5.0b's time divided by the compiler's, so longer is faster.
+gcc builds and runs as below; vbcc and SAS/C build `benchwork-040` with
+`make vbcc-release` and `make sasc-release` (see
+[Building](../README.md#building)), and run the same way.
+
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+```
 
 ![Speed of each benchmark relative to gcc 6.5.0b](compilers-040.svg)
 

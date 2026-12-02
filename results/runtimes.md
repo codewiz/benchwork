@@ -30,7 +30,17 @@ less time with libnix and 3% less with clib2. Every other benchmark is
 within 3% of newlib.
 
 Each bar is newlib's time divided by the runtime's, so longer is faster;
-newlib is the line at 1.0.
+newlib is the line at 1.0. Each runtime is built with its `-mcrt`, and run
+from an AmigaDOS shell on the emulated A4000[^amiberry]:
+
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68020-60 -m68881 -mcrt=nix20" OPT="-O2 -fomit-frame-pointer"
+```
+
+```
+stack 65536
+benchwork REPEAT 3 MINTIME 1000
+```
 
 ![Speed of each benchmark relative to newlib](runtimes-040.svg)
 
@@ -77,6 +87,13 @@ rc21 to rc27, each time in ms with its change from the release before:
 - ixemul (`-mcrt=ixemul`) cannot build Benchwork in any of them: libpng
   finds no `ptrdiff_t` in its headers, and the NFS3 kernels' C++ headers
   clash with them.
+
+Built as above with each release, and run with:
+
+```
+stack 65536
+benchwork REPEAT 3 MINTIME 1000 json-parse json-print
+```
 
 | json-parse | rc21 | rc22 | rc23 | rc24 | rc25 | rc26 | rc27 |
 |---|---:|---:|---:|---:|---:|---:|---:|

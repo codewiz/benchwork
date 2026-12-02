@@ -5,7 +5,7 @@ measured.
 
 benchwork-040 built with m68k-amigaos-gcc 16.2-rc27[^rc27] and
 `-O2 -fomit-frame-pointer -m68040 -m68881`, with and without
-`-mregparm`[^regparm], on the 68040[^volamos].
+`-mregparm`[^regparm], on the 68040.
 
 Passing arguments in registers makes the code 3% smaller and Benchwork 0.7%
 faster: call-heavy code gains most (Dhrystone 10%, LHa 2 to 3%, sha512 2%,
@@ -15,7 +15,14 @@ puts a third integer or pointer argument on the stack instead of in a
 register of the other kind.
 
 Each bar is the stack-argument build's time divided by the build's, so
-longer is faster; stack arguments are the line at 1.0.
+longer is faster; stack arguments are the line at 1.0. The other builds
+add `-mregparm=2`, `-mregparm=4` or `-msasregparm` to `OPT`, and each runs
+twice:
+
+```shell
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 2
+```
 
 ![Speed of each benchmark relative to stack arguments](regparm-040.svg)
 
@@ -49,10 +56,6 @@ longer is faster; stack arguments are the line at 1.0.
 | **GEOMEAN** | **640** | **636 (-0.73%)** | **636 (-0.78%)** | **636 (-0.76%)** |
 | **CODE SIZE** | 443960 | 431492 (-2.81%) | 429952 (-3.16%) | 432196 (-2.65%) |
 
-[^volamos]: `volamos --clock-mhz 25 --cpu 68040 --fpu <binary> REPEAT 2`,
-    each repetition looping for at least a second (`MINTIME`'s default).
-    The emulated time is derived from the CPU's cycle count at 25 MHz;
-    native library calls cost no cycles.
 [^rc27]: `m68k-amigaos-gcc (AmigaDev 16.2-rc27) 16.2.1b 20261010182711`,
     with its default newlib runtime.
 [^regparm]: The whole program is built with `-mregparm`; newlib, which
