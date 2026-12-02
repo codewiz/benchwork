@@ -129,10 +129,10 @@ sizes runtimes-{newlib,nix20,clib2} >>"$T/runtimes.md"
 # The JSON benchmarks across releases, a table each. The clib2 of rc21 and
 # rc22 hangs before printing anything, so there is no file for it.
 for b in json-parse json-print; do
-    tools/results-releases-table.py --releases rc21,rc22,rc23,rc24,rc25,rc26 --bench "$b" \
-        "newlib=$(printf "$C/json-rc%s-newlib.txt," 21 22 23 24 25 26 | sed 's/,$//')" \
-        "libnix=$(printf "$C/json-rc%s-nix20.txt," 21 22 23 24 25 26 | sed 's/,$//')" \
-        "clib2=hangs,hangs,$(printf "$C/json-rc%s-clib2.txt," 23 24 25 26 | sed 's/,$//')" \
+    tools/results-releases-table.py --releases rc21,rc22,rc23,rc24,rc25,rc26,rc27 --bench "$b" \
+        "newlib=$(printf "$C/json-rc%s-newlib.txt," 21 22 23 24 25 26 27 | sed 's/,$//')" \
+        "libnix=$(printf "$C/json-rc%s-nix20.txt," 21 22 23 24 25 26 27 | sed 's/,$//')" \
+        "clib2=hangs,hangs,$(printf "$C/json-rc%s-clib2.txt," 23 24 25 26 27 | sed 's/,$//')" \
         >"$T/runtimes-$b.md"
 done
 tools/results-splice.py results/runtimes.md "$T/runtimes.md" \
