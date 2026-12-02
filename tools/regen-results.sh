@@ -101,7 +101,7 @@ SC=${SC:-sc-volamos}
 tc=$TOOLCHAINS/m68k-amigaos-gcc
 rc18=$tc-16.2-rc18
 rc20=$tc-16.2-rc20
-rc26=$tc-16.2-rc26
+rc27=$tc-16.2-rc27
 vbcc_tc=${VBCC_TOOLCHAIN:-$rc20}
 run=(tools/bench-run.sh --results-dir "$results")
 
@@ -115,14 +115,14 @@ v060=(--clock-mhz 50 --cpu 68060 --fpu --cache --fpsp-emulate "${libs[@]}")
 
 # gcc 6.5 and the 16.2 releases the compilers page compares it with.
 "${run[@]}" "$tc-6.5" gcc-6.5.0b-O2-040 "-m68040 -m68881" "$o2" "${v040[@]}"
-for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 25 26; do
+for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 25 26 27; do
     "${run[@]}" "$tc-16.2-rc$rc" "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" "$o2" \
         "${v040[@]}"
 done
 
 # Every 16.2 release for the releases page, in a directory of its own: these
 # include the JSON benchmarks, which the pages above have no other column for.
-for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26; do
+for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27; do
     tools/bench-run.sh --results-dir "$results/releases" "$tc-16.2-rc$rc" \
         "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" "$o2" "${v040[@]}"
 done
@@ -130,7 +130,7 @@ done
 # The same on the 68000, soft float: the code that has no 32-bit multiply
 # or divide, nor an FPU.
 v000=(--clock-mhz 7.09 --cpu 68000 "${libs[@]}")
-for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26; do
+for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27; do
     tools/bench-run.sh --results-dir "$results/releases" "$tc-16.2-rc$rc" \
         "gcc-16.2-rc$rc-000-O2-000" -m68000 "$o2" "${v000[@]}"
 done
@@ -141,29 +141,29 @@ if [ -n "$odfs" ] && [ -n "$p96cts" ]; then
         --p96cts "$p96cts"
 fi
 
-# rc26's release binaries on the 68040.
-"${run[@]}" "$rc26" gcc-16.2-rc26-000-040 -m68000 "$o2" "${v040[@]}"
-"${run[@]}" "$rc26" gcc-16.2-rc26-020-040 -m68020 "$o2" "${v040[@]}"
-"${run[@]}" "$rc26" gcc-16.2-rc26-020fp-040 "-m68020-60 -m68881" "$o2" "${v040[@]}"
+# rc27's release binaries on the 68040.
+"${run[@]}" "$rc27" gcc-16.2-rc27-000-040 -m68000 "$o2" "${v040[@]}"
+"${run[@]}" "$rc27" gcc-16.2-rc27-020-040 -m68020 "$o2" "${v040[@]}"
+"${run[@]}" "$rc27" gcc-16.2-rc27-020fp-040 "-m68020-60 -m68881" "$o2" "${v040[@]}"
 
 # Optimization levels, on a 68030 with its instruction cache.
 for opt in O2 Os O3; do
-    "${run[@]}" "$rc26" "gcc-16.2-rc26-030-$opt-030-cache" "-m68030 -m68881" \
+    "${run[@]}" "$rc27" "gcc-16.2-rc27-030-$opt-030-cache" "-m68030 -m68881" \
         "-$opt -fomit-frame-pointer" "${v030[@]}"
 done
-"${run[@]}" "$rc26" gcc-16.2-rc26-030-O2-lto-030-cache "-m68030 -m68881" \
+"${run[@]}" "$rc27" gcc-16.2-rc27-030-O2-lto-030-cache "-m68030 -m68881" \
     "$o2 -flto" "${v030[@]}"
 
 # The 68060.
-"${run[@]}" "$rc26" gcc-16.2-rc26-020fp-060-cache "-m68020-60 -m68881" "$o2" \
+"${run[@]}" "$rc27" gcc-16.2-rc27-020fp-060-cache "-m68020-60 -m68881" "$o2" \
     "${v060[@]}"
-"${run[@]}" "$rc26" gcc-16.2-rc26-060fp-060-cache "-m68060 -m68881" "$o2" \
+"${run[@]}" "$rc27" gcc-16.2-rc27-060fp-060-cache "-m68060 -m68881" "$o2" \
     "${v060[@]}"
 
 # Register arguments, two repetitions.
 for v in base: regparm2:-mregparm=2 regparm4:-mregparm=4 \
     sasregparm:-msasregparm; do
-    "${run[@]}" --repeat 2 "$rc26" "gcc-16.2-rc26-${v%%:*}-040" \
+    "${run[@]}" --repeat 2 "$rc27" "gcc-16.2-rc27-${v%%:*}-040" \
         "-m68040 -m68881" "$o2 ${v#*:}" "${v040[@]}"
 done
 

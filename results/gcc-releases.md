@@ -20,13 +20,14 @@ so equal slopes are equal percentage changes.
 
 ### 68040 (FPU)
 
-![Time of each application workload in the 16.2 releases from rc5 to rc26, in ms](gcc-releases-040.svg)
+![Time of each application workload in the 16.2 releases from rc5 to rc27, in ms](gcc-releases-040.svg)
 
 ### 68000 (soft-float)
 
-On a 68000, benchwork-000 is 3.1% faster today than with 16.2-rc5.
-png-decode has been 11% faster since rc14, and png-encode is also 11%
-faster, half of that from rc24.
+On a 68000, benchwork-000 is 16% faster today than with 16.2-rc5, 13% of
+it from rc27: x25519 takes 65% less time, chacha20poly1305 51%, scene-2d
+39%, and ftgrays and json-print 17% to 18%. png-decode has been 11% faster
+since rc14, and png-encode is also 11% faster, half of that from rc24.
 
 ![Time of each application workload in the 16.2 releases on a 68000, in seconds](gcc-releases-000.svg)
 
@@ -40,7 +41,7 @@ geomean, so that their large swings do not hide the application workloads.
 The inline block copies of rc14 and the `memmove()` of rc18's newlib made
 memcpy-small and memmove-large three times faster.
 
-![Time of each memory benchmark in the 16.2 releases from rc5 to rc26, in ms](gcc-releases-memory-040.svg)
+![Time of each memory benchmark in the 16.2 releases from rc5 to rc27, in ms](gcc-releases-memory-040.svg)
 
 ### 68000 (soft-float)
 
@@ -57,7 +58,7 @@ for a few programs and objects, each built the same way in every release.
 
 ### Benchwork and other programs
 
-![Code size of each program and object in the 16.2 releases from rc5 to rc26, in bytes](gcc-releases-size-040.svg)
+![Code size of each program and object in the 16.2 releases from rc5 to rc27, in bytes](gcc-releases-size-040.svg)
 
 - **benchwork-040**: [Benchwork](../README.md) built with
   `-O2 -fomit-frame-pointer -m68040 -m68881` and linked with newlib. At
@@ -65,9 +66,9 @@ for a few programs and objects, each built the same way in every release.
   code and the rest is newlib. 41 KB of the reduction came with rc22, which
   dropped newlib's multibyte and locale code.
 - **benchwork-000**: the same program built for the 68000 with `-m68000`
-  and soft float. It is 17% smaller than with rc5, although rc14 made it
-  3.8% larger, against 0.6% for benchwork-040. The newlib startup code of
-  rc25 removed 4 KB.
+  and soft float. It is 15% smaller than with rc5, although rc14 made it
+  3.8% larger, against 0.6% for benchwork-040, and rc27 3.3%, with its
+  64-bit products inline. The newlib startup code of rc25 removed 4 KB.
 - **objects**: the sum of benchwork-040's own objects, without the libraries
   they link against, so that only the compiler's output for Benchwork's
   sources counts. They are 9.4% smaller than with rc5, mostly from rc11 and
@@ -85,8 +86,8 @@ for a few programs and objects, each built the same way in every release.
 - **ODFileSystem**: the [CD-ROM filesystem](https://github.com/reinauer/ODFileSystem)
   handler at v1.0.0-beta3, built with `make amiga AMIGA_OPT=-Os`, which
   optimizes its normal build for size, as its ROM build is by default. It is
-  4.8% smaller: 2.8% from rc23, which improved `-Os`, and
-  1.5% from rc24 and rc25; rc26 added 0.4% back.
+  5.5% smaller: 2.8% from rc23, which improved `-Os`, 1.5% from rc24 and
+  rc25, and 0.7% from rc27; rc26 added 0.4% back.
 - **p96cts**: the [Picasso96 test suite](https://github.com/codewiz/p96cts)
   at v1.0.1, built with its own `-O3 -m68020-60` and libnix. rc5 cannot
   build it, because it has no libpng for libnix. It is 8% smaller than with
@@ -95,10 +96,12 @@ for a few programs and objects, each built the same way in every release.
 
 ### 68000 (soft-float)
 
-The same Benchwork objects built for the 68000 with `-m68000` are 8.2%
+The same Benchwork objects built for the 68000 with `-m68000` are 4.8%
 smaller than with rc5. rc14 made them 5% larger (cJSON.o 10%,
 curve25519.o 4.6%), against 1% for the 68040 build, and rc26 reduced
-curve25519.o by 3.4%.
+curve25519.o by 3.4%. rc27 makes them 3.7% larger, almost all of it
+curve25519.o, 21% larger with its 64-bit products inline, which makes x25519
+2.7 times as fast.
 
 ![Code size of Benchwork and its objects built for the 68000 in the 16.2 releases, in bytes](gcc-releases-size-000.svg)
 
@@ -140,6 +143,13 @@ On the 68040 unless otherwise noted:
   its 64-bit halves move through address registers. wipeout-tris is 1.9%
   faster, and png-encode, nfs3-clip and json-print 2% to 3% slower. The
   geomean is unchanged.
+- rc27: on the 68000, a division or remainder by a constant multiplies by
+  its reciprocal, and a 64-bit product is inline, instead of a call
+  (AmigaPorts/gcc#260); libgcc has the soft-float compares, in assembly, and
+  newlib takes them and the float conversions from it (AmigaPorts/gcc#262).
+  On the 68000, benchwork-000 is 13% faster and 3.3% larger: x25519 64%
+  faster, chacha20poly1305 50%, scene-2d 38%, ftgrays 16% and json-print
+  12%. On the 68040 the geomean is unchanged.
 
 [^releases]: The released x86_64 Linux tarballs, with their default newlib
     runtime.

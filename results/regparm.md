@@ -3,7 +3,7 @@
 Part of the [Benchwork results](README.md); see there for how they are
 measured.
 
-benchwork-040 built with m68k-amigaos-gcc 16.2-rc26[^rc26] and
+benchwork-040 built with m68k-amigaos-gcc 16.2-rc27[^rc27] and
 `-O2 -fomit-frame-pointer -m68040 -m68881`, with and without
 `-mregparm`[^regparm], on the 68040[^volamos].
 
@@ -28,15 +28,15 @@ longer is faster; stack arguments are the line at 1.0.
 | lha-unpack | 297 | **292 (-1.91%)** | **292 (-1.91%)** | **292 (-1.91%)** |
 | zlib-deflate | 803 | **799 (-0.45%)** | **799 (-0.45%)** | 800 (-0.36%) |
 | zlib-inflate | **205** | **205 (+0.03%)** | **205 (+0.03%)** | **205 (+0.03%)** |
-| png-encode | 1291 | **1290 (-0.07%)** | **1290 (-0.07%)** | **1290 (-0.05%)** |
-| png-decode | 979 | 979 (+0.07%) | 979 (+0.03%) | **978 (-0.03%)** |
+| png-encode | **1290** | **1290 (-0.07%)** | **1290 (-0.07%)** | **1290 (-0.05%)** |
+| png-decode | **978** | 979 (+0.07%) | 979 (+0.03%) | **978 (-0.03%)** |
 | ftgrays | 656 | 649 (-1.11%) | **642 (-2.11%)** | 649 (-1.10%) |
 | memcpy-small | **852** | **852** | **852** | **852** |
 | memcpy-large | **285** | **285** | **285** | **285** |
 | memcpy-var-small | **515** | **515** | **515** | **515** |
 | memcpy-var-large | **592** | **592** | **592** | **592** |
-| memmove-small | **909** | **909** | **909** | **909** |
-| memmove-large | **957** | **957** | **957** | **957** |
+| memmove-small | **904** | **904** | **904** | **904** |
+| memmove-large | **956** | **956** | **956** | **956** |
 | json-parse | 412 | **411 (-0.22%)** | **411 (-0.22%)** | **411 (-0.22%)** |
 | json-print | 262 | **261 (-0.16%)** | **261 (-0.16%)** | **261 (-0.16%)** |
 | wipeout-tris | 873 | **868 (-0.58%)** | **868 (-0.58%)** | **868 (-0.58%)** |
@@ -46,14 +46,14 @@ longer is faster; stack arguments are the line at 1.0.
 | aesgcm | **803** | 822 (+2.38%) | 822 (+2.45%) | 822 (+2.42%) |
 | chacha20poly1305 | **401** | 402 (+0.27%) | 402 (+0.27%) | 402 (+0.26%) |
 | x25519 | 547 | 549 (+0.39%) | **545 (-0.29%)** | 546 (-0.20%) |
-| **GEOMEAN** | **641** | **636 (-0.73%)** | **636 (-0.78%)** | **636 (-0.76%)** |
-| **CODE SIZE** | 443152 | 430684 (-2.81%) | 429152 (-3.16%) | 431392 (-2.65%) |
+| **GEOMEAN** | **640** | **636 (-0.73%)** | **636 (-0.78%)** | **636 (-0.76%)** |
+| **CODE SIZE** | 443960 | 431492 (-2.81%) | 429952 (-3.16%) | 432196 (-2.65%) |
 
 [^volamos]: `volamos --clock-mhz 25 --cpu 68040 --fpu <binary> REPEAT 2`,
     each repetition looping for at least a second (`MINTIME`'s default).
     The emulated time is derived from the CPU's cycle count at 25 MHz;
     native library calls cost no cycles.
-[^rc26]: `m68k-amigaos-gcc (AmigaDev 16.2-rc26) 16.2.1b 20261010182711`,
+[^rc27]: `m68k-amigaos-gcc (AmigaDev 16.2-rc27) 16.2.1b 20261010182711`,
     with its default newlib runtime.
 [^regparm]: The whole program is built with `-mregparm`; newlib, which
     is not, keeps stack arguments because its headers declare its
