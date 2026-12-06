@@ -47,6 +47,7 @@ HARNESS_SRCS = \
 	benches/png.c \
 	benches/ftgrays.c \
 	benches/memcpy.c \
+	benches/sort.c \
 	benches/json.c \
 	benches/wipeout.c \
 	benches/libc.c

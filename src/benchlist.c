@@ -20,6 +20,7 @@ extern const struct Bench bench_memcpy_var_small;
 extern const struct Bench bench_memcpy_var_large;
 extern const struct Bench bench_memmove_small;
 extern const struct Bench bench_memmove_large;
+extern const struct Bench bench_sort_long;
 extern const struct Bench bench_json_parse;
 extern const struct Bench bench_json_print;
 extern const struct Bench bench_wipeout_tris;
@@ -54,6 +55,7 @@ const struct Bench *const BENCHES[] = {
     &bench_memcpy_var_large,
     &bench_memmove_small,
     &bench_memmove_large,
+    &bench_sort_long,
     &bench_json_parse,
     &bench_json_print,
     &bench_wipeout_tris,

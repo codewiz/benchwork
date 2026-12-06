@@ -37,6 +37,7 @@ Results for compilers, GCC releases and options, CPUs and emulators are in
 | memcpy-var-large | large copies sized at run time | memcpy's copy loop |
 | memmove-small | overlapping moves up to 128 bytes, both ways | the backwards path a block-move expander gets wrong |
 | memmove-large | overlapping moves of 2048 and 4096 bytes, both ways | the same past the by-pieces limit |
+| sort-long | Blitz Basic 2's Sort, as bb2-c's sortlib, on 201 shuffled longs | quicksort partition loops, pointer compares, the middle pivot's byte offset |
 | json-parse | cJSON 1.7.19, 49 KB of records like a web API's reply | byte scanning and dispatch, malloc() per value, strtod() per number[^runtime] |
 | json-print | cJSON 1.7.19, the same records back to indented text | string escaping into a growing buffer, sprintf() per number |
 | wipeout-tris | render_push_tris() from arczi84's Wipeout port | a game's per-triangle path: float UV scaling, byte clamps, 96-byte struct copies |
