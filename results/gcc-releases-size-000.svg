@@ -68,7 +68,7 @@
 <text class="t axis" x="717.7" y="670" text-anchor="middle">rc26</text>
 <text class="t axis" x="748.9" y="670" text-anchor="middle">rc27</text>
 <text class="t axis" x="766.0" y="670" text-anchor="start">rc28-pre</text>
-<path class="k4" d="M64.0,51.6L95.1,51.6L126.3,51.6L157.4,51.6L188.5,51.6L219.7,51.6L250.8,57.7L281.9,68.7L313.0,68.7L344.2,63.0L375.3,63.0L406.4,63.0L437.6,66.0L468.7,67.9L499.8,67.2L531.0,67.2L562.1,67.1L593.2,79.8L624.3,79.8L655.5,79.9L686.6,81.3L717.7,81.9L748.9,76.9L780.0,62.8" fill="none" stroke-width="2" stroke-linejoin="round"><title>benchwork-000</title></path>
+<path class="k4" d="M64.0,51.6L95.1,51.6L126.3,51.6L157.4,51.6L188.5,51.6L219.7,51.6L250.8,57.7L281.9,68.7L313.0,68.7L344.2,63.0L375.3,63.0L406.4,63.0L437.6,66.0L468.7,67.9L499.8,67.2L531.0,67.2L562.1,67.1L593.2,79.8L624.3,79.8L655.5,79.9L686.6,81.3L717.7,81.9L748.9,76.9L780.0,62.9" fill="none" stroke-width="2" stroke-linejoin="round"><title>benchwork-000</title></path>
 <circle class="s4 ring" cx="64.0" cy="51.6" r="4"/>
 <circle cx="64.0" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc5: 574944 bytes, +0.00%</title></circle>
 <circle class="s4 ring" cx="95.1" cy="51.6" r="4"/>
@@ -115,10 +115,10 @@
 <circle cx="717.7" cy="81.9" r="7" fill="transparent"><title>benchwork-000 rc26: 473712 bytes, -17.61%</title></circle>
 <circle class="s4 ring" cx="748.9" cy="76.9" r="4"/>
 <circle cx="748.9" cy="76.9" r="7" fill="transparent"><title>benchwork-000 rc27: 489136 bytes, -14.92%</title></circle>
-<circle class="s4 ring" cx="780.0" cy="62.8" r="4"/>
-<circle cx="780.0" cy="62.8" r="7" fill="transparent"><title>benchwork-000 rc28-pre: 535104 bytes, -6.93%</title></circle>
-<path class="grid" d="M782,62.8 L790,62.8 h6" fill="none"/>
-<text class="t" x="800" y="66.8">benchwork-000</text>
+<circle class="s4 ring" cx="780.0" cy="62.9" r="4"/>
+<circle cx="780.0" cy="62.9" r="7" fill="transparent"><title>benchwork-000 rc28-pre: 535004 bytes, -6.95%</title></circle>
+<path class="grid" d="M782,62.9 L790,62.9 h6" fill="none"/>
+<text class="t" x="800" y="66.9">benchwork-000</text>
 <path class="k4" d="M64.0,109.2L95.1,109.2L126.3,109.2L157.4,109.2L188.5,109.2L219.7,109.3L250.8,114.9L281.9,124.4L313.0,124.4L344.2,116.9L375.3,116.9L406.4,116.9L437.6,121.1L468.7,121.2L499.8,121.2L531.0,121.2L562.1,121.2L593.2,121.2L624.3,121.2L655.5,121.4L686.6,122.0L717.7,122.5L748.9,116.8L780.0,102.4" fill="none" stroke-width="2" stroke-linejoin="round"><title>objects</title></path>
 <circle class="s4 ring" cx="64.0" cy="109.2" r="4"/>
 <circle cx="64.0" cy="109.2" r="7" fill="transparent"><title>objects rc5: 397608 bytes, +0.00%</title></circle>
@@ -167,7 +167,7 @@
 <circle class="s4 ring" cx="748.9" cy="116.8" r="4"/>
 <circle cx="748.9" cy="116.8" r="7" fill="transparent"><title>objects rc27: 378720 bytes, -4.75%</title></circle>
 <circle class="s4 ring" cx="780.0" cy="102.4" r="4"/>
-<circle cx="780.0" cy="102.4" r="7" fill="transparent"><title>objects rc28-pre: 415516 bytes, +4.50%</title></circle>
+<circle cx="780.0" cy="102.4" r="7" fill="transparent"><title>objects rc28-pre: 415504 bytes, +4.50%</title></circle>
 <path class="grid" d="M782,102.4 L790,102.4 h6" fill="none"/>
 <text class="t" x="800" y="106.4">objects</text>
 <path class="k3" d="M64.0,425.0L95.1,425.0L126.3,425.0L157.4,425.0L188.5,425.0L219.7,425.0L250.8,427.5L281.9,427.7L313.0,427.7L344.2,420.7L375.3,420.7L406.4,420.7L437.6,421.7L468.7,421.7L499.8,421.8L531.0,421.8L562.1,421.8L593.2,421.8L624.3,421.8L655.5,421.8L686.6,421.8L717.7,427.1L748.9,397.5L780.0,387.0" fill="none" stroke-width="2" stroke-linejoin="round"><title>curve25519.o</title></path>

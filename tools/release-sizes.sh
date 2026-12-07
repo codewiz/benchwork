@@ -12,9 +12,8 @@
 # - curve25519.o, pngread.o, cJSON.o, deflate.o: four large objects
 # - ODFileSystem, p96cts: two other programs, at a pinned release tag
 #
-# Each keeps its own optimization level, which holds across releases:
-# Benchwork -O2, p96cts -O3, and ODFileSystem's normal handler at -Os, the
-# level of its ROM build, so that at least one line is optimized for size.
+# Benchwork is built with -O2, p96cts with -O3 -flto, and ODFileSystem with
+# -Os, so that at least one program is optimized for size.
 #
 # The Benchwork sizes come from the builds tools/regen-results.sh leaves in
 # tmp/regen, so it runs after that. ODFileSystem and p96cts are built from
@@ -25,7 +24,7 @@ set -Eeuo pipefail
 trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
 
 ODFS_TAG=v1.0.0-beta3
-P96CTS_TAG=v1.0.1
+P96CTS_TAG=v1.2
 # RELEASES overrides the list, e.g. RELEASES="24 25" for two of them: each
 # rc<N> is $TOOLCHAINS/m68k-amigaos-gcc-16.2-rc<N>.
 RELEASES=${RELEASES:-"5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27"}
