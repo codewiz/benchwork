@@ -10,6 +10,8 @@
 <text class="t big" x="352" y="21">crypto</text>
 <rect class="s5" x="430" y="8" width="14" height="14" rx="2"/>
 <text class="t big" x="450" y="21">text</text>
+<rect class="s2" x="510" y="8" width="14" height="14" rx="2"/>
+<text class="t big" x="530" y="21">programs</text>
 <line class="grid" x1="64.0" y1="44" x2="64.0" y2="650" stroke-dasharray="3 4"/>
 <line class="grid" x1="95.1" y1="44" x2="95.1" y2="650" stroke-dasharray="3 4"/>
 <line class="grid" x1="126.3" y1="44" x2="126.3" y2="650" stroke-dasharray="3 4"/>
@@ -374,4 +376,55 @@
 <circle cx="780.0" cy="610.2" r="7" fill="transparent"><title>deflate.o rc28-pre: 16104 bytes, +7.65%</title></circle>
 <path class="grid" d="M782,610.2 L790,610.2 h6" fill="none"/>
 <text class="t" x="800" y="614.2">deflate.o</text>
+<path class="k2" d="M64.0,384.5L95.1,384.4L126.3,384.4L157.4,384.4L188.5,384.4L219.7,384.4L250.8,389.6L281.9,389.6L313.0,389.6L344.2,385.3L375.3,385.3L406.4,385.3L437.6,385.9L468.7,385.7L499.8,385.8L531.0,385.8L562.1,385.8L593.2,385.8L624.3,390.0L655.5,390.7L686.6,392.2L717.7,392.1L748.9,393.0L780.0,394.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>ODFileSystem</title></path>
+<circle class="s2 ring" cx="64.0" cy="384.5" r="4"/>
+<circle cx="64.0" cy="384.5" r="7" fill="transparent"><title>ODFileSystem rc5: 68308 bytes, +0.00%</title></circle>
+<circle class="s2 ring" cx="95.1" cy="384.4" r="4"/>
+<circle cx="95.1" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc6: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="126.3" cy="384.4" r="4"/>
+<circle cx="126.3" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc7: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="157.4" cy="384.4" r="4"/>
+<circle cx="157.4" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc8: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="188.5" cy="384.4" r="4"/>
+<circle cx="188.5" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc9: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="219.7" cy="384.4" r="4"/>
+<circle cx="219.7" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc10: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="250.8" cy="389.6" r="4"/>
+<circle cx="250.8" cy="389.6" r="7" fill="transparent"><title>ODFileSystem rc11: 66100 bytes, -3.23%</title></circle>
+<circle class="s2 ring" cx="281.9" cy="389.6" r="4"/>
+<circle cx="281.9" cy="389.6" r="7" fill="transparent"><title>ODFileSystem rc12: 66100 bytes, -3.23%</title></circle>
+<circle class="s2 ring" cx="313.0" cy="389.6" r="4"/>
+<circle cx="313.0" cy="389.6" r="7" fill="transparent"><title>ODFileSystem rc13: 66100 bytes, -3.23%</title></circle>
+<circle class="s2 ring" cx="344.2" cy="385.3" r="4"/>
+<circle cx="344.2" cy="385.3" r="7" fill="transparent"><title>ODFileSystem rc14: 67924 bytes, -0.56%</title></circle>
+<circle class="s2 ring" cx="375.3" cy="385.3" r="4"/>
+<circle cx="375.3" cy="385.3" r="7" fill="transparent"><title>ODFileSystem rc15: 67944 bytes, -0.53%</title></circle>
+<circle class="s2 ring" cx="406.4" cy="385.3" r="4"/>
+<circle cx="406.4" cy="385.3" r="7" fill="transparent"><title>ODFileSystem rc16: 67944 bytes, -0.53%</title></circle>
+<circle class="s2 ring" cx="437.6" cy="385.9" r="4"/>
+<circle cx="437.6" cy="385.9" r="7" fill="transparent"><title>ODFileSystem rc17: 67696 bytes, -0.90%</title></circle>
+<circle class="s2 ring" cx="468.7" cy="385.7" r="4"/>
+<circle cx="468.7" cy="385.7" r="7" fill="transparent"><title>ODFileSystem rc18: 67744 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="499.8" cy="385.8" r="4"/>
+<circle cx="499.8" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc19: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="531.0" cy="385.8" r="4"/>
+<circle cx="531.0" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc20: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="562.1" cy="385.8" r="4"/>
+<circle cx="562.1" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc21: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="593.2" cy="385.8" r="4"/>
+<circle cx="593.2" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc22: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="624.3" cy="390.0" r="4"/>
+<circle cx="624.3" cy="390.0" r="7" fill="transparent"><title>ODFileSystem rc23: 65924 bytes, -3.49%</title></circle>
+<circle class="s2 ring" cx="655.5" cy="390.7" r="4"/>
+<circle cx="655.5" cy="390.7" r="7" fill="transparent"><title>ODFileSystem rc24: 65628 bytes, -3.92%</title></circle>
+<circle class="s2 ring" cx="686.6" cy="392.2" r="4"/>
+<circle cx="686.6" cy="392.2" r="7" fill="transparent"><title>ODFileSystem rc25: 65008 bytes, -4.83%</title></circle>
+<circle class="s2 ring" cx="717.7" cy="392.1" r="4"/>
+<circle cx="717.7" cy="392.1" r="7" fill="transparent"><title>ODFileSystem rc26: 65028 bytes, -4.80%</title></circle>
+<circle class="s2 ring" cx="748.9" cy="393.0" r="4"/>
+<circle cx="748.9" cy="393.0" r="7" fill="transparent"><title>ODFileSystem rc27: 64652 bytes, -5.35%</title></circle>
+<circle class="s2 ring" cx="780.0" cy="394.2" r="4"/>
+<circle cx="780.0" cy="394.2" r="7" fill="transparent"><title>ODFileSystem rc28-pre: 64184 bytes, -6.04%</title></circle>
+<path class="grid" d="M782,394.2 L790,400.0 h6" fill="none"/>
+<text class="t" x="800" y="404.0">ODFileSystem</text>
 </svg>

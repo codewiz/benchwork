@@ -10,7 +10,8 @@
 # - benchwork-000: the same for the 68000, built here, with soft float
 # - objects: benchwork-040's own objects, summed: the compiler alone
 # - curve25519.o, pngread.o, cJSON.o, deflate.o: four large objects
-# - ODFileSystem, p96cts: two other programs, at a pinned release tag
+# - ODFileSystem, p96cts: two other programs, at a pinned release tag;
+#   ODFileSystem is its 68020 version
 #
 # Benchwork is built with -O2, p96cts with -O3 -flto, and ODFileSystem with
 # -Os, so that at least one program is optimized for size.
@@ -23,7 +24,7 @@
 set -Eeuo pipefail
 trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
 
-ODFS_TAG=v1.0.0-beta3
+ODFS_TAG=v1.0.0-rc1
 P96CTS_TAG=v1.2
 # RELEASES overrides the list, e.g. RELEASES="24 25" for two of them: each
 # rc<N> is $TOOLCHAINS/m68k-amigaos-gcc-16.2-rc<N>.
@@ -89,14 +90,15 @@ out=$results/release-sizes.txt
     for rc in $RELEASES; do
         bin=$TOOLCHAINS/m68k-amigaos-gcc-16.2-rc$rc/bin/m68k-amigaos
         build=tmp/regen/build-gcc-16.2-rc$rc-O2-040
-        rm -rf "$work/odfs-rc$rc" "$work/p96-rc$rc" "$work/p96cts-rc$rc" \
+        rm -rf "$work/odfs-020-rc$rc" "$work/p96-rc$rc" "$work/p96cts-rc$rc" \
             "$work/build-000-rc$rc" "$work/benchwork-000-rc$rc"
         make -s -j"$(nproc)" CC="$bin-gcc" CPUFLAGS=-m68000 \
             BUILD="$work/build-000-rc$rc" TARGET="$work/benchwork-000-rc$rc" \
             >"$work/benchwork-000-rc$rc.log" 2>&1 || true
-        make -s -C "$work/odfs" amiga CC="$bin-gcc" AMIGA_TOOL_PREFIX="$bin" \
-            AMIGA_OPT=-Os AMIGA_BUILD="$work/odfs-rc$rc" \
-            >"$work/odfs-rc$rc.log" 2>&1 || true
+        make -s -j"$(nproc)" -C "$work/odfs" amiga-020 CC="$bin-gcc" \
+            AMIGA_TOOL_PREFIX="$bin" AMIGA_OPT=-Os \
+            AMIGA_020_BUILD="$work/odfs-020-rc$rc" \
+            >"$work/odfs-020-rc$rc.log" 2>&1 || true
         make -s -C "$work/p96cts" CC="$bin-gcc" BUILD="$work/p96-rc$rc" \
             TARGET="$work/p96cts-rc$rc" >"$work/p96cts-rc$rc.log" 2>&1 || true
         printf '%-8s %13s %13s %9s' "rc$rc" \
@@ -107,25 +109,30 @@ out=$results/release-sizes.txt
         for o in $OBJECTS; do
             printf ' %12s' "$(text "$bin-size" "$build/third_party/$o.o")"
         done
-        printf ' %12s %9s\n' "$(text "$bin-size" "$work/odfs-rc$rc/ODFileSystem")" \
+        printf ' %12s %9s\n' \
+            "$(text "$bin-size" "$work/odfs-020-rc$rc/ODFileSystem")" \
             "$(text "$bin-size" "$work/p96cts-rc$rc")"
     done
 } >"$out"
 cat "$out"
 
 # The same Benchwork objects built for the 68000, from tools/regen-results.sh's
-# -m68000 builds, in release-sizes-000.txt: the code without a 32-bit
-# multiply or divide, nor an FPU.
+# -m68000 builds, and ODFileSystem's 68000 version, in release-sizes-000.txt.
 out=$results/release-sizes-000.txt
 {
     printf '%-8s %13s %9s' release benchwork-000 objects
     for o in $OBJECTS; do
         printf ' %12s' "${o#*/}.o"
     done
-    printf '\n'
+    printf ' %12s\n' ODFileSystem
     for rc in $RELEASES; do
         bin=$TOOLCHAINS/m68k-amigaos-gcc-16.2-rc$rc/bin/m68k-amigaos
         build=tmp/regen/build-gcc-16.2-rc$rc-000-O2-000
+        rm -rf "$work/odfs-000-rc$rc"
+        make -s -j"$(nproc)" -C "$work/odfs" amiga CC="$bin-gcc" \
+            AMIGA_TOOL_PREFIX="$bin" AMIGA_OPT=-Os \
+            AMIGA_BUILD="$work/odfs-000-rc$rc" \
+            >"$work/odfs-000-rc$rc.log" 2>&1 || true
         printf '%-8s %13s %9s' "rc$rc" \
             "$(text "$bin-size" "tmp/regen/benchwork-gcc-16.2-rc$rc-000-O2-000")" \
             "$(find "$build" -name '*.o' -print0 | xargs -0 "$bin-size" |
@@ -133,7 +140,8 @@ out=$results/release-sizes-000.txt
         for o in $OBJECTS; do
             printf ' %12s' "$(text "$bin-size" "$build/third_party/$o.o")"
         done
-        printf '\n'
+        printf ' %12s\n' \
+            "$(text "$bin-size" "$work/odfs-000-rc$rc/ODFileSystem")"
     done
 } >"$out"
 cat "$out"

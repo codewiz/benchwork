@@ -66,8 +66,8 @@ rc28-pre inlines larger functions at `-O2`, which makes Benchwork 8% to 9%
 larger: cJSON.o grows by 53% and deflate.o by 22%. Without the additional
 inlining, Benchwork's object files would be 0.5% smaller than with rc27. At
 `-Os`, they are 0.5% smaller, but the executable is 1.8% larger, because
-newlib is built with `-O2`. ODFileSystem, also built with `-Os`, is 0.9%
-smaller.
+newlib is built with `-O2`. ODFileSystem, also built with `-Os`, is 0.7%
+smaller on the 68000, and the same size on the 68020.
 
 ### Benchwork and other programs
 
@@ -83,18 +83,19 @@ is built with `-Os`, the default of its ROM version, instead of `-O2`:
 | pngread.o | libpng's [decoder](../third_party/libpng/pngread.c) | same as benchwork-040 |
 | cJSON.o | [cJSON](../third_party/cjson/cJSON.c), the JSON parser and printer | same as benchwork-040 |
 | deflate.o | zlib's [compressor](../third_party/zlib/deflate.c) | same as benchwork-040 |
-| ODFileSystem | the [CD-ROM filesystem](https://github.com/reinauer/ODFileSystem) v1.0.0-beta3, with libnix | `-Os -m68000 -mtune=68020-60 -msoft-float -mregparm=2` |
+| ODFileSystem | the [CD-ROM filesystem](https://github.com/reinauer/ODFileSystem) v1.0.0-rc1, 68020 version | `-Os -m68020 -msoft-float -mregparm=2` |
 | p96cts[^p96cts] | the [Picasso96 test suite](https://github.com/codewiz/p96cts) v1.2, with libnix | `-O3 -flto -m68020-60` |
 
 ![Code size of each program and object in the 16.2 releases from rc5 to rc28-pre, in bytes](gcc-releases-size-040.svg)
 
 ### 68000 (soft-float)
 
-The same Benchwork object files, built with `-m68000`. In rc27, inlining the
-64-bit multiplications made curve25519.o 21% larger and x25519 2.7 times as
-fast.
+The same Benchwork object files, built with `-m68000`, and the 68000 version
+of ODFileSystem, built with `-Os -m68000 -msoft-float -mregparm=2`. In rc27,
+inlining the 64-bit multiplications made curve25519.o 21% larger and x25519
+2.7 times as fast.
 
-![Code size of Benchwork and its objects built for the 68000 in the 16.2 releases, in bytes](gcc-releases-size-000.svg)
+![Code size of Benchwork, its objects and ODFileSystem built for the 68000 in the 16.2 releases, in bytes](gcc-releases-size-000.svg)
 
 ## History of notable performance changes
 
