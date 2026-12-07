@@ -9,7 +9,11 @@ compiler-generated code: no disk, display or OS calls.[^libc]
 Results for compilers, GCC releases and options, CPUs and emulators are in
 [results/](results/README.md).
 
+### 68040 (FPU)
+
 [![Time of each application workload across the GCC 16.2 releases on a 68040 with its FPU](results/gcc-releases-040.svg)](results/gcc-releases.md#68040-fpu)
+
+### 68000 (soft-float)
 
 [![Time of each application workload across the GCC 16.2 releases on a 68000, soft-float](results/gcc-releases-000.svg)](results/gcc-releases.md#68000-soft-float)
 

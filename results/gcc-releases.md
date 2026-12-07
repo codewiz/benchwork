@@ -11,6 +11,10 @@ behind the charts are on [a separate page](gcc-releases-raw.md), and the
 [history](#history-of-notable-performance-changes) at the end lists the
 releases that changed them.
 
+rc28-pre is a provisional preview of the next release: a local build of
+2026-12-07, with two changes that are still in review, AmigaPorts/gcc#285 and
+AmigaPorts/newlib-cygwin#76.
+
 ## Application workloads
 
 The charts plot the time of each benchmark, so lower is better. They omit
@@ -25,14 +29,14 @@ make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fo
 volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
-![Time of each application workload in the 16.2 releases from rc5 to rc27, in ms](gcc-releases-040.svg)
+![Time of each application workload in the 16.2 releases from rc5 to rc28-pre, in ms](gcc-releases-040.svg)
 
 ### 68000 (soft-float)
 
-On a 68000, benchwork-000 is 16% faster today than with 16.2-rc5, 13% of
-it from rc27: x25519 takes 65% less time, chacha20poly1305 51%, scene-2d
-39%, and ftgrays and json-print 17% to 18%. png-decode has been 11% faster
-since rc14, and png-encode is also 11% faster, half of that from rc24.
+On a 68000, the workloads take 20% less time with rc28-pre than with rc5:
+x25519 takes 65% less, chacha20poly1305 51%, scene-2d 46%, and json-print
+and ftgrays 20% to 21%. Most of that came with rc27. lha-pack, zlib-deflate
+and png-decode take 15% to 17% less, mostly from rc28-pre and rc14.
 
 ```shell
 make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68000" OPT="-O2 -fomit-frame-pointer"
@@ -41,60 +45,69 @@ volamos --clock-mhz 7.09 --cpu 68000 --libs-dir <Libs> --stack 65536 -- benchwor
 
 ![Time of each application workload in the 16.2 releases on a 68000, in seconds](gcc-releases-000.svg)
 
-## Memory
+## Memory and C library
 
-The copy benchmarks and Dhrystone have charts of their own, with their own
-geomean, so that their large swings do not hide the application workloads.
+The copy benchmarks, Dhrystone and the C library functions have charts of
+their own, with their own geomean, so that their large swings do not hide
+the application workloads.
 
 ### 68040 (FPU)
 
 The inline block copies of rc14 and the `memmove()` of rc18's newlib made
-memcpy-small and memmove-large three times faster. The same runs as the
-[application workloads](#68040-fpu) on the 68040.
+memcpy-small and memmove-large three times faster, and the `memmove()` of
+rc28-pre makes memmove-large more than twice as fast again. The same runs as
+the [application workloads](#68040-fpu) on the 68040.
 
-![Time of each memory benchmark in the 16.2 releases from rc5 to rc27, in ms](gcc-releases-memory-040.svg)
+![Time of each memory and C library benchmark in the 16.2 releases from rc5 to rc28-pre, in ms](gcc-releases-memory-040.svg)
 
 ### 68000 (soft-float)
 
-The memory group takes 17% less time than with rc5. Since rc18 and rc19,
-memmove-large takes 60% less time; since rc14, memcpy-small takes 23% less
-and Dhrystone 9% less, but memcpy-large takes 26% more. The same runs as
-the [application workloads](#68000-soft-float) on the 68000.
+These benchmarks take 20% less time than with rc5. Since rc18, rc19 and
+rc28-pre, memmove-large takes 72% less time; since rc14, memcpy-small takes
+23% less and Dhrystone 9% less, but memcpy-large takes 26% more. printf
+takes 10% less, mostly since rc27. The same runs as the
+[application workloads](#68000-soft-float) on the 68000.
 
-![Time of each memory benchmark in the 16.2 releases on a 68000, in seconds](gcc-releases-memory-000.svg)
+![Time of each memory and C library benchmark in the 16.2 releases on a 68000, in seconds](gcc-releases-memory-000.svg)
 
 ## Code size
 
 The charts show the size of the code (`text`) that each release generates
 for a few programs and objects, each built the same way in every release.
 
+rc28-pre inlines larger functions at `-O2`, which makes Benchwork 8% to 9%
+larger. Without that, its own code would be 0.5% smaller than with rc27. In a
+program built with `-Os`, only the libraries built with `-O2`, such as newlib,
+are larger.
+
 ### Benchwork and other programs
 
-![Code size of each program and object in the 16.2 releases from rc5 to rc27, in bytes](gcc-releases-size-040.svg)
+![Code size of each program and object in the 16.2 releases from rc5 to rc28-pre, in bytes](gcc-releases-size-040.svg)
 
 - **benchwork-040**: [Benchwork](../README.md) built with
   `-O2 -fomit-frame-pointer -m68040 -m68881` and linked with newlib. At
-  96 KB, it is 18% smaller than with rc5; 35 KB of it is Benchwork's own
-  code and the rest is newlib. 41 KB of the reduction came with rc22, which
-  dropped newlib's multibyte and locale code.
+  476 KB, it is 11% smaller than with rc5, after 18% with rc27; 368 KB of it
+  are Benchwork's own code and data, and the rest is newlib. rc22 removed
+  40 KB, newlib's multibyte and locale code.
 - **benchwork-000**: the same program built for the 68000 with `-m68000`
-  and soft float. It is 15% smaller than with rc5, although rc14 made it
-  3.8% larger, against 0.6% for benchwork-040, and rc27 3.3%, with its
-  64-bit products inline. The newlib startup code of rc25 removed 4 KB.
+  and soft float. It is 6.9% smaller than with rc5, after 15% with rc27. rc14
+  made it 3.7% larger, against 0.6% for benchwork-040, and rc27 3.3%, with
+  its 64-bit products inline. The newlib startup code of rc25 removed 4 KB.
 - **objects**: the sum of benchwork-040's own objects, without the libraries
   they link against, so that only the compiler's output for Benchwork's
-  sources counts. They are 9.4% smaller than with rc5, mostly from rc11 and
-  rc12; the long-move copies of rc25 added 1 KB back.
+  sources counts. They are 1.8% smaller than with rc5, after 9.3% with rc27,
+  mostly from rc11 and rc12.
 - **curve25519.o**: AmiSSL's [X25519](../third_party/amissl/curve25519.c),
   which computes with 32x32->64 multiplies and carries over ten 26-bit
-  limbs. It stayed within 1% of rc5 up to rc25, and is 1.5% larger with
-  rc26.
+  limbs. It stayed within 1.5% of rc5 up to rc27, and is 8.1% larger with
+  rc28-pre.
 - **pngread.o**: libpng's [decoder](../third_party/libpng/pngread.c). It is
   11% smaller, almost all of it from rc11 and rc12; rc26 added 1.5% back.
 - **cJSON.o**: [cJSON](../third_party/cjson/cJSON.c), the parser and printer
-  of the JSON benchmarks. It is 15% smaller, mostly from rc11 and rc12.
-- **deflate.o**: zlib's [compressor](../third_party/zlib/deflate.c). It is
-  11% smaller, mostly from rc12; the long-move copies of rc25 added 1.9%.
+  of the JSON benchmarks. It was 15% smaller with rc27, mostly from rc11 and
+  rc12, and is 53% larger with rc28-pre.
+- **deflate.o**: zlib's [compressor](../third_party/zlib/deflate.c). It was
+  11% smaller with rc27, mostly from rc12, and is 22% larger with rc28-pre.
 - **ODFileSystem**: the [CD-ROM filesystem](https://github.com/reinauer/ODFileSystem)
   handler at v1.0.0-beta3, built with `make amiga AMIGA_OPT=-Os`, which
   optimizes its normal build for size, as its ROM build is by default. It is
@@ -102,18 +115,19 @@ for a few programs and objects, each built the same way in every release.
   rc25, and 0.7% from rc27; rc26 added 0.4% back.
 - **p96cts**: the [Picasso96 test suite](https://github.com/codewiz/p96cts)
   at v1.0.1, built with its own `-O3 -m68020-60` and libnix. rc5 cannot
-  build it, because it has no libpng for libnix. It is 8% smaller than with
+  build it, because it has no libpng for libnix. It is 6.7% smaller than with
   rc6, after growing 3% up to rc10; 3.4% of the reduction comes from the
-  libnix of rc23, which is built with `-Os`.
+  libnix of rc23, which is built with `-Os`. rc28-pre added 1.7%.
 
 ### 68000 (soft-float)
 
-The same Benchwork objects built for the 68000 with `-m68000` are 4.8%
-smaller than with rc5. rc14 made them 5% larger (cJSON.o 10%,
-curve25519.o 4.6%), against 1% for the 68040 build, and rc26 reduced
-curve25519.o by 3.4%. rc27 makes them 3.7% larger, almost all of it
-curve25519.o, 21% larger with its 64-bit products inline, which makes x25519
-2.7 times as fast.
+The same Benchwork objects built for the 68000 with `-m68000` are 4.5%
+larger than with rc5. rc14 made them 5% larger (cJSON.o 10%, curve25519.o
+4.6%), against 1% for the 68040 build, and rc26 reduced curve25519.o by
+3.4%. rc27 made them 3.7% larger, almost all of it curve25519.o, 21% larger
+with its 64-bit products inline, which made x25519 2.7 times as fast.
+rc28-pre makes them 9.7% larger: cJSON.o 48%, deflate.o 23% and
+curve25519.o 6.9%.
 
 ![Code size of Benchwork and its objects built for the 68000 in the 16.2 releases, in bytes](gcc-releases-size-000.svg)
 
@@ -162,6 +176,13 @@ On the 68040 unless otherwise noted:
   On the 68000, benchwork-000 is 13% faster and 3.3% larger: x25519 64%
   faster, chacha20poly1305 50%, scene-2d 38%, ftgrays 16% and json-print
   12%. On the 68040 the geomean is unchanged.
+- rc28-pre: at `-O2`, larger functions are inlined early, which makes the
+  program 8% larger; from the 68020 on, the register renaming pass runs at
+  `-O2` and `-Os`; unrolled accesses use post-increment addressing; and newlib
+  has Bebbo's `memmove()`. The workloads take 5.2% less time on the 68040:
+  nfs3-project 18%, zlib-deflate 15% and lha-pack 13%. memmove-small and
+  memmove-large take 55% to 57% less. On the 68000, the workloads take 4.5%
+  less time: zlib-deflate 17%, lha-pack 13% and scene-2d 12%.
 
 [^releases]: The released x86_64 Linux tarballs, with their default newlib
-    runtime.
+    runtime, except for rc28-pre.

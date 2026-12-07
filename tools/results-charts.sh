@@ -28,33 +28,33 @@ tools/results-chart.py \
     "vbcc 2026-01-12=$R/vbcc-20260112-O3-040.txt" \
     "SAS/C 6.58=$R/sasc-6.58-040-040.txt"
 
-# The releases, the application workloads and the memory group apart: each
-# chart has the releases in which one of its benchmarks moves by more than
-# 1%, and the latest.
+# The releases, the application workloads apart from the memory and libc
+# groups: each chart has the releases in which one of its benchmarks moves by
+# more than 1%, and the latest.
 L=$R/releases/gcc-16.2
-tools/results-chart.py --lines --skip-groups=memory -o results/gcc-releases-040.svg \
+tools/results-chart.py --lines --skip-groups=memory,libc -o results/gcc-releases-040.svg \
     -t "GCC 16.2 releases on benchwork-040, time in ms" \
     "rc5=$L-rc5-O2-040.txt" "rc11=$L-rc11-O2-040.txt" "rc12=$L-rc12-O2-040.txt" \
     "rc14=$L-rc14-O2-040.txt" "rc15=$L-rc15-O2-040.txt" "rc17=$L-rc17-O2-040.txt" \
     "rc18=$L-rc18-O2-040.txt" "rc20=$L-rc20-O2-040.txt" "rc22=$L-rc22-O2-040.txt" \
     "rc23=$L-rc23-O2-040.txt" "rc24=$L-rc24-O2-040.txt" "rc25=$L-rc25-O2-040.txt" \
-    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt"
-tools/results-chart.py --lines --groups=memory -o results/gcc-releases-memory-040.svg \
-    -t "GCC 16.2 releases on benchwork-040, memory benchmarks, time in ms" \
+    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt" "rc28-pre=$L-rc28-pre-O2-040.txt"
+tools/results-chart.py --lines --groups=memory,libc -o results/gcc-releases-memory-040.svg \
+    -t "GCC 16.2 releases on benchwork-040, memory and C library benchmarks, time in ms" \
     "rc5=$L-rc5-O2-040.txt" "rc11=$L-rc11-O2-040.txt" "rc12=$L-rc12-O2-040.txt" \
     "rc14=$L-rc14-O2-040.txt" "rc18=$L-rc18-O2-040.txt" "rc20=$L-rc20-O2-040.txt" \
-    "rc23=$L-rc23-O2-040.txt" "rc24=$L-rc24-O2-040.txt" "rc25=$L-rc25-O2-040.txt" \
-    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt"
+    "rc22=$L-rc22-O2-040.txt" "rc24=$L-rc24-O2-040.txt" "rc25=$L-rc25-O2-040.txt" \
+    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt" "rc28-pre=$L-rc28-pre-O2-040.txt"
 # The same on the 68000.
 r000() { for r in "$@"; do echo "$r=$L-$r-000-O2-000.txt"; done; }
 # shellcheck disable=SC2046 # one word per release
-tools/results-chart.py --lines --skip-groups=memory -o results/gcc-releases-000.svg \
+tools/results-chart.py --lines --skip-groups=memory,libc -o results/gcc-releases-000.svg \
     -t "GCC 16.2 releases on benchwork-000 on a 68000, time in ms" \
-    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27)
+    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27 rc28-pre)
 # shellcheck disable=SC2046
-tools/results-chart.py --lines --groups=memory -o results/gcc-releases-memory-000.svg \
-    -t "GCC 16.2 releases on benchwork-000 on a 68000, memory benchmarks, time in ms" \
-    $(r000 rc5 rc11 rc14 rc18 rc20 rc24 rc26 rc27)
+tools/results-chart.py --lines --groups=memory,libc -o results/gcc-releases-memory-000.svg \
+    -t "GCC 16.2 releases on benchwork-000 on a 68000, memory and C library benchmarks, time in ms" \
+    $(r000 rc5 rc11 rc14 rc18 rc20 rc21 rc22 rc24 rc26 rc27 rc28-pre)
 tools/results-chart.py --size-lines "$R/releases/release-sizes.txt" \
     -o results/gcc-releases-size-040.svg \
     -t "Code size in the GCC 16.2 releases, in bytes"

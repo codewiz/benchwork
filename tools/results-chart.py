@@ -34,7 +34,7 @@ COLORS = [("#2a78d6", "#3987e5"), ("#eb6834", "#d95926"),
 # The color of each benchmark group on the --lines charts, an index into
 # COLORS: fixed, so that a group looks the same on every chart.
 GROUP_COLORS = {"compression": 0, "memory": 1, "graphics": 2, "crypto": 3,
-                "text": 5}
+                "libc": 4, "text": 5}
 
 BAR = 12          # bar thickness
 GAP = 2           # surface gap between bars of a cluster
@@ -260,8 +260,10 @@ def draw_lines(title, xlabels, series, legend, ticks, better_text, tip,
             out.append(f'<text class="t axis" x="{left - 6}" y="{y(t) + 4:.1f}" '
                        f'text-anchor="end">{label}</text>')
     for i, label in enumerate(xlabels):
-        out.append(f'<text class="t axis" x="{x(i):.1f}" y="{height - 10}" '
-                   f'text-anchor="middle">{esc(label)}</text>')
+        # A long last label, such as rc28-pre, grows into the margin.
+        tx, anchor = (x(i) - 14, "start") if i == len(xlabels) - 1 else (x(i), "middle")
+        out.append(f'<text class="t axis" x="{tx:.1f}" y="{height - 10}" '
+                   f'text-anchor="{anchor}">{esc(label)}</text>')
     # The names at the right end, pushed apart where they would overlap.
     ends = sorted((y(vs[-1]), n) for n, vs, _ in series if vs[-1])
     placed = []
