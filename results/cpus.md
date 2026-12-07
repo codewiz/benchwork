@@ -15,8 +15,7 @@ runs on any 68020 or later with an FPU.
 `-m68020-60` cannot use the 32x32->64 `muls.l` and `mulu.l`, which the
 68060 lacks, so chacha20poly1305 and x25519 build each such multiply from
 16-bit `mulu.w`: 897 of them in curve25519.o, against 226 `muls.l` for the
-68040. Up to rc18 they were calls to `__muldi3`; rc19 inlines them
-(AmigaPorts/gcc#112).
+68040.
 
 ```shell
 make CC=<toolchain>/bin/m68k-amigaos-gcc release-binaries
