@@ -19,6 +19,7 @@ enum BenchGroup {
     GROUP_TEXT,
     GROUP_CRYPTO,
     GROUP_MEMORY,  // copies and string operations, and Dhrystone's strcpy()s
+    GROUP_LIBC,    // C library functions on their own, for comparing runtimes
     NGROUPS
 };
 

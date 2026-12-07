@@ -23,6 +23,9 @@ extern const struct Bench bench_memmove_large;
 extern const struct Bench bench_json_parse;
 extern const struct Bench bench_json_print;
 extern const struct Bench bench_wipeout_tris;
+extern const struct Bench bench_libc_strtod;
+extern const struct Bench bench_libc_printf;
+extern const struct Bench bench_libc_qsort;
 #ifdef BENCH_HAVE_NFS3
 extern const struct Bench bench_nfs3_project;
 extern const struct Bench bench_nfs3_clip;
@@ -54,6 +57,9 @@ const struct Bench *const BENCHES[] = {
     &bench_json_parse,
     &bench_json_print,
     &bench_wipeout_tris,
+    &bench_libc_strtod,
+    &bench_libc_printf,
+    &bench_libc_qsort,
 #ifdef BENCH_HAVE_NFS3
     &bench_nfs3_project,
     &bench_nfs3_clip,

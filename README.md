@@ -42,6 +42,9 @@ Results for compilers, GCC releases and options, CPUs and emulators are in
 | aesgcm | AmiSSL's OpenSSL 4.0.3 AES-128-GCM on TLS 1.3 records (gcc and vbcc) | AES table lookups, then GHASH's 64-bit shifts and XORs (about 60% of the time) |
 | chacha20poly1305 | AmiSSL's OpenSSL 4.0.3 ChaCha20-Poly1305 on TLS 1.3 records (gcc and vbcc) | ChaCha20's 32-bit adds, XORs and rotates, then Poly1305's 32x32->64 multiplies (about 47% of the time) |
 | x25519 | AmiSSL's OpenSSL 4.0.3 X25519, both ends of a TLS key exchange (gcc and vbcc) | signed 32x32->64 multiplies and carries over ten 26-bit limbs, constant-time table lookups |
+| strtod | 45 numbers: integers, prices, readings, physical constants, the extremes of a double | the C library's `strtod()`[^libcgroup] |
+| printf | the same numbers with `sprintf()`'s `%g` and `%.15g` | the C library's float formatting |
+| qsort | 2000 ints in four orders, 500 records by key, 500 strings | the C library's `qsort()`, through a comparison function |
 
 [^libc]: Out-of-line `memcpy`, `memset` and `memmove` are each compiler's
     own C library's, so these rows compare the compiler together with its
@@ -53,6 +56,16 @@ Results for compilers, GCC releases and options, CPUs and emulators are in
     rows measure the runtime about as much as the compiler.
 [^pieces]: 128 bytes is the size up to which the AmigaOS by-pieces hook
     expands a copy inline.
+[^libcgroup]: The `libc` group measures C library functions on their own,
+    to compare the C runtimes (`-mcrt=newlib`, `nix20`, `clib2`) and the
+    other compilers' libraries function by function. Each benchmark is one
+    function on a fixed mix of plain C89 inputs, so that SAS/C's and vbcc's
+    libraries take part too. The results are checked exactly: `strtod()`'s
+    against the same numbers written as C constants, `printf()`'s against
+    the strings a correct library prints, and `qsort()`'s on keys that leave
+    one correct order. A library that rounds wrongly fails the benchmark
+    rather than reporting a time. The group has a geomean of its own, and
+    the results tables can leave it out with `--skip-groups=libc`.
 
 
 ## Building
@@ -106,7 +119,8 @@ benchwork BENCH/M,LIST/S,REPEAT/K/N,MINTIME/K/N,FASTMEM/S,HELP/S
 
 - `BENCH`: the benchmarks to run, in this order; all of them when none is
   named. A group's name stands for all its benchmarks: `compression`,
-  `graphics`, `text`, `crypto` and `memory` (the copies and Dhrystone).
+  `graphics`, `text`, `crypto`, `memory` (the copies and Dhrystone) and
+  `libc` (C library functions on their own).
 - `LIST`: list the benchmarks and their groups.
 - `REPEAT`: timed repetitions of each benchmark, 3 by default.
 - `MINTIME`: loop over the work until each repetition lasts this many

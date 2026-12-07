@@ -181,7 +181,7 @@ static bool run_bench(const struct Bench *b, const struct BenchOptions *opts,
 }
 
 const char *const GROUP_NAMES[NGROUPS] = {
-    "compression", "graphics", "text", "crypto", "memory",
+    "compression", "graphics", "text", "crypto", "memory", "libc",
 };
 
 // The report ends with the geometric mean of the benchmarks' fastest times

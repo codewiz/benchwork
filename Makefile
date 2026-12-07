@@ -48,7 +48,8 @@ HARNESS_SRCS = \
 	benches/ftgrays.c \
 	benches/memcpy.c \
 	benches/json.c \
-	benches/wipeout.c
+	benches/wipeout.c \
+	benches/libc.c
 
 DHRY_SRCS = \
 	third_party/dhry/dhry_1.c \
