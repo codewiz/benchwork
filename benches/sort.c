@@ -10,19 +10,18 @@
 // it can emit as three shifts or as one shift and a mask; on a 68000 the
 // first costs 34 cycles and the second 18 (AmigaPorts/m68k-amigaos-gcc#471).
 // Around it are the scan loops, pointer compares and swaps of the partition,
-// and the recursion on the left part.
+// and the recursion on the left part. The right scan's pointer starts one
+// past the high bound and is decremented before it is read, so the partition
+// never forms a pointer before the array.
 //
 // The input is 201 longs, i * 3 as in bb2-c's bstr.sort201, in the order of
 // a Fisher-Yates shuffle with a fixed xorshift, so every compiler and runtime
 // sorts the same permutation. Sorted input would be the best case for a
 // middle pivot: even splits and no swaps. Each sort starts from a fresh copy
-// of the shuffled input; the 804-byte memcpy goes to Benchwork's own newlib
-// memcpy and is small next to the sort.
+// of the shuffled input; the 804-byte memcpy() is small next to the sort.
 //
 // The comparisons are inlined, as in Blitz Basic's Sort, which is what sets
-// this apart from the qsort workload: on these 201 longs it is about 3 times
-// as fast as newlib's and clib2's qsort() on a 68000, and 6 to 10 times as
-// fast as libnix's.
+// this apart from the qsort workload.
 //
 // Checking is not timed: afterwards the array must be 0, 3, 6, ..., and its
 // bytes are the check value.
@@ -41,22 +40,26 @@ static LONG *a, *input;
 static void sortlong(LONG *lo, LONG *hi) {
     while (lo < hi) {
         LONG pivot = lo[(ULONG)(hi - lo) >> 1];
-        LONG *i = lo, *j = hi;
+        LONG *i = lo, *j = hi + 1;
 
-        while (i <= j) {
+        while (i < j) {
             while (*i < pivot)
                 i++;
-            while (*j > pivot)
+            do
                 j--;
+            while (*j > pivot);
             if (i <= j) {
                 LONG t = *i;
 
                 *i++ = *j;
-                *j-- = t;
+                *j = t;
+            } else {
+                j++;
+                break;
             }
         }
-        if (lo < j)
-            sortlong(lo, j);
+        if (j - lo > 1)
+            sortlong(lo, j - 1);
         lo = i;
     }
 }
