@@ -1,48 +1,37 @@
 // SPDX-License-Identifier: 0BSD
 //
-// Block moves: the copies a compiler either expands inline or turns into a
-// library call, and the ones it must not get wrong.
+// Block copies: memcpy(), memmove() and struct assignment.
 //
-// None of the other workloads measures this directly, yet it is one of the
-// places where the m68k backend makes the largest differences. A copy whose
-// size is a compile-time constant can be expanded by pieces, as a run of
-// moves; one whose size is only known at run time becomes a call. Struct
-// assignment takes the same path as a constant-size memcpy, and an
-// overlapping move has to be done backwards, which is where a block-move
-// expander is most likely to be wrong rather than merely slow.
+// The compiler can expand a copy of constant size inline, and treats struct
+// assignment the same way; a size known only at run time needs a call to
+// memcpy(). An overlapping move may have to copy backwards, where compilers
+// are more likely to generate wrong code.
 //
-// A memcpy call lands in newlib's C memcpy (third_party/newlib), which
-// Benchwork links ahead of the C library and which the compiler under test
-// compiled; libnix's own memcpy would hand the work to exec CopyMem, whose
-// speed is the ROM's. memmove is whatever the C library's string.h offers,
-// as it is for any program; with libnix that is an inline call to its
-// prebuilt __bcopz.
+// memcpy() is newlib's C version (third_party/newlib), so it depends on the
+// compiler under test. libnix's would call exec's CopyMem(), which is in ROM.
+// memmove() is the C library's; libnix's is an inline call to its prebuilt
+// __bcopz().
 //
-// Each case is split at 128 bytes, the size up to which the AmigaOS by-pieces
-// hook expands a copy inline: below it the two policies mostly agree, above it
-// only an expander that takes over from the library does anything. The small
-// buckets spread their sizes across 64 bytes as well, since that is where an
-// expander that unrolls sixteen longwords per iteration turns into a loop.
+// The small benchmarks copy up to 128 bytes, which GCC for AmigaOS always
+// expands inline. Some sizes are around 64 bytes, where an expander that
+// unrolls 16 longwords starts to use a loop.
 //
 //   memcpy-small      constant sizes up to 128, aligned and odd, plus struct
 //                     assignment
 //   memcpy-large      constant sizes from 256 to 4096
-//   memcpy-var-small  small sizes the compiler cannot see: the call and
-//                     memcpy's head and tail handling
-//   memcpy-var-large  large ones: memcpy's unrolled longword loop
+//   memcpy-var-small  small sizes known only at run time: the call, and how
+//                     memcpy() copies the first and last bytes
+//   memcpy-var-large  large sizes known only at run time: memcpy()'s unrolled
+//                     loop
 //   memmove-small     overlapping moves up to 128 bytes, both directions
 //   memmove-large     the same at 2048 and 4096
 //
-// Neither expander accepts a run-time size, so the two var benchmarks always
-// measure the called memcpy; they are here to tell a change in how it is
-// compiled apart from a change in what the compiler inlines.
+// If the times of the other benchmarks change, the var benchmarks, which always
+// call memcpy(), show if it's because of memcpy() or of inlining.
 //
-// The checksum covers the whole destination buffer at the end of a run, so a
-// copy that moves the wrong bytes, or a backwards move that eats its own
-// source, changes the check value rather than the time. Each run leaves the
-// buffer as it found it, so the value is stable across runs: the copies
-// are a fixed function of the source, and the overlapping moves are done in
-// pairs that cancel.
+// The checksum covers the whole destination buffer, so it detects wrong
+// copies. It doesn't change between runs: they copy the same data, and each
+// overlapping move is followed by one in the other direction.
 
 #include <proto/exec.h>
 #include <exec/memory.h>
@@ -50,12 +39,11 @@
 
 #include "bench.h"
 
-// Big enough that the working set leaves the 68040's 4K caches, small enough
-// to stay comfortable on a 2 MB machine.
+// Larger than the caches, but small enough for 2 MB of memory.
 #define BUFSIZE (64L * 1024)
 
-// Repeats per phase, chosen so each benchmark lands around a second on a
-// 25 MHz 68040, in the same range as the other workloads.
+// Repeats per phase: each benchmark takes about a second on a 25 MHz 68040,
+// like the others.
 #define SMALL_REPS      57600
 #define SMALL_ODD_REPS  38400
 #define STRUCT_REPS     76800
@@ -68,9 +56,8 @@
 static UBYTE *src;
 static UBYTE *dst;
 
-// Sizes for the variable-size phases. Read through a volatile pointer so the
-// compiler cannot fold them into constants and expand the copy inline: these
-// phases exist to measure the call.
+// Sizes for the var benchmarks, which read them through a volatile pointer to
+// prevent inlining.
 static const ULONG VAR_SMALL_SIZES[] = {
     3, 7, 12, 16, 21, 32, 48, 64, 96, 128,
 };
@@ -81,16 +68,14 @@ static const ULONG VAR_LARGE_SIZES[] = {
 };
 #define NVAR_LARGE (sizeof(VAR_LARGE_SIZES) / sizeof(VAR_LARGE_SIZES[0]))
 
-// The structs a program actually copies: a few registers' worth, a small
-// record, and one at the by-pieces limit.
+// Structs of 8, 32 and 128 bytes.
 struct small { LONG a, b; };
 struct point { SHORT x, y, z, pad; };
 struct rec { ULONG id; UBYTE name[24]; LONG flags; };
 struct big { ULONG w[32]; };
 
-// The bytes each phase copies or moves per turn of its loop, for the rates
-// in the descriptors: keep them in step with the phases below. memcpy_setup()
-// checks the two that sum the size tables.
+// The bytes that each phase copies per repeat, for the rates. Keep them in sync
+// with the phases below; memcpy_setup() checks the VAR ones.
 #define SMALL_BYTES (4 + 8 + 12 + 16 + 24 + 32 + 48 + 64 + 96 + 128)
 #define SMALL_ODD_BYTES (5 + 9 + 13 + 27 + 33 + 45 + 67 + 99 + 125)
 #define STRUCT_BYTES (sizeof(struct small) + sizeof(struct point) + \
@@ -101,13 +86,11 @@ struct big { ULONG w[32]; };
 #define MOVE_SMALL_BYTES (2 * 128 + 2 * 64 + 2 * 32)
 #define MOVE_LARGE_BYTES (2 * 4096 + 2 * 2048)
 
-// Copy one constant size at a fixed offset. A macro rather than a function so
-// the size stays a literal at the call site, which is what lets the compiler
-// expand it by pieces.
+// A macro, so that LEN is a constant and the compiler can expand the copy
+// inline.
 #define COPY_CONST(off, len) memcpy(dst + (off), src + (off), (len))
 
-// Keeps every phase inside the buffer: the small phases touch at most 1152
-// bytes past their base, the large ones at most 12288.
+// The offset of repeat R, which leaves enough space for its copies.
 #define SMALL_BASE(r) (((r) * 512) & (BUFSIZE - 4096))
 #define LARGE_BASE(r) (((r) * 4096) & (BUFSIZE / 2 - 1) & ~4095L)
 
@@ -119,8 +102,7 @@ static void memcpy_teardown(void *state) {
     dst = NULL;
 }
 
-// The buffers stay in this file's globals; the hooks get the destination,
-// which every phase writes, as their state and result.
+// The state and the result of these benchmarks is the destination buffer.
 static void *memcpy_setup(void) {
     ULONG i, small = 0, large = 0;
     ULONG x = 2463534242UL;
@@ -138,17 +120,14 @@ static void *memcpy_setup(void) {
         return NULL;
     }
 
-    // Xorshift, so the bytes are not compressible and not all equal: a copy
-    // that drops or repeats a run then shows up in the checksum.
+    // Fill both buffers with random bytes, so that the checksum detects wrong
+    // copies and moves.
     for (i = 0; i < BUFSIZE; i++) {
         x ^= x << 13;
         x ^= x >> 17;
         x ^= x << 5;
         src[i] = (UBYTE)(x >> 24);
     }
-    // The destination is filled too, rather than zeroed: the overlapping moves
-    // work on it in place, and moving zeros over zeros would look correct
-    // however badly it went.
     for (i = 0; i < BUFSIZE; i++) {
         x ^= x << 13;
         x ^= x >> 17;
@@ -158,7 +137,7 @@ static void *memcpy_setup(void) {
     return dst;
 }
 
-// Constant sizes up to the by-pieces limit, at aligned offsets.
+// Constant sizes up to 128 bytes, at aligned offsets.
 static void phase_small(void) {
     ULONG r;
 
@@ -178,8 +157,8 @@ static void phase_small(void) {
     }
 }
 
-// The same sizes at offsets that are not a multiple of four, and at sizes that
-// do not divide evenly: the head and tail an expander handles byte by byte.
+// Constant sizes and offsets that aren't multiples of four, so that the copies
+// start and end with single bytes.
 static void phase_small_odd(void) {
     ULONG r;
 
@@ -198,9 +177,7 @@ static void phase_small_odd(void) {
     }
 }
 
-// Whole-struct assignment: the same expansion as a constant-size memcpy, but
-// reached through the type system, and the case bebbo's block-move work calls
-// a structural move.
+// Struct assignment.
 static void phase_struct(void) {
     ULONG r;
 
@@ -222,8 +199,7 @@ static void phase_struct(void) {
     }
 }
 
-// Constant sizes past the by-pieces limit, where the library call is the
-// default and only an expander that takes over changes anything.
+// Constant sizes above 128 bytes.
 static void phase_large(void) {
     ULONG r;
 
@@ -256,21 +232,19 @@ static void phase_var(const ULONG *sizes, ULONG count, ULONG reps,
     }
 }
 
-// Overlapping moves, both directions, in pairs that shift a block up and then
-// back down by the same distance. That restores the block and leaves only the
-// gap it was shifted across altered, which keeps the check value stable across
-// runs while still exercising both directions. A backwards move that
-// runs forwards smears one value over the range and the checksum changes.
+// Overlapping moves. Each pair moves a block up and back down.
+//
+// The offsets keep the blocks in different cache sets.
 static void phase_move_small(void) {
     ULONG r;
 
     for (r = 0; r < MOVE_SMALL_REPS; r++) {
         memmove(dst + 4, dst, 128);
         memmove(dst, dst + 4, 128);
-        memmove(dst + 1024 + 2, dst + 1024, 64);
-        memmove(dst + 1024, dst + 1024 + 2, 64);
-        memmove(dst + 2048 + 1, dst + 2048, 32);
-        memmove(dst + 2048, dst + 2048 + 1, 32);
+        memmove(dst + 256 + 2, dst + 256, 64);
+        memmove(dst + 256, dst + 256 + 2, 64);
+        memmove(dst + 512 + 1, dst + 512, 32);
+        memmove(dst + 512, dst + 512 + 1, 32);
     }
 }
 
