@@ -105,18 +105,26 @@ rc27=$tc-16.2-rc27
 vbcc_tc=${VBCC_TOOLCHAIN:-$rc20}
 run=(tools/bench-run.sh --results-dir "$results")
 
-o2="-O2 -fomit-frame-pointer"
-# --fpsp-emulate: on the 68040 and 68060 the FPU instructions they lack in
-# silicon, such as fsin, are emulated, as 68040.library and 68060.library do
-# on a booted machine. gcc 6.5 emits them.
-v030=(--clock-mhz 25 --cpu 68030 --fpu --cache "${libs[@]}")
-v040=(--clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate "${libs[@]}")
-v060=(--clock-mhz 50 --cpu 68060 --fpu --cache --fpsp-emulate "${libs[@]}")
+# --fpsp: on the 68040 and 68060 the FPU instructions they lack in silicon,
+# such as fsin, are emulated, as 68040.library and 68060.library do on a
+# booted machine. gcc 6.5 emits them.
+#
+# --cache --mem-wait: the caches, and the clocks to read a cache line and to
+# write, which Copperline's accelprobe measured on an A4000:
+# - 68030: motherboard RAM, less the 6 clocks of the measuring loop
+# - 68040: motherboard RAM with an A3640
+# - 68060: the RAM of a BFG9060
+v030=(--clock-mhz 25 --cpu 68030 --fpu --cache --mem-wait "12,6" "${libs[@]}")
+v040=(--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 "${libs[@]}")
+v060=(--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait "13.1,9.1" "${libs[@]}")
 
-# gcc 6.5 and the 16.2 releases the compilers page compares it with.
-"${run[@]}" "$tc-6.5" gcc-6.5.0b-O2-040 "-m68040 -m68881" "$o2" "${v040[@]}"
+# gcc 6.5 and the 16.2 releases the compilers page compares it with. Unlike
+# 16.2, 6.5 uses a frame pointer by default. Its libnix prints some numbers
+# wrong with %g, so its printf benchmark fails, and with it the run.
+"${run[@]}" "$tc-6.5" gcc-6.5.0b-O2-040 "-m68040 -m68881" \
+    "-O2 -fomit-frame-pointer" "${v040[@]}" || true
 for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 25 26 27; do
-    "${run[@]}" "$tc-16.2-rc$rc" "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" "$o2" \
+    "${run[@]}" "$tc-16.2-rc$rc" "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" -O2 \
         "${v040[@]}"
 done
 
@@ -124,15 +132,15 @@ done
 # include the JSON benchmarks, which the pages above have no other column for.
 for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27; do
     tools/bench-run.sh --results-dir "$results/releases" "$tc-16.2-rc$rc" \
-        "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" "$o2" "${v040[@]}"
+        "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" -O2 "${v040[@]}"
 done
 
 # The same on the 68000, soft float: the code that has no 32-bit multiply
-# or divide, nor an FPU.
+# or divide, nor an FPU. It has no cache, and fast RAM has no wait states.
 v000=(--clock-mhz 7.09 --cpu 68000 "${libs[@]}")
 for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27; do
     tools/bench-run.sh --results-dir "$results/releases" "$tc-16.2-rc$rc" \
-        "gcc-16.2-rc$rc-000-O2-000" -m68000 "$o2" "${v000[@]}"
+        "gcc-16.2-rc$rc-000-O2-000" -m68000 -O2 "${v000[@]}"
 done
 
 # Their code sizes, from the builds above and two other programs.
@@ -142,29 +150,29 @@ if [ -n "$odfs" ] && [ -n "$p96cts" ]; then
 fi
 
 # rc27's release binaries on the 68040.
-"${run[@]}" "$rc27" gcc-16.2-rc27-000-040 -m68000 "$o2" "${v040[@]}"
-"${run[@]}" "$rc27" gcc-16.2-rc27-020-040 -m68020 "$o2" "${v040[@]}"
-"${run[@]}" "$rc27" gcc-16.2-rc27-020fp-040 "-m68020-60 -m68881" "$o2" "${v040[@]}"
+"${run[@]}" "$rc27" gcc-16.2-rc27-000-040 -m68000 -O2 "${v040[@]}"
+"${run[@]}" "$rc27" gcc-16.2-rc27-020-040 -m68020 -O2 "${v040[@]}"
+"${run[@]}" "$rc27" gcc-16.2-rc27-020fp-040 "-m68020-60 -m68881" -O2 "${v040[@]}"
 
 # Optimization levels, on a 68030 with its instruction cache.
 for opt in O2 Os O3; do
     "${run[@]}" "$rc27" "gcc-16.2-rc27-030-$opt-030-cache" "-m68030 -m68881" \
-        "-$opt -fomit-frame-pointer" "${v030[@]}"
+        "-$opt" "${v030[@]}"
 done
 "${run[@]}" "$rc27" gcc-16.2-rc27-030-O2-lto-030-cache "-m68030 -m68881" \
-    "$o2 -flto" "${v030[@]}"
+    "-O2 -flto" "${v030[@]}"
 
 # The 68060.
-"${run[@]}" "$rc27" gcc-16.2-rc27-020fp-060-cache "-m68020-60 -m68881" "$o2" \
+"${run[@]}" "$rc27" gcc-16.2-rc27-020fp-060-cache "-m68020-60 -m68881" -O2 \
     "${v060[@]}"
-"${run[@]}" "$rc27" gcc-16.2-rc27-060fp-060-cache "-m68060 -m68881" "$o2" \
+"${run[@]}" "$rc27" gcc-16.2-rc27-060fp-060-cache "-m68060 -m68881" -O2 \
     "${v060[@]}"
 
 # Register arguments, two repetitions.
 for v in base: regparm2:-mregparm=2 regparm4:-mregparm=4 \
     sasregparm:-msasregparm; do
     "${run[@]}" --repeat 2 "$rc27" "gcc-16.2-rc27-${v%%:*}-040" \
-        "-m68040 -m68881" "$o2 ${v#*:}" "${v040[@]}"
+        "-m68040 -m68881" "-O2 ${v#*:}" "${v040[@]}"
 done
 
 # vbcc: the compiler from VBCC_TOOLCHAIN, with rc18's vc, config, headers
@@ -202,8 +210,10 @@ rm -rf "$work/build-sasc-040" "$work/benchwork-sasc-040"
 make -s -j2 CC="$SC" BUILD="$work/build-sasc" TARGET="$work/benchwork-sasc" \
     release-040 >"$work/build-sasc.log" 2>&1
 
-volamos "${v040[@]}" --stack 65536 -- "$work/benchwork-sasc-040" REPEAT 1 \
-    >"$results/sasc-6.58-040-040.txt" 2>&1
+# Its C library reads and prints some numbers wrong, so the strtod and printf
+# benchmarks fail, and with them the run.
+{ volamos "${v040[@]}" --stack 65536 -- "$work/benchwork-sasc-040" REPEAT 1 ||
+    true; } >"$results/sasc-6.58-040-040.txt" 2>&1
 echo "sasc: $(grep GEOMEAN "$results/sasc-6.58-040-040.txt")"
 
 # Any failure but vbcc's known ones would make the tables lie.

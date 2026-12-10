@@ -36,16 +36,16 @@
 <line class="grid" x1="717.7" y1="44" x2="717.7" y2="650" stroke-dasharray="3 4"/>
 <line class="grid" x1="748.9" y1="44" x2="748.9" y2="650" stroke-dasharray="3 4"/>
 <line class="grid" x1="780.0" y1="44" x2="780.0" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="64" y1="572.7" x2="780" y2="572.7"/>
-<text class="t axis" x="58" y="576.7" text-anchor="end">20 KB</text>
-<line class="grid" x1="64" y1="429.5" x2="780" y2="429.5"/>
-<text class="t axis" x="58" y="433.5" text-anchor="end">50 KB</text>
-<line class="grid" x1="64" y1="321.2" x2="780" y2="321.2" stroke-width="2"/>
-<text class="t axis" x="58" y="325.2" text-anchor="end">100 KB</text>
-<line class="grid" x1="64" y1="212.9" x2="780" y2="212.9"/>
-<text class="t axis" x="58" y="216.9" text-anchor="end">200 KB</text>
-<line class="grid" x1="64" y1="69.7" x2="780" y2="69.7"/>
-<text class="t axis" x="58" y="73.7" text-anchor="end">500 KB</text>
+<line class="grid" x1="64" y1="573.2" x2="780" y2="573.2"/>
+<text class="t axis" x="58" y="577.2" text-anchor="end">20 KB</text>
+<line class="grid" x1="64" y1="431.2" x2="780" y2="431.2"/>
+<text class="t axis" x="58" y="435.2" text-anchor="end">50 KB</text>
+<line class="grid" x1="64" y1="323.7" x2="780" y2="323.7" stroke-width="2"/>
+<text class="t axis" x="58" y="327.7" text-anchor="end">100 KB</text>
+<line class="grid" x1="64" y1="216.2" x2="780" y2="216.2"/>
+<text class="t axis" x="58" y="220.2" text-anchor="end">200 KB</text>
+<line class="grid" x1="64" y1="74.1" x2="780" y2="74.1"/>
+<text class="t axis" x="58" y="78.1" text-anchor="end">500 KB</text>
 <text class="t axis" x="64.0" y="670" text-anchor="middle">rc5</text>
 <text class="t axis" x="95.1" y="670" text-anchor="middle">rc6</text>
 <text class="t axis" x="126.3" y="670" text-anchor="middle">rc7</text>
@@ -70,361 +70,361 @@
 <text class="t axis" x="717.7" y="670" text-anchor="middle">rc26</text>
 <text class="t axis" x="748.9" y="670" text-anchor="middle">rc27</text>
 <text class="t axis" x="766.0" y="670" text-anchor="start">rc28-pre</text>
-<path class="k4" d="M64.0,51.6L95.1,51.6L126.3,51.6L157.4,51.6L188.5,51.6L219.7,51.6L250.8,57.7L281.9,68.7L313.0,68.7L344.2,63.0L375.3,63.0L406.4,63.0L437.6,66.0L468.7,67.9L499.8,67.2L531.0,67.2L562.1,67.1L593.2,79.8L624.3,79.8L655.5,79.9L686.6,81.3L717.7,81.9L748.9,76.9L780.0,62.9" fill="none" stroke-width="2" stroke-linejoin="round"><title>benchwork-000</title></path>
+<path class="k4" d="M64.0,51.6L95.1,51.6L126.3,51.6L157.4,51.6L188.5,51.6L219.7,51.6L250.8,57.7L281.9,68.8L313.0,68.8L344.2,63.3L375.3,63.3L406.4,63.3L437.6,66.2L468.7,68.0L499.8,67.3L531.0,67.3L562.1,67.2L593.2,79.4L624.3,79.4L655.5,79.6L686.6,80.9L717.7,81.5L748.9,76.6L780.0,82.4" fill="none" stroke-width="2" stroke-linejoin="round"><title>benchwork-000</title></path>
 <circle class="s4 ring" cx="64.0" cy="51.6" r="4"/>
-<circle cx="64.0" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc5: 574944 bytes, +0.00%</title></circle>
+<circle cx="64.0" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc5: 592064 bytes, +0.00%</title></circle>
 <circle class="s4 ring" cx="95.1" cy="51.6" r="4"/>
-<circle cx="95.1" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc6: 574944 bytes, +0.00%</title></circle>
+<circle cx="95.1" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc6: 592064 bytes, +0.00%</title></circle>
 <circle class="s4 ring" cx="126.3" cy="51.6" r="4"/>
-<circle cx="126.3" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc7: 574944 bytes, +0.00%</title></circle>
+<circle cx="126.3" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc7: 592064 bytes, +0.00%</title></circle>
 <circle class="s4 ring" cx="157.4" cy="51.6" r="4"/>
-<circle cx="157.4" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc8: 574944 bytes, +0.00%</title></circle>
+<circle cx="157.4" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc8: 592064 bytes, +0.00%</title></circle>
 <circle class="s4 ring" cx="188.5" cy="51.6" r="4"/>
-<circle cx="188.5" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc9: 574944 bytes, +0.00%</title></circle>
+<circle cx="188.5" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc9: 592064 bytes, +0.00%</title></circle>
 <circle class="s4 ring" cx="219.7" cy="51.6" r="4"/>
-<circle cx="219.7" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc10: 574904 bytes, -0.01%</title></circle>
+<circle cx="219.7" cy="51.6" r="7" fill="transparent"><title>benchwork-000 rc10: 591932 bytes, -0.02%</title></circle>
 <circle class="s4 ring" cx="250.8" cy="57.7" r="4"/>
-<circle cx="250.8" cy="57.7" r="7" fill="transparent"><title>benchwork-000 rc11: 552956 bytes, -3.82%</title></circle>
-<circle class="s4 ring" cx="281.9" cy="68.7" r="4"/>
-<circle cx="281.9" cy="68.7" r="7" fill="transparent"><title>benchwork-000 rc12: 515384 bytes, -10.36%</title></circle>
-<circle class="s4 ring" cx="313.0" cy="68.7" r="4"/>
-<circle cx="313.0" cy="68.7" r="7" fill="transparent"><title>benchwork-000 rc13: 515384 bytes, -10.36%</title></circle>
-<circle class="s4 ring" cx="344.2" cy="63.0" r="4"/>
-<circle cx="344.2" cy="63.0" r="7" fill="transparent"><title>benchwork-000 rc14: 534628 bytes, -7.01%</title></circle>
-<circle class="s4 ring" cx="375.3" cy="63.0" r="4"/>
-<circle cx="375.3" cy="63.0" r="7" fill="transparent"><title>benchwork-000 rc15: 534632 bytes, -7.01%</title></circle>
-<circle class="s4 ring" cx="406.4" cy="63.0" r="4"/>
-<circle cx="406.4" cy="63.0" r="7" fill="transparent"><title>benchwork-000 rc16: 534628 bytes, -7.01%</title></circle>
-<circle class="s4 ring" cx="437.6" cy="66.0" r="4"/>
-<circle cx="437.6" cy="66.0" r="7" fill="transparent"><title>benchwork-000 rc17: 524464 bytes, -8.78%</title></circle>
-<circle class="s4 ring" cx="468.7" cy="67.9" r="4"/>
-<circle cx="468.7" cy="67.9" r="7" fill="transparent"><title>benchwork-000 rc18: 518028 bytes, -9.90%</title></circle>
-<circle class="s4 ring" cx="499.8" cy="67.2" r="4"/>
-<circle cx="499.8" cy="67.2" r="7" fill="transparent"><title>benchwork-000 rc19: 520260 bytes, -9.51%</title></circle>
-<circle class="s4 ring" cx="531.0" cy="67.2" r="4"/>
-<circle cx="531.0" cy="67.2" r="7" fill="transparent"><title>benchwork-000 rc20: 520260 bytes, -9.51%</title></circle>
-<circle class="s4 ring" cx="562.1" cy="67.1" r="4"/>
-<circle cx="562.1" cy="67.1" r="7" fill="transparent"><title>benchwork-000 rc21: 520708 bytes, -9.43%</title></circle>
-<circle class="s4 ring" cx="593.2" cy="79.8" r="4"/>
-<circle cx="593.2" cy="79.8" r="7" fill="transparent"><title>benchwork-000 rc22: 480200 bytes, -16.48%</title></circle>
-<circle class="s4 ring" cx="624.3" cy="79.8" r="4"/>
-<circle cx="624.3" cy="79.8" r="7" fill="transparent"><title>benchwork-000 rc23: 480156 bytes, -16.49%</title></circle>
-<circle class="s4 ring" cx="655.5" cy="79.9" r="4"/>
-<circle cx="655.5" cy="79.9" r="7" fill="transparent"><title>benchwork-000 rc24: 479712 bytes, -16.56%</title></circle>
-<circle class="s4 ring" cx="686.6" cy="81.3" r="4"/>
-<circle cx="686.6" cy="81.3" r="7" fill="transparent"><title>benchwork-000 rc25: 475464 bytes, -17.30%</title></circle>
-<circle class="s4 ring" cx="717.7" cy="81.9" r="4"/>
-<circle cx="717.7" cy="81.9" r="7" fill="transparent"><title>benchwork-000 rc26: 473712 bytes, -17.61%</title></circle>
-<circle class="s4 ring" cx="748.9" cy="76.9" r="4"/>
-<circle cx="748.9" cy="76.9" r="7" fill="transparent"><title>benchwork-000 rc27: 489136 bytes, -14.92%</title></circle>
-<circle class="s4 ring" cx="780.0" cy="62.9" r="4"/>
-<circle cx="780.0" cy="62.9" r="7" fill="transparent"><title>benchwork-000 rc28-pre: 535004 bytes, -6.95%</title></circle>
-<path class="grid" d="M782,62.9 L790,62.9 h6" fill="none"/>
-<text class="t" x="800" y="66.9">benchwork-000</text>
-<path class="k4" d="M64.0,109.2L95.1,109.2L126.3,109.2L157.4,109.2L188.5,109.2L219.7,109.3L250.8,114.9L281.9,124.4L313.0,124.4L344.2,116.9L375.3,116.9L406.4,116.9L437.6,121.1L468.7,121.2L499.8,121.2L531.0,121.2L562.1,121.2L593.2,121.2L624.3,121.2L655.5,121.4L686.6,122.0L717.7,122.5L748.9,116.8L780.0,102.4" fill="none" stroke-width="2" stroke-linejoin="round"><title>objects</title></path>
-<circle class="s4 ring" cx="64.0" cy="109.2" r="4"/>
-<circle cx="64.0" cy="109.2" r="7" fill="transparent"><title>objects rc5: 397608 bytes, +0.00%</title></circle>
-<circle class="s4 ring" cx="95.1" cy="109.2" r="4"/>
-<circle cx="95.1" cy="109.2" r="7" fill="transparent"><title>objects rc6: 397608 bytes, +0.00%</title></circle>
-<circle class="s4 ring" cx="126.3" cy="109.2" r="4"/>
-<circle cx="126.3" cy="109.2" r="7" fill="transparent"><title>objects rc7: 397608 bytes, +0.00%</title></circle>
-<circle class="s4 ring" cx="157.4" cy="109.2" r="4"/>
-<circle cx="157.4" cy="109.2" r="7" fill="transparent"><title>objects rc8: 397608 bytes, +0.00%</title></circle>
-<circle class="s4 ring" cx="188.5" cy="109.2" r="4"/>
-<circle cx="188.5" cy="109.2" r="7" fill="transparent"><title>objects rc9: 397608 bytes, +0.00%</title></circle>
-<circle class="s4 ring" cx="219.7" cy="109.3" r="4"/>
-<circle cx="219.7" cy="109.3" r="7" fill="transparent"><title>objects rc10: 397564 bytes, -0.01%</title></circle>
-<circle class="s4 ring" cx="250.8" cy="114.9" r="4"/>
-<circle cx="250.8" cy="114.9" r="7" fill="transparent"><title>objects rc11: 383524 bytes, -3.54%</title></circle>
-<circle class="s4 ring" cx="281.9" cy="124.4" r="4"/>
-<circle cx="281.9" cy="124.4" r="7" fill="transparent"><title>objects rc12: 360876 bytes, -9.24%</title></circle>
-<circle class="s4 ring" cx="313.0" cy="124.4" r="4"/>
-<circle cx="313.0" cy="124.4" r="7" fill="transparent"><title>objects rc13: 360876 bytes, -9.24%</title></circle>
-<circle class="s4 ring" cx="344.2" cy="116.9" r="4"/>
-<circle cx="344.2" cy="116.9" r="7" fill="transparent"><title>objects rc14: 378628 bytes, -4.77%</title></circle>
-<circle class="s4 ring" cx="375.3" cy="116.9" r="4"/>
-<circle cx="375.3" cy="116.9" r="7" fill="transparent"><title>objects rc15: 378628 bytes, -4.77%</title></circle>
-<circle class="s4 ring" cx="406.4" cy="116.9" r="4"/>
-<circle cx="406.4" cy="116.9" r="7" fill="transparent"><title>objects rc16: 378628 bytes, -4.77%</title></circle>
-<circle class="s4 ring" cx="437.6" cy="121.1" r="4"/>
-<circle cx="437.6" cy="121.1" r="7" fill="transparent"><title>objects rc17: 368564 bytes, -7.30%</title></circle>
-<circle class="s4 ring" cx="468.7" cy="121.2" r="4"/>
-<circle cx="468.7" cy="121.2" r="7" fill="transparent"><title>objects rc18: 368432 bytes, -7.34%</title></circle>
-<circle class="s4 ring" cx="499.8" cy="121.2" r="4"/>
-<circle cx="499.8" cy="121.2" r="7" fill="transparent"><title>objects rc19: 368284 bytes, -7.38%</title></circle>
-<circle class="s4 ring" cx="531.0" cy="121.2" r="4"/>
-<circle cx="531.0" cy="121.2" r="7" fill="transparent"><title>objects rc20: 368284 bytes, -7.38%</title></circle>
-<circle class="s4 ring" cx="562.1" cy="121.2" r="4"/>
-<circle cx="562.1" cy="121.2" r="7" fill="transparent"><title>objects rc21: 368284 bytes, -7.38%</title></circle>
-<circle class="s4 ring" cx="593.2" cy="121.2" r="4"/>
-<circle cx="593.2" cy="121.2" r="7" fill="transparent"><title>objects rc22: 368284 bytes, -7.38%</title></circle>
-<circle class="s4 ring" cx="624.3" cy="121.2" r="4"/>
-<circle cx="624.3" cy="121.2" r="7" fill="transparent"><title>objects rc23: 368240 bytes, -7.39%</title></circle>
-<circle class="s4 ring" cx="655.5" cy="121.4" r="4"/>
-<circle cx="655.5" cy="121.4" r="7" fill="transparent"><title>objects rc24: 367896 bytes, -7.47%</title></circle>
-<circle class="s4 ring" cx="686.6" cy="122.0" r="4"/>
-<circle cx="686.6" cy="122.0" r="7" fill="transparent"><title>objects rc25: 366424 bytes, -7.84%</title></circle>
-<circle class="s4 ring" cx="717.7" cy="122.5" r="4"/>
-<circle cx="717.7" cy="122.5" r="7" fill="transparent"><title>objects rc26: 365380 bytes, -8.11%</title></circle>
-<circle class="s4 ring" cx="748.9" cy="116.8" r="4"/>
-<circle cx="748.9" cy="116.8" r="7" fill="transparent"><title>objects rc27: 378720 bytes, -4.75%</title></circle>
-<circle class="s4 ring" cx="780.0" cy="102.4" r="4"/>
-<circle cx="780.0" cy="102.4" r="7" fill="transparent"><title>objects rc28-pre: 415504 bytes, +4.50%</title></circle>
-<path class="grid" d="M782,102.4 L790,102.4 h6" fill="none"/>
-<text class="t" x="800" y="106.4">objects</text>
-<path class="k3" d="M64.0,425.0L95.1,425.0L126.3,425.0L157.4,425.0L188.5,425.0L219.7,425.0L250.8,427.5L281.9,427.7L313.0,427.7L344.2,420.7L375.3,420.7L406.4,420.7L437.6,421.7L468.7,421.7L499.8,421.8L531.0,421.8L562.1,421.8L593.2,421.8L624.3,421.8L655.5,421.8L686.6,421.8L717.7,427.1L748.9,397.5L780.0,387.0" fill="none" stroke-width="2" stroke-linejoin="round"><title>curve25519.o</title></path>
-<circle class="s3 ring" cx="64.0" cy="425.0" r="4"/>
-<circle cx="64.0" cy="425.0" r="7" fill="transparent"><title>curve25519.o rc5: 52684 bytes, +0.00%</title></circle>
-<circle class="s3 ring" cx="95.1" cy="425.0" r="4"/>
-<circle cx="95.1" cy="425.0" r="7" fill="transparent"><title>curve25519.o rc6: 52684 bytes, +0.00%</title></circle>
-<circle class="s3 ring" cx="126.3" cy="425.0" r="4"/>
-<circle cx="126.3" cy="425.0" r="7" fill="transparent"><title>curve25519.o rc7: 52684 bytes, +0.00%</title></circle>
-<circle class="s3 ring" cx="157.4" cy="425.0" r="4"/>
-<circle cx="157.4" cy="425.0" r="7" fill="transparent"><title>curve25519.o rc8: 52684 bytes, +0.00%</title></circle>
-<circle class="s3 ring" cx="188.5" cy="425.0" r="4"/>
-<circle cx="188.5" cy="425.0" r="7" fill="transparent"><title>curve25519.o rc9: 52684 bytes, +0.00%</title></circle>
-<circle class="s3 ring" cx="219.7" cy="425.0" r="4"/>
-<circle cx="219.7" cy="425.0" r="7" fill="transparent"><title>curve25519.o rc10: 52684 bytes, +0.00%</title></circle>
-<circle class="s3 ring" cx="250.8" cy="427.5" r="4"/>
-<circle cx="250.8" cy="427.5" r="7" fill="transparent"><title>curve25519.o rc11: 51848 bytes, -1.59%</title></circle>
-<circle class="s3 ring" cx="281.9" cy="427.7" r="4"/>
-<circle cx="281.9" cy="427.7" r="7" fill="transparent"><title>curve25519.o rc12: 51780 bytes, -1.72%</title></circle>
-<circle class="s3 ring" cx="313.0" cy="427.7" r="4"/>
-<circle cx="313.0" cy="427.7" r="7" fill="transparent"><title>curve25519.o rc13: 51780 bytes, -1.72%</title></circle>
-<circle class="s3 ring" cx="344.2" cy="420.7" r="4"/>
-<circle cx="344.2" cy="420.7" r="7" fill="transparent"><title>curve25519.o rc14: 54160 bytes, +2.80%</title></circle>
-<circle class="s3 ring" cx="375.3" cy="420.7" r="4"/>
-<circle cx="375.3" cy="420.7" r="7" fill="transparent"><title>curve25519.o rc15: 54160 bytes, +2.80%</title></circle>
-<circle class="s3 ring" cx="406.4" cy="420.7" r="4"/>
-<circle cx="406.4" cy="420.7" r="7" fill="transparent"><title>curve25519.o rc16: 54160 bytes, +2.80%</title></circle>
-<circle class="s3 ring" cx="437.6" cy="421.7" r="4"/>
-<circle cx="437.6" cy="421.7" r="7" fill="transparent"><title>curve25519.o rc17: 53836 bytes, +2.19%</title></circle>
-<circle class="s3 ring" cx="468.7" cy="421.7" r="4"/>
-<circle cx="468.7" cy="421.7" r="7" fill="transparent"><title>curve25519.o rc18: 53836 bytes, +2.19%</title></circle>
-<circle class="s3 ring" cx="499.8" cy="421.8" r="4"/>
-<circle cx="499.8" cy="421.8" r="7" fill="transparent"><title>curve25519.o rc19: 53792 bytes, +2.10%</title></circle>
-<circle class="s3 ring" cx="531.0" cy="421.8" r="4"/>
-<circle cx="531.0" cy="421.8" r="7" fill="transparent"><title>curve25519.o rc20: 53792 bytes, +2.10%</title></circle>
-<circle class="s3 ring" cx="562.1" cy="421.8" r="4"/>
-<circle cx="562.1" cy="421.8" r="7" fill="transparent"><title>curve25519.o rc21: 53792 bytes, +2.10%</title></circle>
-<circle class="s3 ring" cx="593.2" cy="421.8" r="4"/>
-<circle cx="593.2" cy="421.8" r="7" fill="transparent"><title>curve25519.o rc22: 53792 bytes, +2.10%</title></circle>
-<circle class="s3 ring" cx="624.3" cy="421.8" r="4"/>
-<circle cx="624.3" cy="421.8" r="7" fill="transparent"><title>curve25519.o rc23: 53792 bytes, +2.10%</title></circle>
-<circle class="s3 ring" cx="655.5" cy="421.8" r="4"/>
-<circle cx="655.5" cy="421.8" r="7" fill="transparent"><title>curve25519.o rc24: 53800 bytes, +2.12%</title></circle>
-<circle class="s3 ring" cx="686.6" cy="421.8" r="4"/>
-<circle cx="686.6" cy="421.8" r="7" fill="transparent"><title>curve25519.o rc25: 53796 bytes, +2.11%</title></circle>
-<circle class="s3 ring" cx="717.7" cy="427.1" r="4"/>
-<circle cx="717.7" cy="427.1" r="7" fill="transparent"><title>curve25519.o rc26: 51992 bytes, -1.31%</title></circle>
-<circle class="s3 ring" cx="748.9" cy="397.5" r="4"/>
-<circle cx="748.9" cy="397.5" r="7" fill="transparent"><title>curve25519.o rc27: 62836 bytes, +19.27%</title></circle>
-<circle class="s3 ring" cx="780.0" cy="387.0" r="4"/>
-<circle cx="780.0" cy="387.0" r="7" fill="transparent"><title>curve25519.o rc28-pre: 67188 bytes, +27.53%</title></circle>
-<path class="grid" d="M782,387.0 L790,387.0 h6" fill="none"/>
-<text class="t" x="800" y="391.0">curve25519.o</text>
-<path class="k0" d="M64.0,542.6L95.1,542.6L126.3,542.6L157.4,542.6L188.5,542.6L219.7,542.6L250.8,554.3L281.9,569.6L313.0,569.6L344.2,569.3L375.3,569.3L406.4,569.3L437.6,569.3L468.7,569.3L499.8,569.3L531.0,569.3L562.1,569.3L593.2,569.3L624.3,569.5L655.5,569.8L686.6,570.2L717.7,569.0L748.9,566.4L780.0,565.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>pngread.o</title></path>
-<circle class="s0 ring" cx="64.0" cy="542.6" r="4"/>
-<circle cx="64.0" cy="542.6" r="7" fill="transparent"><title>pngread.o rc5: 24832 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="95.1" cy="542.6" r="4"/>
-<circle cx="95.1" cy="542.6" r="7" fill="transparent"><title>pngread.o rc6: 24832 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="126.3" cy="542.6" r="4"/>
-<circle cx="126.3" cy="542.6" r="7" fill="transparent"><title>pngread.o rc7: 24832 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="157.4" cy="542.6" r="4"/>
-<circle cx="157.4" cy="542.6" r="7" fill="transparent"><title>pngread.o rc8: 24832 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="188.5" cy="542.6" r="4"/>
-<circle cx="188.5" cy="542.6" r="7" fill="transparent"><title>pngread.o rc9: 24832 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="219.7" cy="542.6" r="4"/>
-<circle cx="219.7" cy="542.6" r="7" fill="transparent"><title>pngread.o rc10: 24832 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="250.8" cy="554.3" r="4"/>
-<circle cx="250.8" cy="554.3" r="7" fill="transparent"><title>pngread.o rc11: 23036 bytes, -7.23%</title></circle>
-<circle class="s0 ring" cx="281.9" cy="569.6" r="4"/>
-<circle cx="281.9" cy="569.6" r="7" fill="transparent"><title>pngread.o rc12: 20884 bytes, -15.90%</title></circle>
-<circle class="s0 ring" cx="313.0" cy="569.6" r="4"/>
-<circle cx="313.0" cy="569.6" r="7" fill="transparent"><title>pngread.o rc13: 20884 bytes, -15.90%</title></circle>
-<circle class="s0 ring" cx="344.2" cy="569.3" r="4"/>
-<circle cx="344.2" cy="569.3" r="7" fill="transparent"><title>pngread.o rc14: 20920 bytes, -15.75%</title></circle>
-<circle class="s0 ring" cx="375.3" cy="569.3" r="4"/>
-<circle cx="375.3" cy="569.3" r="7" fill="transparent"><title>pngread.o rc15: 20920 bytes, -15.75%</title></circle>
-<circle class="s0 ring" cx="406.4" cy="569.3" r="4"/>
-<circle cx="406.4" cy="569.3" r="7" fill="transparent"><title>pngread.o rc16: 20920 bytes, -15.75%</title></circle>
-<circle class="s0 ring" cx="437.6" cy="569.3" r="4"/>
-<circle cx="437.6" cy="569.3" r="7" fill="transparent"><title>pngread.o rc17: 20920 bytes, -15.75%</title></circle>
-<circle class="s0 ring" cx="468.7" cy="569.3" r="4"/>
-<circle cx="468.7" cy="569.3" r="7" fill="transparent"><title>pngread.o rc18: 20920 bytes, -15.75%</title></circle>
-<circle class="s0 ring" cx="499.8" cy="569.3" r="4"/>
-<circle cx="499.8" cy="569.3" r="7" fill="transparent"><title>pngread.o rc19: 20928 bytes, -15.72%</title></circle>
-<circle class="s0 ring" cx="531.0" cy="569.3" r="4"/>
-<circle cx="531.0" cy="569.3" r="7" fill="transparent"><title>pngread.o rc20: 20928 bytes, -15.72%</title></circle>
-<circle class="s0 ring" cx="562.1" cy="569.3" r="4"/>
-<circle cx="562.1" cy="569.3" r="7" fill="transparent"><title>pngread.o rc21: 20928 bytes, -15.72%</title></circle>
-<circle class="s0 ring" cx="593.2" cy="569.3" r="4"/>
-<circle cx="593.2" cy="569.3" r="7" fill="transparent"><title>pngread.o rc22: 20928 bytes, -15.72%</title></circle>
-<circle class="s0 ring" cx="624.3" cy="569.5" r="4"/>
-<circle cx="624.3" cy="569.5" r="7" fill="transparent"><title>pngread.o rc23: 20896 bytes, -15.85%</title></circle>
-<circle class="s0 ring" cx="655.5" cy="569.8" r="4"/>
-<circle cx="655.5" cy="569.8" r="7" fill="transparent"><title>pngread.o rc24: 20864 bytes, -15.98%</title></circle>
-<circle class="s0 ring" cx="686.6" cy="570.2" r="4"/>
-<circle cx="686.6" cy="570.2" r="7" fill="transparent"><title>pngread.o rc25: 20804 bytes, -16.22%</title></circle>
-<circle class="s0 ring" cx="717.7" cy="569.0" r="4"/>
-<circle cx="717.7" cy="569.0" r="7" fill="transparent"><title>pngread.o rc26: 20964 bytes, -15.58%</title></circle>
-<circle class="s0 ring" cx="748.9" cy="566.4" r="4"/>
-<circle cx="748.9" cy="566.4" r="7" fill="transparent"><title>pngread.o rc27: 21320 bytes, -14.14%</title></circle>
-<circle class="s0 ring" cx="780.0" cy="565.2" r="4"/>
-<circle cx="780.0" cy="565.2" r="7" fill="transparent"><title>pngread.o rc28-pre: 21480 bytes, -13.50%</title></circle>
-<path class="grid" d="M782,565.2 L790,565.2 h6" fill="none"/>
-<text class="t" x="800" y="569.2">pngread.o</text>
-<path class="k5" d="M64.0,613.7L95.1,613.7L126.3,613.7L157.4,613.7L188.5,613.7L219.7,613.7L250.8,629.3L281.9,638.5L313.0,638.5L344.2,623.9L375.3,623.9L406.4,623.9L437.6,623.9L468.7,624.8L499.8,624.9L531.0,624.9L562.1,624.9L593.2,624.9L624.3,623.8L655.5,623.5L686.6,626.7L717.7,628.0L748.9,628.0L780.0,566.8" fill="none" stroke-width="2" stroke-linejoin="round"><title>cJSON.o</title></path>
-<circle class="s5 ring" cx="64.0" cy="613.7" r="4"/>
-<circle cx="64.0" cy="613.7" r="7" fill="transparent"><title>cJSON.o rc5: 15744 bytes, +0.00%</title></circle>
-<circle class="s5 ring" cx="95.1" cy="613.7" r="4"/>
-<circle cx="95.1" cy="613.7" r="7" fill="transparent"><title>cJSON.o rc6: 15744 bytes, +0.00%</title></circle>
-<circle class="s5 ring" cx="126.3" cy="613.7" r="4"/>
-<circle cx="126.3" cy="613.7" r="7" fill="transparent"><title>cJSON.o rc7: 15744 bytes, +0.00%</title></circle>
-<circle class="s5 ring" cx="157.4" cy="613.7" r="4"/>
-<circle cx="157.4" cy="613.7" r="7" fill="transparent"><title>cJSON.o rc8: 15744 bytes, +0.00%</title></circle>
-<circle class="s5 ring" cx="188.5" cy="613.7" r="4"/>
-<circle cx="188.5" cy="613.7" r="7" fill="transparent"><title>cJSON.o rc9: 15744 bytes, +0.00%</title></circle>
-<circle class="s5 ring" cx="219.7" cy="613.7" r="4"/>
-<circle cx="219.7" cy="613.7" r="7" fill="transparent"><title>cJSON.o rc10: 15744 bytes, +0.00%</title></circle>
-<circle class="s5 ring" cx="250.8" cy="629.3" r="4"/>
-<circle cx="250.8" cy="629.3" r="7" fill="transparent"><title>cJSON.o rc11: 14252 bytes, -9.48%</title></circle>
-<circle class="s5 ring" cx="281.9" cy="638.5" r="4"/>
-<circle cx="281.9" cy="638.5" r="7" fill="transparent"><title>cJSON.o rc12: 13436 bytes, -14.66%</title></circle>
-<circle class="s5 ring" cx="313.0" cy="638.5" r="4"/>
-<circle cx="313.0" cy="638.5" r="7" fill="transparent"><title>cJSON.o rc13: 13436 bytes, -14.66%</title></circle>
-<circle class="s5 ring" cx="344.2" cy="623.9" r="4"/>
-<circle cx="344.2" cy="623.9" r="7" fill="transparent"><title>cJSON.o rc14: 14756 bytes, -6.28%</title></circle>
-<circle class="s5 ring" cx="375.3" cy="623.9" r="4"/>
-<circle cx="375.3" cy="623.9" r="7" fill="transparent"><title>cJSON.o rc15: 14756 bytes, -6.28%</title></circle>
-<circle class="s5 ring" cx="406.4" cy="623.9" r="4"/>
-<circle cx="406.4" cy="623.9" r="7" fill="transparent"><title>cJSON.o rc16: 14756 bytes, -6.28%</title></circle>
-<circle class="s5 ring" cx="437.6" cy="623.9" r="4"/>
-<circle cx="437.6" cy="623.9" r="7" fill="transparent"><title>cJSON.o rc17: 14756 bytes, -6.28%</title></circle>
-<circle class="s5 ring" cx="468.7" cy="624.8" r="4"/>
-<circle cx="468.7" cy="624.8" r="7" fill="transparent"><title>cJSON.o rc18: 14672 bytes, -6.81%</title></circle>
-<circle class="s5 ring" cx="499.8" cy="624.9" r="4"/>
-<circle cx="499.8" cy="624.9" r="7" fill="transparent"><title>cJSON.o rc19: 14660 bytes, -6.89%</title></circle>
-<circle class="s5 ring" cx="531.0" cy="624.9" r="4"/>
-<circle cx="531.0" cy="624.9" r="7" fill="transparent"><title>cJSON.o rc20: 14660 bytes, -6.89%</title></circle>
-<circle class="s5 ring" cx="562.1" cy="624.9" r="4"/>
-<circle cx="562.1" cy="624.9" r="7" fill="transparent"><title>cJSON.o rc21: 14660 bytes, -6.89%</title></circle>
-<circle class="s5 ring" cx="593.2" cy="624.9" r="4"/>
-<circle cx="593.2" cy="624.9" r="7" fill="transparent"><title>cJSON.o rc22: 14660 bytes, -6.89%</title></circle>
-<circle class="s5 ring" cx="624.3" cy="623.8" r="4"/>
-<circle cx="624.3" cy="623.8" r="7" fill="transparent"><title>cJSON.o rc23: 14764 bytes, -6.22%</title></circle>
-<circle class="s5 ring" cx="655.5" cy="623.5" r="4"/>
-<circle cx="655.5" cy="623.5" r="7" fill="transparent"><title>cJSON.o rc24: 14788 bytes, -6.07%</title></circle>
-<circle class="s5 ring" cx="686.6" cy="626.7" r="4"/>
-<circle cx="686.6" cy="626.7" r="7" fill="transparent"><title>cJSON.o rc25: 14488 bytes, -7.98%</title></circle>
-<circle class="s5 ring" cx="717.7" cy="628.0" r="4"/>
-<circle cx="717.7" cy="628.0" r="7" fill="transparent"><title>cJSON.o rc26: 14368 bytes, -8.74%</title></circle>
-<circle class="s5 ring" cx="748.9" cy="628.0" r="4"/>
-<circle cx="748.9" cy="628.0" r="7" fill="transparent"><title>cJSON.o rc27: 14368 bytes, -8.74%</title></circle>
-<circle class="s5 ring" cx="780.0" cy="566.8" r="4"/>
-<circle cx="780.0" cy="566.8" r="7" fill="transparent"><title>cJSON.o rc28-pre: 21268 bytes, +35.09%</title></circle>
-<path class="grid" d="M782,566.8 L790,578.2 h6" fill="none"/>
-<text class="t" x="800" y="582.2">cJSON.o</text>
-<path class="k0" d="M64.0,621.7L95.1,621.7L126.3,621.7L157.4,621.7L188.5,621.7L219.7,621.7L250.8,623.7L281.9,640.3L313.0,640.3L344.2,640.2L375.3,640.2L406.4,640.2L437.6,640.2L468.7,640.2L499.8,640.4L531.0,640.4L562.1,640.4L593.2,640.4L624.3,640.4L655.5,640.4L686.6,641.5L717.7,642.4L748.9,641.9L780.0,610.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>deflate.o</title></path>
-<circle class="s0 ring" cx="64.0" cy="621.7" r="4"/>
-<circle cx="64.0" cy="621.7" r="7" fill="transparent"><title>deflate.o rc5: 14960 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="95.1" cy="621.7" r="4"/>
-<circle cx="95.1" cy="621.7" r="7" fill="transparent"><title>deflate.o rc6: 14960 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="126.3" cy="621.7" r="4"/>
-<circle cx="126.3" cy="621.7" r="7" fill="transparent"><title>deflate.o rc7: 14960 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="157.4" cy="621.7" r="4"/>
-<circle cx="157.4" cy="621.7" r="7" fill="transparent"><title>deflate.o rc8: 14960 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="188.5" cy="621.7" r="4"/>
-<circle cx="188.5" cy="621.7" r="7" fill="transparent"><title>deflate.o rc9: 14960 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="219.7" cy="621.7" r="4"/>
-<circle cx="219.7" cy="621.7" r="7" fill="transparent"><title>deflate.o rc10: 14960 bytes, +0.00%</title></circle>
-<circle class="s0 ring" cx="250.8" cy="623.7" r="4"/>
-<circle cx="250.8" cy="623.7" r="7" fill="transparent"><title>deflate.o rc11: 14768 bytes, -1.28%</title></circle>
-<circle class="s0 ring" cx="281.9" cy="640.3" r="4"/>
-<circle cx="281.9" cy="640.3" r="7" fill="transparent"><title>deflate.o rc12: 13284 bytes, -11.20%</title></circle>
-<circle class="s0 ring" cx="313.0" cy="640.3" r="4"/>
-<circle cx="313.0" cy="640.3" r="7" fill="transparent"><title>deflate.o rc13: 13284 bytes, -11.20%</title></circle>
-<circle class="s0 ring" cx="344.2" cy="640.2" r="4"/>
-<circle cx="344.2" cy="640.2" r="7" fill="transparent"><title>deflate.o rc14: 13288 bytes, -11.18%</title></circle>
-<circle class="s0 ring" cx="375.3" cy="640.2" r="4"/>
-<circle cx="375.3" cy="640.2" r="7" fill="transparent"><title>deflate.o rc15: 13288 bytes, -11.18%</title></circle>
-<circle class="s0 ring" cx="406.4" cy="640.2" r="4"/>
-<circle cx="406.4" cy="640.2" r="7" fill="transparent"><title>deflate.o rc16: 13288 bytes, -11.18%</title></circle>
-<circle class="s0 ring" cx="437.6" cy="640.2" r="4"/>
-<circle cx="437.6" cy="640.2" r="7" fill="transparent"><title>deflate.o rc17: 13288 bytes, -11.18%</title></circle>
-<circle class="s0 ring" cx="468.7" cy="640.2" r="4"/>
-<circle cx="468.7" cy="640.2" r="7" fill="transparent"><title>deflate.o rc18: 13288 bytes, -11.18%</title></circle>
-<circle class="s0 ring" cx="499.8" cy="640.4" r="4"/>
-<circle cx="499.8" cy="640.4" r="7" fill="transparent"><title>deflate.o rc19: 13276 bytes, -11.26%</title></circle>
-<circle class="s0 ring" cx="531.0" cy="640.4" r="4"/>
-<circle cx="531.0" cy="640.4" r="7" fill="transparent"><title>deflate.o rc20: 13276 bytes, -11.26%</title></circle>
-<circle class="s0 ring" cx="562.1" cy="640.4" r="4"/>
-<circle cx="562.1" cy="640.4" r="7" fill="transparent"><title>deflate.o rc21: 13276 bytes, -11.26%</title></circle>
-<circle class="s0 ring" cx="593.2" cy="640.4" r="4"/>
-<circle cx="593.2" cy="640.4" r="7" fill="transparent"><title>deflate.o rc22: 13276 bytes, -11.26%</title></circle>
-<circle class="s0 ring" cx="624.3" cy="640.4" r="4"/>
-<circle cx="624.3" cy="640.4" r="7" fill="transparent"><title>deflate.o rc23: 13276 bytes, -11.26%</title></circle>
-<circle class="s0 ring" cx="655.5" cy="640.4" r="4"/>
-<circle cx="655.5" cy="640.4" r="7" fill="transparent"><title>deflate.o rc24: 13272 bytes, -11.28%</title></circle>
+<circle cx="250.8" cy="57.7" r="7" fill="transparent"><title>benchwork-000 rc11: 569136 bytes, -3.87%</title></circle>
+<circle class="s4 ring" cx="281.9" cy="68.8" r="4"/>
+<circle cx="281.9" cy="68.8" r="7" fill="transparent"><title>benchwork-000 rc12: 529780 bytes, -10.52%</title></circle>
+<circle class="s4 ring" cx="313.0" cy="68.8" r="4"/>
+<circle cx="313.0" cy="68.8" r="7" fill="transparent"><title>benchwork-000 rc13: 529780 bytes, -10.52%</title></circle>
+<circle class="s4 ring" cx="344.2" cy="63.3" r="4"/>
+<circle cx="344.2" cy="63.3" r="7" fill="transparent"><title>benchwork-000 rc14: 549028 bytes, -7.27%</title></circle>
+<circle class="s4 ring" cx="375.3" cy="63.3" r="4"/>
+<circle cx="375.3" cy="63.3" r="7" fill="transparent"><title>benchwork-000 rc15: 549032 bytes, -7.27%</title></circle>
+<circle class="s4 ring" cx="406.4" cy="63.3" r="4"/>
+<circle cx="406.4" cy="63.3" r="7" fill="transparent"><title>benchwork-000 rc16: 549028 bytes, -7.27%</title></circle>
+<circle class="s4 ring" cx="437.6" cy="66.2" r="4"/>
+<circle cx="437.6" cy="66.2" r="7" fill="transparent"><title>benchwork-000 rc17: 538864 bytes, -8.99%</title></circle>
+<circle class="s4 ring" cx="468.7" cy="68.0" r="4"/>
+<circle cx="468.7" cy="68.0" r="7" fill="transparent"><title>benchwork-000 rc18: 532476 bytes, -10.06%</title></circle>
+<circle class="s4 ring" cx="499.8" cy="67.3" r="4"/>
+<circle cx="499.8" cy="67.3" r="7" fill="transparent"><title>benchwork-000 rc19: 534852 bytes, -9.66%</title></circle>
+<circle class="s4 ring" cx="531.0" cy="67.3" r="4"/>
+<circle cx="531.0" cy="67.3" r="7" fill="transparent"><title>benchwork-000 rc20: 534852 bytes, -9.66%</title></circle>
+<circle class="s4 ring" cx="562.1" cy="67.2" r="4"/>
+<circle cx="562.1" cy="67.2" r="7" fill="transparent"><title>benchwork-000 rc21: 535300 bytes, -9.59%</title></circle>
+<circle class="s4 ring" cx="593.2" cy="79.4" r="4"/>
+<circle cx="593.2" cy="79.4" r="7" fill="transparent"><title>benchwork-000 rc22: 494792 bytes, -16.43%</title></circle>
+<circle class="s4 ring" cx="624.3" cy="79.4" r="4"/>
+<circle cx="624.3" cy="79.4" r="7" fill="transparent"><title>benchwork-000 rc23: 494744 bytes, -16.44%</title></circle>
+<circle class="s4 ring" cx="655.5" cy="79.6" r="4"/>
+<circle cx="655.5" cy="79.6" r="7" fill="transparent"><title>benchwork-000 rc24: 494300 bytes, -16.51%</title></circle>
+<circle class="s4 ring" cx="686.6" cy="80.9" r="4"/>
+<circle cx="686.6" cy="80.9" r="7" fill="transparent"><title>benchwork-000 rc25: 490016 bytes, -17.24%</title></circle>
+<circle class="s4 ring" cx="717.7" cy="81.5" r="4"/>
+<circle cx="717.7" cy="81.5" r="7" fill="transparent"><title>benchwork-000 rc26: 488216 bytes, -17.54%</title></circle>
+<circle class="s4 ring" cx="748.9" cy="76.6" r="4"/>
+<circle cx="748.9" cy="76.6" r="7" fill="transparent"><title>benchwork-000 rc27: 503684 bytes, -14.93%</title></circle>
+<circle class="s4 ring" cx="780.0" cy="82.4" r="4"/>
+<circle cx="780.0" cy="82.4" r="7" fill="transparent"><title>benchwork-000 rc28-pre: 485416 bytes, -18.01%</title></circle>
+<path class="grid" d="M782,82.4 L790,82.4 h6" fill="none"/>
+<text class="t" x="800" y="86.4">benchwork-000</text>
+<path class="k4" d="M64.0,112.2L95.1,112.2L126.3,112.2L157.4,112.2L188.5,112.2L219.7,112.2L250.8,117.7L281.9,127.2L313.0,127.2L344.2,119.8L375.3,119.8L406.4,119.8L437.6,123.9L468.7,124.0L499.8,124.0L531.0,124.0L562.1,124.0L593.2,124.0L624.3,124.0L655.5,124.2L686.6,124.8L717.7,125.3L748.9,119.7L780.0,116.7" fill="none" stroke-width="2" stroke-linejoin="round"><title>objects</title></path>
+<circle class="s4 ring" cx="64.0" cy="112.2" r="4"/>
+<circle cx="64.0" cy="112.2" r="7" fill="transparent"><title>objects rc5: 400476 bytes, +0.00%</title></circle>
+<circle class="s4 ring" cx="95.1" cy="112.2" r="4"/>
+<circle cx="95.1" cy="112.2" r="7" fill="transparent"><title>objects rc6: 400476 bytes, +0.00%</title></circle>
+<circle class="s4 ring" cx="126.3" cy="112.2" r="4"/>
+<circle cx="126.3" cy="112.2" r="7" fill="transparent"><title>objects rc7: 400476 bytes, +0.00%</title></circle>
+<circle class="s4 ring" cx="157.4" cy="112.2" r="4"/>
+<circle cx="157.4" cy="112.2" r="7" fill="transparent"><title>objects rc8: 400476 bytes, +0.00%</title></circle>
+<circle class="s4 ring" cx="188.5" cy="112.2" r="4"/>
+<circle cx="188.5" cy="112.2" r="7" fill="transparent"><title>objects rc9: 400476 bytes, +0.00%</title></circle>
+<circle class="s4 ring" cx="219.7" cy="112.2" r="4"/>
+<circle cx="219.7" cy="112.2" r="7" fill="transparent"><title>objects rc10: 400428 bytes, -0.01%</title></circle>
+<circle class="s4 ring" cx="250.8" cy="117.7" r="4"/>
+<circle cx="250.8" cy="117.7" r="7" fill="transparent"><title>objects rc11: 386404 bytes, -3.51%</title></circle>
+<circle class="s4 ring" cx="281.9" cy="127.2" r="4"/>
+<circle cx="281.9" cy="127.2" r="7" fill="transparent"><title>objects rc12: 363588 bytes, -9.21%</title></circle>
+<circle class="s4 ring" cx="313.0" cy="127.2" r="4"/>
+<circle cx="313.0" cy="127.2" r="7" fill="transparent"><title>objects rc13: 363588 bytes, -9.21%</title></circle>
+<circle class="s4 ring" cx="344.2" cy="119.8" r="4"/>
+<circle cx="344.2" cy="119.8" r="7" fill="transparent"><title>objects rc14: 381416 bytes, -4.76%</title></circle>
+<circle class="s4 ring" cx="375.3" cy="119.8" r="4"/>
+<circle cx="375.3" cy="119.8" r="7" fill="transparent"><title>objects rc15: 381416 bytes, -4.76%</title></circle>
+<circle class="s4 ring" cx="406.4" cy="119.8" r="4"/>
+<circle cx="406.4" cy="119.8" r="7" fill="transparent"><title>objects rc16: 381416 bytes, -4.76%</title></circle>
+<circle class="s4 ring" cx="437.6" cy="123.9" r="4"/>
+<circle cx="437.6" cy="123.9" r="7" fill="transparent"><title>objects rc17: 371352 bytes, -7.27%</title></circle>
+<circle class="s4 ring" cx="468.7" cy="124.0" r="4"/>
+<circle cx="468.7" cy="124.0" r="7" fill="transparent"><title>objects rc18: 371224 bytes, -7.30%</title></circle>
+<circle class="s4 ring" cx="499.8" cy="124.0" r="4"/>
+<circle cx="499.8" cy="124.0" r="7" fill="transparent"><title>objects rc19: 371076 bytes, -7.34%</title></circle>
+<circle class="s4 ring" cx="531.0" cy="124.0" r="4"/>
+<circle cx="531.0" cy="124.0" r="7" fill="transparent"><title>objects rc20: 371076 bytes, -7.34%</title></circle>
+<circle class="s4 ring" cx="562.1" cy="124.0" r="4"/>
+<circle cx="562.1" cy="124.0" r="7" fill="transparent"><title>objects rc21: 371076 bytes, -7.34%</title></circle>
+<circle class="s4 ring" cx="593.2" cy="124.0" r="4"/>
+<circle cx="593.2" cy="124.0" r="7" fill="transparent"><title>objects rc22: 371076 bytes, -7.34%</title></circle>
+<circle class="s4 ring" cx="624.3" cy="124.0" r="4"/>
+<circle cx="624.3" cy="124.0" r="7" fill="transparent"><title>objects rc23: 371028 bytes, -7.35%</title></circle>
+<circle class="s4 ring" cx="655.5" cy="124.2" r="4"/>
+<circle cx="655.5" cy="124.2" r="7" fill="transparent"><title>objects rc24: 370684 bytes, -7.44%</title></circle>
+<circle class="s4 ring" cx="686.6" cy="124.8" r="4"/>
+<circle cx="686.6" cy="124.8" r="7" fill="transparent"><title>objects rc25: 369208 bytes, -7.81%</title></circle>
+<circle class="s4 ring" cx="717.7" cy="125.3" r="4"/>
+<circle cx="717.7" cy="125.3" r="7" fill="transparent"><title>objects rc26: 368124 bytes, -8.08%</title></circle>
+<circle class="s4 ring" cx="748.9" cy="119.7" r="4"/>
+<circle cx="748.9" cy="119.7" r="7" fill="transparent"><title>objects rc27: 381464 bytes, -4.75%</title></circle>
+<circle class="s4 ring" cx="780.0" cy="116.7" r="4"/>
+<circle cx="780.0" cy="116.7" r="7" fill="transparent"><title>objects rc28-pre: 388948 bytes, -2.88%</title></circle>
+<path class="grid" d="M782,116.7 L790,116.7 h6" fill="none"/>
+<text class="t" x="800" y="120.7">objects</text>
+<path class="k3" d="M64.0,426.7L95.1,426.7L126.3,426.7L157.4,426.7L188.5,426.7L219.7,426.7L250.8,429.2L281.9,429.4L313.0,429.4L344.2,422.4L375.3,422.4L406.4,422.4L437.6,423.4L468.7,423.4L499.8,423.5L531.0,423.5L562.1,423.5L593.2,423.5L624.3,423.5L655.5,423.5L686.6,423.5L717.7,428.8L748.9,399.4L780.0,397.7" fill="none" stroke-width="2" stroke-linejoin="round"><title>curve25519.o</title></path>
+<circle class="s3 ring" cx="64.0" cy="426.7" r="4"/>
+<circle cx="64.0" cy="426.7" r="7" fill="transparent"><title>curve25519.o rc5: 52684 bytes, +0.00%</title></circle>
+<circle class="s3 ring" cx="95.1" cy="426.7" r="4"/>
+<circle cx="95.1" cy="426.7" r="7" fill="transparent"><title>curve25519.o rc6: 52684 bytes, +0.00%</title></circle>
+<circle class="s3 ring" cx="126.3" cy="426.7" r="4"/>
+<circle cx="126.3" cy="426.7" r="7" fill="transparent"><title>curve25519.o rc7: 52684 bytes, +0.00%</title></circle>
+<circle class="s3 ring" cx="157.4" cy="426.7" r="4"/>
+<circle cx="157.4" cy="426.7" r="7" fill="transparent"><title>curve25519.o rc8: 52684 bytes, +0.00%</title></circle>
+<circle class="s3 ring" cx="188.5" cy="426.7" r="4"/>
+<circle cx="188.5" cy="426.7" r="7" fill="transparent"><title>curve25519.o rc9: 52684 bytes, +0.00%</title></circle>
+<circle class="s3 ring" cx="219.7" cy="426.7" r="4"/>
+<circle cx="219.7" cy="426.7" r="7" fill="transparent"><title>curve25519.o rc10: 52684 bytes, +0.00%</title></circle>
+<circle class="s3 ring" cx="250.8" cy="429.2" r="4"/>
+<circle cx="250.8" cy="429.2" r="7" fill="transparent"><title>curve25519.o rc11: 51848 bytes, -1.59%</title></circle>
+<circle class="s3 ring" cx="281.9" cy="429.4" r="4"/>
+<circle cx="281.9" cy="429.4" r="7" fill="transparent"><title>curve25519.o rc12: 51780 bytes, -1.72%</title></circle>
+<circle class="s3 ring" cx="313.0" cy="429.4" r="4"/>
+<circle cx="313.0" cy="429.4" r="7" fill="transparent"><title>curve25519.o rc13: 51780 bytes, -1.72%</title></circle>
+<circle class="s3 ring" cx="344.2" cy="422.4" r="4"/>
+<circle cx="344.2" cy="422.4" r="7" fill="transparent"><title>curve25519.o rc14: 54160 bytes, +2.80%</title></circle>
+<circle class="s3 ring" cx="375.3" cy="422.4" r="4"/>
+<circle cx="375.3" cy="422.4" r="7" fill="transparent"><title>curve25519.o rc15: 54160 bytes, +2.80%</title></circle>
+<circle class="s3 ring" cx="406.4" cy="422.4" r="4"/>
+<circle cx="406.4" cy="422.4" r="7" fill="transparent"><title>curve25519.o rc16: 54160 bytes, +2.80%</title></circle>
+<circle class="s3 ring" cx="437.6" cy="423.4" r="4"/>
+<circle cx="437.6" cy="423.4" r="7" fill="transparent"><title>curve25519.o rc17: 53836 bytes, +2.19%</title></circle>
+<circle class="s3 ring" cx="468.7" cy="423.4" r="4"/>
+<circle cx="468.7" cy="423.4" r="7" fill="transparent"><title>curve25519.o rc18: 53836 bytes, +2.19%</title></circle>
+<circle class="s3 ring" cx="499.8" cy="423.5" r="4"/>
+<circle cx="499.8" cy="423.5" r="7" fill="transparent"><title>curve25519.o rc19: 53792 bytes, +2.10%</title></circle>
+<circle class="s3 ring" cx="531.0" cy="423.5" r="4"/>
+<circle cx="531.0" cy="423.5" r="7" fill="transparent"><title>curve25519.o rc20: 53792 bytes, +2.10%</title></circle>
+<circle class="s3 ring" cx="562.1" cy="423.5" r="4"/>
+<circle cx="562.1" cy="423.5" r="7" fill="transparent"><title>curve25519.o rc21: 53792 bytes, +2.10%</title></circle>
+<circle class="s3 ring" cx="593.2" cy="423.5" r="4"/>
+<circle cx="593.2" cy="423.5" r="7" fill="transparent"><title>curve25519.o rc22: 53792 bytes, +2.10%</title></circle>
+<circle class="s3 ring" cx="624.3" cy="423.5" r="4"/>
+<circle cx="624.3" cy="423.5" r="7" fill="transparent"><title>curve25519.o rc23: 53792 bytes, +2.10%</title></circle>
+<circle class="s3 ring" cx="655.5" cy="423.5" r="4"/>
+<circle cx="655.5" cy="423.5" r="7" fill="transparent"><title>curve25519.o rc24: 53800 bytes, +2.12%</title></circle>
+<circle class="s3 ring" cx="686.6" cy="423.5" r="4"/>
+<circle cx="686.6" cy="423.5" r="7" fill="transparent"><title>curve25519.o rc25: 53796 bytes, +2.11%</title></circle>
+<circle class="s3 ring" cx="717.7" cy="428.8" r="4"/>
+<circle cx="717.7" cy="428.8" r="7" fill="transparent"><title>curve25519.o rc26: 51992 bytes, -1.31%</title></circle>
+<circle class="s3 ring" cx="748.9" cy="399.4" r="4"/>
+<circle cx="748.9" cy="399.4" r="7" fill="transparent"><title>curve25519.o rc27: 62836 bytes, +19.27%</title></circle>
+<circle class="s3 ring" cx="780.0" cy="397.7" r="4"/>
+<circle cx="780.0" cy="397.7" r="7" fill="transparent"><title>curve25519.o rc28-pre: 63512 bytes, +20.55%</title></circle>
+<path class="grid" d="M782,397.7 L790,408.8 h6" fill="none"/>
+<text class="t" x="800" y="412.8">curve25519.o</text>
+<path class="k0" d="M64.0,543.4L95.1,543.4L126.3,543.4L157.4,543.4L188.5,543.4L219.7,543.4L250.8,555.0L281.9,570.2L313.0,570.2L344.2,569.9L375.3,569.9L406.4,569.9L437.6,569.9L468.7,569.9L499.8,569.9L531.0,569.9L562.1,569.9L593.2,569.9L624.3,570.1L655.5,570.4L686.6,570.8L717.7,569.6L748.9,567.0L780.0,566.4" fill="none" stroke-width="2" stroke-linejoin="round"><title>pngread.o</title></path>
+<circle class="s0 ring" cx="64.0" cy="543.4" r="4"/>
+<circle cx="64.0" cy="543.4" r="7" fill="transparent"><title>pngread.o rc5: 24832 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="95.1" cy="543.4" r="4"/>
+<circle cx="95.1" cy="543.4" r="7" fill="transparent"><title>pngread.o rc6: 24832 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="126.3" cy="543.4" r="4"/>
+<circle cx="126.3" cy="543.4" r="7" fill="transparent"><title>pngread.o rc7: 24832 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="157.4" cy="543.4" r="4"/>
+<circle cx="157.4" cy="543.4" r="7" fill="transparent"><title>pngread.o rc8: 24832 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="188.5" cy="543.4" r="4"/>
+<circle cx="188.5" cy="543.4" r="7" fill="transparent"><title>pngread.o rc9: 24832 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="219.7" cy="543.4" r="4"/>
+<circle cx="219.7" cy="543.4" r="7" fill="transparent"><title>pngread.o rc10: 24832 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="250.8" cy="555.0" r="4"/>
+<circle cx="250.8" cy="555.0" r="7" fill="transparent"><title>pngread.o rc11: 23036 bytes, -7.23%</title></circle>
+<circle class="s0 ring" cx="281.9" cy="570.2" r="4"/>
+<circle cx="281.9" cy="570.2" r="7" fill="transparent"><title>pngread.o rc12: 20884 bytes, -15.90%</title></circle>
+<circle class="s0 ring" cx="313.0" cy="570.2" r="4"/>
+<circle cx="313.0" cy="570.2" r="7" fill="transparent"><title>pngread.o rc13: 20884 bytes, -15.90%</title></circle>
+<circle class="s0 ring" cx="344.2" cy="569.9" r="4"/>
+<circle cx="344.2" cy="569.9" r="7" fill="transparent"><title>pngread.o rc14: 20920 bytes, -15.75%</title></circle>
+<circle class="s0 ring" cx="375.3" cy="569.9" r="4"/>
+<circle cx="375.3" cy="569.9" r="7" fill="transparent"><title>pngread.o rc15: 20920 bytes, -15.75%</title></circle>
+<circle class="s0 ring" cx="406.4" cy="569.9" r="4"/>
+<circle cx="406.4" cy="569.9" r="7" fill="transparent"><title>pngread.o rc16: 20920 bytes, -15.75%</title></circle>
+<circle class="s0 ring" cx="437.6" cy="569.9" r="4"/>
+<circle cx="437.6" cy="569.9" r="7" fill="transparent"><title>pngread.o rc17: 20920 bytes, -15.75%</title></circle>
+<circle class="s0 ring" cx="468.7" cy="569.9" r="4"/>
+<circle cx="468.7" cy="569.9" r="7" fill="transparent"><title>pngread.o rc18: 20920 bytes, -15.75%</title></circle>
+<circle class="s0 ring" cx="499.8" cy="569.9" r="4"/>
+<circle cx="499.8" cy="569.9" r="7" fill="transparent"><title>pngread.o rc19: 20928 bytes, -15.72%</title></circle>
+<circle class="s0 ring" cx="531.0" cy="569.9" r="4"/>
+<circle cx="531.0" cy="569.9" r="7" fill="transparent"><title>pngread.o rc20: 20928 bytes, -15.72%</title></circle>
+<circle class="s0 ring" cx="562.1" cy="569.9" r="4"/>
+<circle cx="562.1" cy="569.9" r="7" fill="transparent"><title>pngread.o rc21: 20928 bytes, -15.72%</title></circle>
+<circle class="s0 ring" cx="593.2" cy="569.9" r="4"/>
+<circle cx="593.2" cy="569.9" r="7" fill="transparent"><title>pngread.o rc22: 20928 bytes, -15.72%</title></circle>
+<circle class="s0 ring" cx="624.3" cy="570.1" r="4"/>
+<circle cx="624.3" cy="570.1" r="7" fill="transparent"><title>pngread.o rc23: 20896 bytes, -15.85%</title></circle>
+<circle class="s0 ring" cx="655.5" cy="570.4" r="4"/>
+<circle cx="655.5" cy="570.4" r="7" fill="transparent"><title>pngread.o rc24: 20864 bytes, -15.98%</title></circle>
+<circle class="s0 ring" cx="686.6" cy="570.8" r="4"/>
+<circle cx="686.6" cy="570.8" r="7" fill="transparent"><title>pngread.o rc25: 20804 bytes, -16.22%</title></circle>
+<circle class="s0 ring" cx="717.7" cy="569.6" r="4"/>
+<circle cx="717.7" cy="569.6" r="7" fill="transparent"><title>pngread.o rc26: 20964 bytes, -15.58%</title></circle>
+<circle class="s0 ring" cx="748.9" cy="567.0" r="4"/>
+<circle cx="748.9" cy="567.0" r="7" fill="transparent"><title>pngread.o rc27: 21320 bytes, -14.14%</title></circle>
+<circle class="s0 ring" cx="780.0" cy="566.4" r="4"/>
+<circle cx="780.0" cy="566.4" r="7" fill="transparent"><title>pngread.o rc28-pre: 21404 bytes, -13.80%</title></circle>
+<path class="grid" d="M782,566.4 L790,566.4 h6" fill="none"/>
+<text class="t" x="800" y="570.4">pngread.o</text>
+<path class="k5" d="M64.0,614.0L95.1,614.0L126.3,614.0L157.4,614.0L188.5,614.0L219.7,614.0L250.8,629.5L281.9,638.6L313.0,638.6L344.2,624.1L375.3,624.1L406.4,624.1L437.6,624.1L468.7,625.0L499.8,625.1L531.0,625.1L562.1,625.1L593.2,625.1L624.3,624.0L655.5,623.7L686.6,626.9L717.7,628.2L748.9,628.2L780.0,623.9" fill="none" stroke-width="2" stroke-linejoin="round"><title>cJSON.o</title></path>
+<circle class="s5 ring" cx="64.0" cy="614.0" r="4"/>
+<circle cx="64.0" cy="614.0" r="7" fill="transparent"><title>cJSON.o rc5: 15744 bytes, +0.00%</title></circle>
+<circle class="s5 ring" cx="95.1" cy="614.0" r="4"/>
+<circle cx="95.1" cy="614.0" r="7" fill="transparent"><title>cJSON.o rc6: 15744 bytes, +0.00%</title></circle>
+<circle class="s5 ring" cx="126.3" cy="614.0" r="4"/>
+<circle cx="126.3" cy="614.0" r="7" fill="transparent"><title>cJSON.o rc7: 15744 bytes, +0.00%</title></circle>
+<circle class="s5 ring" cx="157.4" cy="614.0" r="4"/>
+<circle cx="157.4" cy="614.0" r="7" fill="transparent"><title>cJSON.o rc8: 15744 bytes, +0.00%</title></circle>
+<circle class="s5 ring" cx="188.5" cy="614.0" r="4"/>
+<circle cx="188.5" cy="614.0" r="7" fill="transparent"><title>cJSON.o rc9: 15744 bytes, +0.00%</title></circle>
+<circle class="s5 ring" cx="219.7" cy="614.0" r="4"/>
+<circle cx="219.7" cy="614.0" r="7" fill="transparent"><title>cJSON.o rc10: 15744 bytes, +0.00%</title></circle>
+<circle class="s5 ring" cx="250.8" cy="629.5" r="4"/>
+<circle cx="250.8" cy="629.5" r="7" fill="transparent"><title>cJSON.o rc11: 14252 bytes, -9.48%</title></circle>
+<circle class="s5 ring" cx="281.9" cy="638.6" r="4"/>
+<circle cx="281.9" cy="638.6" r="7" fill="transparent"><title>cJSON.o rc12: 13436 bytes, -14.66%</title></circle>
+<circle class="s5 ring" cx="313.0" cy="638.6" r="4"/>
+<circle cx="313.0" cy="638.6" r="7" fill="transparent"><title>cJSON.o rc13: 13436 bytes, -14.66%</title></circle>
+<circle class="s5 ring" cx="344.2" cy="624.1" r="4"/>
+<circle cx="344.2" cy="624.1" r="7" fill="transparent"><title>cJSON.o rc14: 14756 bytes, -6.28%</title></circle>
+<circle class="s5 ring" cx="375.3" cy="624.1" r="4"/>
+<circle cx="375.3" cy="624.1" r="7" fill="transparent"><title>cJSON.o rc15: 14756 bytes, -6.28%</title></circle>
+<circle class="s5 ring" cx="406.4" cy="624.1" r="4"/>
+<circle cx="406.4" cy="624.1" r="7" fill="transparent"><title>cJSON.o rc16: 14756 bytes, -6.28%</title></circle>
+<circle class="s5 ring" cx="437.6" cy="624.1" r="4"/>
+<circle cx="437.6" cy="624.1" r="7" fill="transparent"><title>cJSON.o rc17: 14756 bytes, -6.28%</title></circle>
+<circle class="s5 ring" cx="468.7" cy="625.0" r="4"/>
+<circle cx="468.7" cy="625.0" r="7" fill="transparent"><title>cJSON.o rc18: 14672 bytes, -6.81%</title></circle>
+<circle class="s5 ring" cx="499.8" cy="625.1" r="4"/>
+<circle cx="499.8" cy="625.1" r="7" fill="transparent"><title>cJSON.o rc19: 14660 bytes, -6.89%</title></circle>
+<circle class="s5 ring" cx="531.0" cy="625.1" r="4"/>
+<circle cx="531.0" cy="625.1" r="7" fill="transparent"><title>cJSON.o rc20: 14660 bytes, -6.89%</title></circle>
+<circle class="s5 ring" cx="562.1" cy="625.1" r="4"/>
+<circle cx="562.1" cy="625.1" r="7" fill="transparent"><title>cJSON.o rc21: 14660 bytes, -6.89%</title></circle>
+<circle class="s5 ring" cx="593.2" cy="625.1" r="4"/>
+<circle cx="593.2" cy="625.1" r="7" fill="transparent"><title>cJSON.o rc22: 14660 bytes, -6.89%</title></circle>
+<circle class="s5 ring" cx="624.3" cy="624.0" r="4"/>
+<circle cx="624.3" cy="624.0" r="7" fill="transparent"><title>cJSON.o rc23: 14764 bytes, -6.22%</title></circle>
+<circle class="s5 ring" cx="655.5" cy="623.7" r="4"/>
+<circle cx="655.5" cy="623.7" r="7" fill="transparent"><title>cJSON.o rc24: 14788 bytes, -6.07%</title></circle>
+<circle class="s5 ring" cx="686.6" cy="626.9" r="4"/>
+<circle cx="686.6" cy="626.9" r="7" fill="transparent"><title>cJSON.o rc25: 14488 bytes, -7.98%</title></circle>
+<circle class="s5 ring" cx="717.7" cy="628.2" r="4"/>
+<circle cx="717.7" cy="628.2" r="7" fill="transparent"><title>cJSON.o rc26: 14368 bytes, -8.74%</title></circle>
+<circle class="s5 ring" cx="748.9" cy="628.2" r="4"/>
+<circle cx="748.9" cy="628.2" r="7" fill="transparent"><title>cJSON.o rc27: 14368 bytes, -8.74%</title></circle>
+<circle class="s5 ring" cx="780.0" cy="623.9" r="4"/>
+<circle cx="780.0" cy="623.9" r="7" fill="transparent"><title>cJSON.o rc28-pre: 14776 bytes, -6.15%</title></circle>
+<path class="grid" d="M782,623.9 L790,623.9 h6" fill="none"/>
+<text class="t" x="800" y="627.9">cJSON.o</text>
+<path class="k0" d="M64.0,621.9L95.1,621.9L126.3,621.9L157.4,621.9L188.5,621.9L219.7,621.9L250.8,623.9L281.9,640.4L313.0,640.4L344.2,640.3L375.3,640.3L406.4,640.3L437.6,640.3L468.7,640.3L499.8,640.5L531.0,640.5L562.1,640.5L593.2,640.5L624.3,640.5L655.5,640.5L686.6,641.5L717.7,642.4L748.9,642.0L780.0,637.4" fill="none" stroke-width="2" stroke-linejoin="round"><title>deflate.o</title></path>
+<circle class="s0 ring" cx="64.0" cy="621.9" r="4"/>
+<circle cx="64.0" cy="621.9" r="7" fill="transparent"><title>deflate.o rc5: 14960 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="95.1" cy="621.9" r="4"/>
+<circle cx="95.1" cy="621.9" r="7" fill="transparent"><title>deflate.o rc6: 14960 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="126.3" cy="621.9" r="4"/>
+<circle cx="126.3" cy="621.9" r="7" fill="transparent"><title>deflate.o rc7: 14960 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="157.4" cy="621.9" r="4"/>
+<circle cx="157.4" cy="621.9" r="7" fill="transparent"><title>deflate.o rc8: 14960 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="188.5" cy="621.9" r="4"/>
+<circle cx="188.5" cy="621.9" r="7" fill="transparent"><title>deflate.o rc9: 14960 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="219.7" cy="621.9" r="4"/>
+<circle cx="219.7" cy="621.9" r="7" fill="transparent"><title>deflate.o rc10: 14960 bytes, +0.00%</title></circle>
+<circle class="s0 ring" cx="250.8" cy="623.9" r="4"/>
+<circle cx="250.8" cy="623.9" r="7" fill="transparent"><title>deflate.o rc11: 14768 bytes, -1.28%</title></circle>
+<circle class="s0 ring" cx="281.9" cy="640.4" r="4"/>
+<circle cx="281.9" cy="640.4" r="7" fill="transparent"><title>deflate.o rc12: 13284 bytes, -11.20%</title></circle>
+<circle class="s0 ring" cx="313.0" cy="640.4" r="4"/>
+<circle cx="313.0" cy="640.4" r="7" fill="transparent"><title>deflate.o rc13: 13284 bytes, -11.20%</title></circle>
+<circle class="s0 ring" cx="344.2" cy="640.3" r="4"/>
+<circle cx="344.2" cy="640.3" r="7" fill="transparent"><title>deflate.o rc14: 13288 bytes, -11.18%</title></circle>
+<circle class="s0 ring" cx="375.3" cy="640.3" r="4"/>
+<circle cx="375.3" cy="640.3" r="7" fill="transparent"><title>deflate.o rc15: 13288 bytes, -11.18%</title></circle>
+<circle class="s0 ring" cx="406.4" cy="640.3" r="4"/>
+<circle cx="406.4" cy="640.3" r="7" fill="transparent"><title>deflate.o rc16: 13288 bytes, -11.18%</title></circle>
+<circle class="s0 ring" cx="437.6" cy="640.3" r="4"/>
+<circle cx="437.6" cy="640.3" r="7" fill="transparent"><title>deflate.o rc17: 13288 bytes, -11.18%</title></circle>
+<circle class="s0 ring" cx="468.7" cy="640.3" r="4"/>
+<circle cx="468.7" cy="640.3" r="7" fill="transparent"><title>deflate.o rc18: 13288 bytes, -11.18%</title></circle>
+<circle class="s0 ring" cx="499.8" cy="640.5" r="4"/>
+<circle cx="499.8" cy="640.5" r="7" fill="transparent"><title>deflate.o rc19: 13276 bytes, -11.26%</title></circle>
+<circle class="s0 ring" cx="531.0" cy="640.5" r="4"/>
+<circle cx="531.0" cy="640.5" r="7" fill="transparent"><title>deflate.o rc20: 13276 bytes, -11.26%</title></circle>
+<circle class="s0 ring" cx="562.1" cy="640.5" r="4"/>
+<circle cx="562.1" cy="640.5" r="7" fill="transparent"><title>deflate.o rc21: 13276 bytes, -11.26%</title></circle>
+<circle class="s0 ring" cx="593.2" cy="640.5" r="4"/>
+<circle cx="593.2" cy="640.5" r="7" fill="transparent"><title>deflate.o rc22: 13276 bytes, -11.26%</title></circle>
+<circle class="s0 ring" cx="624.3" cy="640.5" r="4"/>
+<circle cx="624.3" cy="640.5" r="7" fill="transparent"><title>deflate.o rc23: 13276 bytes, -11.26%</title></circle>
+<circle class="s0 ring" cx="655.5" cy="640.5" r="4"/>
+<circle cx="655.5" cy="640.5" r="7" fill="transparent"><title>deflate.o rc24: 13272 bytes, -11.28%</title></circle>
 <circle class="s0 ring" cx="686.6" cy="641.5" r="4"/>
 <circle cx="686.6" cy="641.5" r="7" fill="transparent"><title>deflate.o rc25: 13184 bytes, -11.87%</title></circle>
 <circle class="s0 ring" cx="717.7" cy="642.4" r="4"/>
 <circle cx="717.7" cy="642.4" r="7" fill="transparent"><title>deflate.o rc26: 13108 bytes, -12.38%</title></circle>
-<circle class="s0 ring" cx="748.9" cy="641.9" r="4"/>
-<circle cx="748.9" cy="641.9" r="7" fill="transparent"><title>deflate.o rc27: 13144 bytes, -12.14%</title></circle>
-<circle class="s0 ring" cx="780.0" cy="610.2" r="4"/>
-<circle cx="780.0" cy="610.2" r="7" fill="transparent"><title>deflate.o rc28-pre: 16104 bytes, +7.65%</title></circle>
-<path class="grid" d="M782,610.2 L790,610.2 h6" fill="none"/>
-<text class="t" x="800" y="614.2">deflate.o</text>
-<path class="k2" d="M64.0,384.5L95.1,384.4L126.3,384.4L157.4,384.4L188.5,384.4L219.7,384.4L250.8,389.6L281.9,389.6L313.0,389.6L344.2,385.3L375.3,385.3L406.4,385.3L437.6,385.9L468.7,385.7L499.8,385.8L531.0,385.8L562.1,385.8L593.2,385.8L624.3,390.0L655.5,390.7L686.6,392.2L717.7,392.1L748.9,393.0L780.0,394.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>ODFileSystem</title></path>
-<circle class="s2 ring" cx="64.0" cy="384.5" r="4"/>
-<circle cx="64.0" cy="384.5" r="7" fill="transparent"><title>ODFileSystem rc5: 68308 bytes, +0.00%</title></circle>
-<circle class="s2 ring" cx="95.1" cy="384.4" r="4"/>
-<circle cx="95.1" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc6: 68324 bytes, +0.02%</title></circle>
-<circle class="s2 ring" cx="126.3" cy="384.4" r="4"/>
-<circle cx="126.3" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc7: 68324 bytes, +0.02%</title></circle>
-<circle class="s2 ring" cx="157.4" cy="384.4" r="4"/>
-<circle cx="157.4" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc8: 68324 bytes, +0.02%</title></circle>
-<circle class="s2 ring" cx="188.5" cy="384.4" r="4"/>
-<circle cx="188.5" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc9: 68324 bytes, +0.02%</title></circle>
-<circle class="s2 ring" cx="219.7" cy="384.4" r="4"/>
-<circle cx="219.7" cy="384.4" r="7" fill="transparent"><title>ODFileSystem rc10: 68324 bytes, +0.02%</title></circle>
-<circle class="s2 ring" cx="250.8" cy="389.6" r="4"/>
-<circle cx="250.8" cy="389.6" r="7" fill="transparent"><title>ODFileSystem rc11: 66100 bytes, -3.23%</title></circle>
-<circle class="s2 ring" cx="281.9" cy="389.6" r="4"/>
-<circle cx="281.9" cy="389.6" r="7" fill="transparent"><title>ODFileSystem rc12: 66100 bytes, -3.23%</title></circle>
-<circle class="s2 ring" cx="313.0" cy="389.6" r="4"/>
-<circle cx="313.0" cy="389.6" r="7" fill="transparent"><title>ODFileSystem rc13: 66100 bytes, -3.23%</title></circle>
-<circle class="s2 ring" cx="344.2" cy="385.3" r="4"/>
-<circle cx="344.2" cy="385.3" r="7" fill="transparent"><title>ODFileSystem rc14: 67924 bytes, -0.56%</title></circle>
-<circle class="s2 ring" cx="375.3" cy="385.3" r="4"/>
-<circle cx="375.3" cy="385.3" r="7" fill="transparent"><title>ODFileSystem rc15: 67944 bytes, -0.53%</title></circle>
-<circle class="s2 ring" cx="406.4" cy="385.3" r="4"/>
-<circle cx="406.4" cy="385.3" r="7" fill="transparent"><title>ODFileSystem rc16: 67944 bytes, -0.53%</title></circle>
-<circle class="s2 ring" cx="437.6" cy="385.9" r="4"/>
-<circle cx="437.6" cy="385.9" r="7" fill="transparent"><title>ODFileSystem rc17: 67696 bytes, -0.90%</title></circle>
-<circle class="s2 ring" cx="468.7" cy="385.7" r="4"/>
-<circle cx="468.7" cy="385.7" r="7" fill="transparent"><title>ODFileSystem rc18: 67744 bytes, -0.83%</title></circle>
-<circle class="s2 ring" cx="499.8" cy="385.8" r="4"/>
-<circle cx="499.8" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc19: 67740 bytes, -0.83%</title></circle>
-<circle class="s2 ring" cx="531.0" cy="385.8" r="4"/>
-<circle cx="531.0" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc20: 67740 bytes, -0.83%</title></circle>
-<circle class="s2 ring" cx="562.1" cy="385.8" r="4"/>
-<circle cx="562.1" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc21: 67740 bytes, -0.83%</title></circle>
-<circle class="s2 ring" cx="593.2" cy="385.8" r="4"/>
-<circle cx="593.2" cy="385.8" r="7" fill="transparent"><title>ODFileSystem rc22: 67740 bytes, -0.83%</title></circle>
-<circle class="s2 ring" cx="624.3" cy="390.0" r="4"/>
-<circle cx="624.3" cy="390.0" r="7" fill="transparent"><title>ODFileSystem rc23: 65924 bytes, -3.49%</title></circle>
-<circle class="s2 ring" cx="655.5" cy="390.7" r="4"/>
-<circle cx="655.5" cy="390.7" r="7" fill="transparent"><title>ODFileSystem rc24: 65628 bytes, -3.92%</title></circle>
-<circle class="s2 ring" cx="686.6" cy="392.2" r="4"/>
-<circle cx="686.6" cy="392.2" r="7" fill="transparent"><title>ODFileSystem rc25: 65008 bytes, -4.83%</title></circle>
-<circle class="s2 ring" cx="717.7" cy="392.1" r="4"/>
-<circle cx="717.7" cy="392.1" r="7" fill="transparent"><title>ODFileSystem rc26: 65028 bytes, -4.80%</title></circle>
-<circle class="s2 ring" cx="748.9" cy="393.0" r="4"/>
-<circle cx="748.9" cy="393.0" r="7" fill="transparent"><title>ODFileSystem rc27: 64652 bytes, -5.35%</title></circle>
-<circle class="s2 ring" cx="780.0" cy="394.2" r="4"/>
-<circle cx="780.0" cy="394.2" r="7" fill="transparent"><title>ODFileSystem rc28-pre: 64184 bytes, -6.04%</title></circle>
-<path class="grid" d="M782,394.2 L790,400.0 h6" fill="none"/>
-<text class="t" x="800" y="404.0">ODFileSystem</text>
+<circle class="s0 ring" cx="748.9" cy="642.0" r="4"/>
+<circle cx="748.9" cy="642.0" r="7" fill="transparent"><title>deflate.o rc27: 13144 bytes, -12.14%</title></circle>
+<circle class="s0 ring" cx="780.0" cy="637.4" r="4"/>
+<circle cx="780.0" cy="637.4" r="7" fill="transparent"><title>deflate.o rc28-pre: 13544 bytes, -9.47%</title></circle>
+<path class="grid" d="M782,637.4 L790,637.4 h6" fill="none"/>
+<text class="t" x="800" y="641.4">deflate.o</text>
+<path class="k2" d="M64.0,386.4L95.1,386.4L126.3,386.4L157.4,386.4L188.5,386.4L219.7,386.4L250.8,391.5L281.9,391.5L313.0,391.5L344.2,387.3L375.3,387.3L406.4,387.3L437.6,387.8L468.7,387.7L499.8,387.7L531.0,387.7L562.1,387.7L593.2,387.7L624.3,392.0L655.5,392.7L686.6,394.1L717.7,394.1L748.9,395.0L780.0,395.8" fill="none" stroke-width="2" stroke-linejoin="round"><title>ODFileSystem</title></path>
+<circle class="s2 ring" cx="64.0" cy="386.4" r="4"/>
+<circle cx="64.0" cy="386.4" r="7" fill="transparent"><title>ODFileSystem rc5: 68308 bytes, +0.00%</title></circle>
+<circle class="s2 ring" cx="95.1" cy="386.4" r="4"/>
+<circle cx="95.1" cy="386.4" r="7" fill="transparent"><title>ODFileSystem rc6: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="126.3" cy="386.4" r="4"/>
+<circle cx="126.3" cy="386.4" r="7" fill="transparent"><title>ODFileSystem rc7: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="157.4" cy="386.4" r="4"/>
+<circle cx="157.4" cy="386.4" r="7" fill="transparent"><title>ODFileSystem rc8: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="188.5" cy="386.4" r="4"/>
+<circle cx="188.5" cy="386.4" r="7" fill="transparent"><title>ODFileSystem rc9: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="219.7" cy="386.4" r="4"/>
+<circle cx="219.7" cy="386.4" r="7" fill="transparent"><title>ODFileSystem rc10: 68324 bytes, +0.02%</title></circle>
+<circle class="s2 ring" cx="250.8" cy="391.5" r="4"/>
+<circle cx="250.8" cy="391.5" r="7" fill="transparent"><title>ODFileSystem rc11: 66100 bytes, -3.23%</title></circle>
+<circle class="s2 ring" cx="281.9" cy="391.5" r="4"/>
+<circle cx="281.9" cy="391.5" r="7" fill="transparent"><title>ODFileSystem rc12: 66100 bytes, -3.23%</title></circle>
+<circle class="s2 ring" cx="313.0" cy="391.5" r="4"/>
+<circle cx="313.0" cy="391.5" r="7" fill="transparent"><title>ODFileSystem rc13: 66100 bytes, -3.23%</title></circle>
+<circle class="s2 ring" cx="344.2" cy="387.3" r="4"/>
+<circle cx="344.2" cy="387.3" r="7" fill="transparent"><title>ODFileSystem rc14: 67924 bytes, -0.56%</title></circle>
+<circle class="s2 ring" cx="375.3" cy="387.3" r="4"/>
+<circle cx="375.3" cy="387.3" r="7" fill="transparent"><title>ODFileSystem rc15: 67944 bytes, -0.53%</title></circle>
+<circle class="s2 ring" cx="406.4" cy="387.3" r="4"/>
+<circle cx="406.4" cy="387.3" r="7" fill="transparent"><title>ODFileSystem rc16: 67944 bytes, -0.53%</title></circle>
+<circle class="s2 ring" cx="437.6" cy="387.8" r="4"/>
+<circle cx="437.6" cy="387.8" r="7" fill="transparent"><title>ODFileSystem rc17: 67696 bytes, -0.90%</title></circle>
+<circle class="s2 ring" cx="468.7" cy="387.7" r="4"/>
+<circle cx="468.7" cy="387.7" r="7" fill="transparent"><title>ODFileSystem rc18: 67744 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="499.8" cy="387.7" r="4"/>
+<circle cx="499.8" cy="387.7" r="7" fill="transparent"><title>ODFileSystem rc19: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="531.0" cy="387.7" r="4"/>
+<circle cx="531.0" cy="387.7" r="7" fill="transparent"><title>ODFileSystem rc20: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="562.1" cy="387.7" r="4"/>
+<circle cx="562.1" cy="387.7" r="7" fill="transparent"><title>ODFileSystem rc21: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="593.2" cy="387.7" r="4"/>
+<circle cx="593.2" cy="387.7" r="7" fill="transparent"><title>ODFileSystem rc22: 67740 bytes, -0.83%</title></circle>
+<circle class="s2 ring" cx="624.3" cy="392.0" r="4"/>
+<circle cx="624.3" cy="392.0" r="7" fill="transparent"><title>ODFileSystem rc23: 65924 bytes, -3.49%</title></circle>
+<circle class="s2 ring" cx="655.5" cy="392.7" r="4"/>
+<circle cx="655.5" cy="392.7" r="7" fill="transparent"><title>ODFileSystem rc24: 65628 bytes, -3.92%</title></circle>
+<circle class="s2 ring" cx="686.6" cy="394.1" r="4"/>
+<circle cx="686.6" cy="394.1" r="7" fill="transparent"><title>ODFileSystem rc25: 65008 bytes, -4.83%</title></circle>
+<circle class="s2 ring" cx="717.7" cy="394.1" r="4"/>
+<circle cx="717.7" cy="394.1" r="7" fill="transparent"><title>ODFileSystem rc26: 65028 bytes, -4.80%</title></circle>
+<circle class="s2 ring" cx="748.9" cy="395.0" r="4"/>
+<circle cx="748.9" cy="395.0" r="7" fill="transparent"><title>ODFileSystem rc27: 64652 bytes, -5.35%</title></circle>
+<circle class="s2 ring" cx="780.0" cy="395.8" r="4"/>
+<circle cx="780.0" cy="395.8" r="7" fill="transparent"><title>ODFileSystem rc28-pre: 64308 bytes, -5.86%</title></circle>
+<path class="grid" d="M782,395.8 L790,395.8 h6" fill="none"/>
+<text class="t" x="800" y="399.8">ODFileSystem</text>
 </svg>

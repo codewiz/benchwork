@@ -3,10 +3,10 @@
 Part of the [Benchwork results](README.md); see there for how they are
 measured.
 
-All runs done with benchwork-040: gcc with `-O2 -fomit-frame-pointer -m68040
--m68881`, vbcc and SAS/C with their full optimizers for the 68040 (see the
-notes under the table). Each compiler links its own
-C library, so the memcpy and memmove rows compare the compiler together with
+All runs done with benchwork-040: gcc with `-O2 -m68040 -m68881`, vbcc and
+SAS/C with their full optimizers for the 68040 (see the notes under the
+table). gcc 6.5 also has `-fomit-frame-pointer`, which is the default in
+16.2. Each compiler links its own C library, so the memcpy and memmove rows compare the compiler together with
 its runtime.
 
 ## Speed relative to gcc 6.5.0b
@@ -17,8 +17,8 @@ gcc builds and runs as below; vbcc and SAS/C build `benchwork-040` with
 [Building](../README.md#building)), and run the same way.
 
 ```shell
-make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
-volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT=-O2
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
 ![Speed of each benchmark relative to gcc 6.5.0b](compilers-040.svg)
@@ -27,32 +27,36 @@ Same data in tabular form (time in milliseconds):
 
 | benchmark | 6.5.0b[^gcc6] | 16.2-rc27[^rc27] | vbcc 2026-01-12[^vbcc] | SAS/C 6.58[^sasc] |
 |---|---:|---:|---:|---:|
-| dhrystone | **414** | 433 (+4.71%) | 472 (+14.00%) | 573 (+38.51%) |
-| scene-2d | 1437 | **1017 (-29.23%)** | 2213 (+54.07%) | 3154 (+119.52%) |
-| quantize-floyd | 877 | **658 (-24.98%)** | 1239 (+41.34%) | 1095 (+24.88%) |
-| lha-pack | 1094 | 1103 (+0.88%) | **1064 (-2.66%)** | 1233 (+12.75%) |
-| lha-unpack | 305 | 297 (-2.37%) | **283 (-7.06%)** | 329 (+8.10%) |
-| zlib-deflate | **698** | 803 (+15.10%) | 940 (+34.69%) | 894 (+28.16%) |
-| zlib-inflate | 196 | 205 (+4.37%) | **186 (-5.09%)** | 213 (+8.95%) |
-| png-encode | **1166** | 1290 (+10.66%) | 1814 (+55.59%) | 1682 (+44.20%) |
-| png-decode | **919** | 978 (+6.42%) | 1281 (+39.27%) | 1243 (+35.23%) |
-| ftgrays | **649** | 656 (+1.15%) | 785 (+21.08%) | 709 (+9.28%) |
-| memcpy-small | 862 | **852 (-1.07%)** | 3525 (+309.02%) | 1790 (+107.75%) |
-| memcpy-large | 286 | **285 (-0.45%)** | 1214 (+324.74%) | 451 (+57.88%) |
-| memcpy-var-small | 546 | 515 (-5.67%) | 554 (+1.45%) | **374 (-31.53%)** |
-| memcpy-var-large | 596 | **592 (-0.75%)** | 1557 (+161.11%) | 594 (-0.34%) |
+| dhrystone | **422** | 446 (+5.85%) | 473 (+12.08%) | 577 (+36.88%) |
+| scene-2d | 1501 | **1058 (-29.52%)** | 2288 (+52.45%) | 3195 (+112.86%) |
+| quantize-floyd | 1124 | **900 (-19.90%)** | 1506 (+34.03%) | 1342 (+19.46%) |
+| lha-pack | 1987 | 2014 (+1.37%) | **1947 (-1.98%)** | 2115 (+6.48%) |
+| lha-unpack | 372 | 369 (-0.76%) | **351 (-5.63%)** | 397 (+6.86%) |
+| zlib-deflate | **2099** | 2212 (+5.38%) | 2455 (+16.96%) | 2297 (+9.43%) |
+| zlib-inflate | 311 | 321 (+3.01%) | **304 (-2.44%)** | 329 (+5.65%) |
+| png-encode | **1588** | 1704 (+7.33%) | 2324 (+46.33%) | 2098 (+32.12%) |
+| png-decode | **1345** | 1378 (+2.44%) | 1897 (+41.03%) | 1665 (+23.73%) |
+| ftgrays | **856** | 861 (+0.55%) | 1260 (+47.21%) | 914 (+6.81%) |
+| memcpy-small | 2574 | **2563 (-0.43%)** | 5662 (+119.94%) | 3546 (+37.75%) |
+| memcpy-large | 4661 | **4655 (-0.13%)** | 5567 (+19.44%) | 4832 (+3.67%) |
+| memcpy-var-small | 2095 | 2064 (-1.48%) | 2114 (+0.95%) | **1965 (-6.17%)** |
+| memcpy-var-large | 6336 | **6329 (-0.11%)** | 7231 (+14.13%) | 6350 (+0.21%) |
 | memmove-small | 906 | **904 (-0.21%)** | 2132 (+135.37%) | 1530 (+68.98%) |
-| memmove-large | 1028 | **956 (-7.05%)** | 8270 (+704.40%) | 5908 (+474.65%) |
-| json-parse | 406 | 412 (+1.47%) | **223 (-45.13%)** | 765 (+88.44%) |
-| json-print | 275 | 262 (-4.71%) | **201 (-27.00%)** | 327 (+18.99%) |
-| wipeout-tris | 883 | **873 (-1.16%)** | 1808 (+104.79%) | 1342 (+51.95%) |
-| nfs3-project[^cxx] | 1168 | **1058 (-9.42%)** | not built | not built |
-| nfs3-clip[^cxx] | 1005 | **965 (-3.99%)** | not built | not built |
-| sha512[^longlong] | **964** | 1042 (+8.12%) | 3822 (+296.54%) | not built |
-| aesgcm[^longlong] | 1073 | **803 (-25.16%)** | 3102 (+189.21%) | not built |
-| chacha20poly1305[^longlong] | **380** | 401 (+5.37%) | 982 (+158.09%) | not built |
-| x25519[^longlong] | **539** | 547 (+1.55%) | failed | not built |
-| **GEOMEAN** | **622** | **608 (-2.32%)** | **978 (+57.17%)** | **896 (+43.99%)** |
+| memmove-large | 2459 | **2393 (-2.70%)** | 9685 (+293.79%) | 7291 (+196.44%) |
+| json-parse | 516 | 549 (+6.30%) | **501 (-3.06%)** | 889 (+72.22%) |
+| json-print | 678 | 648 (-4.50%) | 478 (-29.45%) | **453 (-33.24%)** |
+| wipeout-tris | 1907 | **1891 (-0.82%)** | 3171 (+66.27%) | 2383 (+24.99%) |
+| strtod[^libc] | **350** | 359 (+2.67%) | wrong output | wrong output |
+| printf[^libc] | wrong output | **672** | wrong output | wrong output |
+| qsort | 441 | **435 (-1.39%)** | 3859 (+774.25%) | 2491 (+464.40%) |
+| math-trans | 45 | 38 (-15.46%) | wrong output | 22 (-50.97%) |
+| nfs3-project[^cxx] | 1168 | **1058 (-9.41%)** | not built | not built |
+| nfs3-clip[^cxx] | 1023 | **965 (-5.66%)** | not built | not built |
+| sha512[^longlong] | 7657 | **6192 (-19.14%)** | 10476 (+36.81%) | not built |
+| aesgcm[^longlong] | 1350 | **1181 (-12.54%)** | 3414 (+152.84%) | not built |
+| chacha20poly1305[^longlong] | **419** | 440 (+4.95%) | 1023 (+143.96%) | not built |
+| x25519[^longlong] | **1190** | 1263 (+6.11%) | failed | not built |
+| **GEOMEAN** | **1054** | **1026 (-2.60%)** | | **1360 (+29.11%)** |
 
 [^gcc6]: gcc 6.5.0b 20260819091705, with newlib, built from AmigaPorts'
     m68k-amigaos-gcc at f34b4e1, whose gcc 6 fixes include one for a
@@ -76,3 +80,6 @@ Same data in tabular form (time in milliseconds):
 [^longlong]: SHA-512, GHASH, Poly1305 and X25519 are built on 64-bit
     integers, and SAS/C 6.58 has no `long long`. The geomean of this table
     leaves them out as it does the NFS3 kernels.
+[^libc]: The C libraries of SAS/C 6.58 and of gcc 6.5 read or print some of
+    the numbers wrong, which the checks of these benchmarks catch. The
+    geomean of this table leaves them out too.

@@ -19,7 +19,7 @@ other emulators as [How the emulators were run](#how-the-emulators-were-run)
 describes:
 
 ```shell
-make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT=-O2
 volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 volamos --jit --cpu 68040 --stack 65536 -- benchwork REPEAT 3 MINTIME 1000
 ```

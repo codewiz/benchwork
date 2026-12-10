@@ -3,7 +3,7 @@
 Part of the [Benchwork results](README.md); see there for how they are
 measured.
 
-benchwork-040 built with `-O2 -fomit-frame-pointer -m68020-60 -m68881` and
+benchwork-040 built with `-O2 -m68020-60 -m68881` and
 each of m68k-amigaos-gcc's C runtimes: newlib, its default, libnix
 (`-mcrt=nix20`) and clib2 (`-mcrt=clib2`), by 16.2-rc27[^rc27]. Unlike the
 other pages, this one is measured on Amiberry, cycle-exact, running AmigaOS
@@ -34,7 +34,7 @@ newlib is the line at 1.0. Each runtime is built with its `-mcrt`, and run
 from an AmigaDOS shell on the emulated A4000[^amiberry]:
 
 ```shell
-make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68020-60 -m68881 -mcrt=nix20" OPT="-O2 -fomit-frame-pointer"
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68020-60 -m68881 -mcrt=nix20" OPT=-O2
 ```
 
 ```

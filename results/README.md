@@ -21,23 +21,31 @@
 ### Timing
 
 Every number is the fastest repetition of a benchmark, in milliseconds,
-under [volamos](https://github.com/sidick/volamos) 0.24 with `--clock-mhz`:
+under [volamos](https://github.com/sidick/volamos) 0.25 with `--clock-mhz`:
 the emulated time is derived from the CPU's cycle count, so all repetitions
 of a run time the same and host load changes nothing. Each page shows how
 its builds were made and run, above its chart or table, for example:
 
 ```shell
-make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT="-O2 -fomit-frame-pointer"
-volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp-emulate --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT=-O2
+volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
 `<toolchain>` is the compiler's installation, and `<Libs>` a directory with
 the 68k code of the four mathieee libraries, so that the soft-float builds
 pay for their floating point (see [Raw data](#raw-data)).
 
-volamos has no bus wait states and runs the other native library calls in
-zero cycles, so absolute times are lower than on hardware; the comparisons
-between builds are what these pages are for.
+`--cache --mem-wait` model the instruction and data caches of the 68030,
+68040 and 68060, and the clocks of a cache line fill and of a write to
+memory, which Copperline's accelprobe measured on an A4000:
+`tools/regen-results.sh` explains the values. The 68000 has no cache, and
+fast RAM has no wait states. volamos runs the other native library calls in
+zero cycles, so absolute times are a little lower than on hardware; the
+comparisons between builds are what these pages are for.
+
+On the 68040 and 68060, a change that moves code or data by a few bytes can
+change which cache lines compete, and with it the time of a benchmark by a
+few percent, while the geomean barely moves.
 
 ### What is timed
 

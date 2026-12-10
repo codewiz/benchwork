@@ -142,11 +142,15 @@ def main(args):
         label, _, path = arg.rpartition("=")
         columns.append((label, *parse(path, skip, keep)))
 
+    # In the order of the runs: a benchmark that a column has and the ones
+    # before it lack goes after the one it follows in that column.
     names = []
     for _, times, *_ in columns:
+        prev = None
         for name in times:
             if name not in names:
-                names.append(name)
+                names.insert(names.index(prev) + 1 if prev else 0, name)
+            prev = name
 
     status = 0
     for name in names:
