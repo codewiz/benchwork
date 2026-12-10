@@ -8,13 +8,19 @@
 //           physical constants, and the extremes of a double
 //   printf  the same numbers back with sprintf()'s "%g" and "%.15g"
 //   qsort   int arrays in four orders, records by key, and strings
+//   math-trans  sin(), cos(), tan(), atan2(), exp(), log(), pow() and sqrt()
+//           of 24 numbers, the functions of AmigaOS's mathtrans libraries
 //
 // Every input is plain C89, without hex floats, "inf" or "nan", so that
 // SAS/C's and vbcc's libraries take part. The results are checked exactly:
 // strtod()'s against the same numbers written as C constants, which the
 // compiler converts, and printf()'s against the strings a correct library
 // prints, so a runtime that rounds wrongly fails rather than reports a time.
+// The math functions are checked to 8 digits instead: without an FPU,
+// AmigaOS's mathieee libraries are accurate to about 9, and the C libraries
+// compute on top of them.
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -256,19 +262,19 @@ static ULONG qsort_next(ULONG n) {
     return (qsort_seed >> 8) % n;
 }
 
-static int compare_ints(const void *a, const void *b) {
+static int STDARGS compare_ints(const void *a, const void *b) {
     LONG x = *(const LONG *)a, y = *(const LONG *)b;
 
     return (x > y) - (x < y);
 }
 
-static int compare_records(const void *a, const void *b) {
+static int STDARGS compare_records(const void *a, const void *b) {
     LONG x = ((const struct record *)a)->key, y = ((const struct record *)b)->key;
 
     return (x > y) - (x < y);
 }
 
-static int compare_strings(const void *a, const void *b) {
+static int STDARGS compare_strings(const void *a, const void *b) {
     return strcmp(*(const char *const *)a, *(const char *const *)b);
 }
 
@@ -343,6 +349,7 @@ static void *qsort_setup(void) {
     }
     // Strings with a common prefix, so that strcmp() reads past it.
     permutation(keys, STRINGS);
+    memset(s->text, 0, STRINGS * STRING_SIZE);  // the checksum reads all of it
     for (i = 0; i < STRINGS; i++) {
         sprintf(s->text + i * STRING_SIZE, "w%05ld", (long)keys[i]);
         s->strings[i] = s->text + i * STRING_SIZE;
@@ -402,4 +409,108 @@ const struct Bench bench_libc_qsort = {
     /* .run= */ qsort_run,
     /* .verify= */ qsort_verify,
     /* .teardown= */ qsort_teardown,
+};
+
+// math-trans: for each x, sin(x) and cos(x), as a rotation needs them,
+// tan(x), atan2(x, 1.5) and exp(x); and for v = |x| + 0.5, log(v),
+// pow(v, 1.5) and sqrt(v).
+
+enum { SIN, COS, TAN, ATAN2, EXP, LOG, POW, SQRT, NTRANS };
+
+struct trans {
+    double x;
+    double want[NTRANS];  // the correctly rounded results
+};
+
+static const struct trans TRANS[] = {
+    {-5.75, {0.50827907749925838, 0.86119241716152084, 0.59020384686449012, -1.3156139361740782, 0.0031827807965096669, 1.8325814637483102, 15.625, 2.5}},
+    {-4.2, {0.87157577241358819, -0.49026082134069943, -1.7777797745088417, -1.2277723863741932, 0.014995576820477703, 1.547562508716013, 10.189357192679037, 2.16794833886788}},
+    {-3.0, {-0.14112000805986721, -0.98999249660044542, 0.1425465430742778, -1.1071487177940904, 0.049787068367863944, 1.2527629684953681, 6.5479004268543974, 1.8708286933869707}},
+    {-2.5, {-0.59847214410395655, -0.8011436155469337, 0.74702229723866032, -1.0303768265243125, 0.0820849986238988, 1.0986122886681098, 5.196152422706632, 1.7320508075688772}},
+    {-1.9, {-0.94630008768741447, -0.32328956686350335, 2.9270975146777736, -0.90250690796431254, 0.14956861922263506, 0.87546873735389985, 3.71806401235912, 1.5491933384829668}},
+    {-1.25, {-0.9489846193555862, 0.31532236239526867, -3.0095696738628313, -0.69473827619670314, 0.28650479686019009, 0.55961578793542266, 2.315032397181517, 1.3228756555322954}},
+    {-0.8, {-0.71735609089952279, 0.69670670934716539, -1.0296385570503641, -0.48995732625372834, 0.44932896411722156, 0.26236426446749106, 1.4822280526288794, 1.1401754250991381}},
+    {-0.5, {-0.47942553860420301, 0.87758256189037276, -0.54630248984379048, -0.32175055439664219, 0.60653065971263342, 0.0, 1.0, 1.0}},
+    {-0.3, {-0.29552020666133955, 0.95533648912560598, -0.30933624960962325, -0.19739555984988075, 0.74081822068171788, -0.22314355131420971, 0.71554175279993282, 0.89442719099991586}},
+    {-0.1, {-0.099833416646828155, 0.99500416527802582, -0.10033467208545055, -0.066568163775823808, 0.90483741803595952, -0.51082562376599072, 0.46475800154489, 0.7745966692414834}},
+    {0.05, {0.049979169270678331, 0.99875026039496628, 0.050041708375538792, 0.033320995878247196, 1.0512710963760241, -0.59783700075562041, 0.40789091679026152, 0.74161984870956632}},
+    {0.2, {0.19866933079506122, 0.98006657784124163, 0.2027100355086725, 0.13255153229667402, 1.2214027581601699, -0.35667494393873245, 0.58566201857385281, 0.83666002653407556}},
+    {0.4, {0.38941834230865052, 0.9210609940028851, 0.42279321873816178, 0.26060239174734101, 1.4918246976412703, -0.10536051565782628, 0.85381496824546244, 0.94868329805051377}},
+    {0.7, {0.64421768723769102, 0.7648421872844885, 0.84228838046307941, 0.43662715981354128, 2.0137527074704766, 0.18232155679395459, 1.3145341380123985, 1.0954451150103321}},
+    {1.0, {0.8414709848078965, 0.54030230586813977, 1.5574077246549023, 0.5880026035475675, 2.7182818284590451, 0.40546510810816438, 1.8371173070873836, 1.2247448713915889}},
+    {1.3, {0.96355818541719296, 0.26749882862458735, 3.6021024479679786, 0.71409069861215801, 3.6692966676192444, 0.58778666490211906, 2.414953415699773, 1.3416407864998738}},
+    {1.5, {0.99749498660405445, 0.070737201667702906, 14.101419947171719, 0.78539816339744828, 4.4816890703380645, 0.69314718055994529, 2.8284271247461903, 1.4142135623730951}},
+    {2.0, {0.90929742682568171, -0.41614683654714241, -2.1850398632615189, 0.92729521800161219, 7.3890560989306504, 0.91629073187415511, 3.9528470752104741, 1.5811388300841898}},
+    {2.75, {0.38166099205233167, -0.92430237863246356, -0.41291789448493249, 1.0714496051147666, 15.642631884188171, 1.1786549963416462, 5.8590208226289828, 1.8027756377319946}},
+    {3.1, {0.041580662433290491, -0.99913515027327948, -0.041616654585635904, 1.120135000714263, 22.197951281441636, 1.2809338454620642, 6.8305197459636995, 1.8973665961010275}},
+    {3.5, {-0.35078322768961984, -0.93645668729079634, 0.37458564015859469, 1.1659045405098132, 33.115451958692312, 1.3862943611198906, 8.0, 2.0}},
+    {4.4, {-0.95160207388951601, -0.30733286997841935, 3.0963237806497457, 1.2422431562434457, 81.450868664968141, 1.589235205116581, 10.846612374377543, 2.2135943621178655}},
+    {5.0, {-0.95892427466313845, 0.28366218546322625, -3.3805150062465859, 1.2793395323170296, 148.4131591025766, 1.7047480922384253, 12.898643339514431, 2.3452078799117149}},
+    {6.0, {-0.27941549819892586, 0.96017028665036597, -0.29100619138474915, 1.3258176636680326, 403.42879349273511, 1.8718021769015913, 16.57181341917655, 2.5495097567963922}},
+};
+
+#define NTRANS_INPUTS (sizeof(TRANS) / sizeof(TRANS[0]))
+#define TRANS_REPS 4
+
+static const char *const TRANS_NAMES[NTRANS] = {"sin", "cos", "tan", "atan2", "exp", "log", "pow", "sqrt"};
+
+static double trans_results[NTRANS_INPUTS][NTRANS];
+
+static void *trans_setup(void) {
+    return trans_results;
+}
+
+static const void *trans_run(void *state) {
+    double (*r)[NTRANS] = state;
+    double x, v;
+    size_t i;
+    int n;
+
+    for (n = 0; n < TRANS_REPS; n++)
+        for (i = 0; i < NTRANS_INPUTS; i++) {
+            x = TRANS[i].x;
+            v = fabs(x) + 0.5;
+            r[i][SIN] = sin(x);
+            r[i][COS] = cos(x);
+            r[i][TAN] = tan(x);
+            r[i][ATAN2] = atan2(x, 1.5);
+            r[i][EXP] = exp(x);
+            r[i][LOG] = log(v);
+            r[i][POW] = pow(v, 1.5);
+            r[i][SQRT] = sqrt(v);
+        }
+    return r;
+}
+
+// The check value covers only the inputs, since the results may differ in
+// their last bits.
+static bool trans_verify(void *state, const void *result, ULONG *check) {
+    const double (*r)[NTRANS] = result;
+    double want;
+    size_t i;
+    int f;
+
+    (void)state;
+    for (i = 0; i < NTRANS_INPUTS; i++)
+        for (f = 0; f < NTRANS; f++) {
+            want = TRANS[i].want[f];
+            if (!(fabs(r[i][f] - want) <= 1e-8 * fabs(want))) {
+                printf("math-trans: %s(%g) is %.17g, not %.17g\n", TRANS_NAMES[f], TRANS[i].x, r[i][f], want);
+                return false;
+            }
+        }
+    *check = checksum(0, TRANS, sizeof(TRANS));
+    return true;
+}
+
+const struct Bench bench_libc_math_trans = {
+    /* .name= */ "math-trans",
+    /* .desc= */ "sin(), cos(), tan(), atan2(), exp(), log(), pow() and sqrt() of 24 numbers",
+    /* .group= */ GROUP_LIBC,
+    /* .unit= */ "call",
+    /* .per_loop= */ TRANS_REPS * NTRANS_INPUTS * NTRANS,
+    /* .setup= */ trans_setup,
+    /* .run= */ trans_run,
+    /* .verify= */ trans_verify,
+    /* .teardown= */ NULL,
 };

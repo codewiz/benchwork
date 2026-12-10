@@ -5,6 +5,9 @@
 //   USED            keep a static variable nothing references (the $VER tag)
 //   ALIGNED(n)      align a variable to n bytes
 //   PACKED          lay a struct out without padding
+//   STDARGS         take the arguments on the stack, for a function the C
+//                   library calls, such as qsort()'s comparison, even when
+//                   the options pass them in registers
 //   HAVE_LONG_LONG  the compiler has a 64-bit integer type
 //   bool            C99's, or an enum for compilers without <stdbool.h>
 //
@@ -17,6 +20,7 @@
     #define USED        __attribute__((used))
     #define ALIGNED(n)  __attribute__((aligned(n)))
     #define PACKED      __attribute__((packed))
+    #define STDARGS     __attribute__((stkparm))
     #define HAVE_LONG_LONG
     #include <stdbool.h>
 #elif defined(__VBCC__)
@@ -25,6 +29,7 @@
     #define USED        /* unsupported */
     #define ALIGNED(n)  /* unsupported */
     #define PACKED      /* unsupported */
+    #define STDARGS     /* the arguments are on the stack unless declared __reg */
     #define HAVE_LONG_LONG
     #include <stdbool.h>
 #elif defined(__SASC)
@@ -34,6 +39,7 @@
     #define USED        /* unsupported */
     #define ALIGNED(n)  /* unsupported */
     #define PACKED      /* unsupported */
+    #define STDARGS     /* its qsort() takes the convention of the options */
     #define inline      __inline
     #define restrict    /* unsupported */
     typedef enum { false, true } bool;

@@ -110,7 +110,7 @@ else ifneq (,$(filter sc sc-%,$(notdir $(firstword $(CC)))))
 else  # AmigaDev GCC 16.2 or newer
 
     CPUFLAGS ?= -m68020-60
-    OPT ?= -O2 -fomit-frame-pointer
+    OPT ?= -O2
     CPUFLAGS_000 = -m68000
     CPUFLAGS_020 = -m68020
     # -m68020-60 leaves out the integer instructions the 68060 traps on.
@@ -126,7 +126,17 @@ else  # AmigaDev GCC 16.2 or newer
     # ISO modes would also round every double assignment through memory on
     # a 68881, which computes in extended precision; -fexcess-precision=fast
     # keeps the code GNU mode makes.
-    LANG_FLAGS = -std=c11 -fexcess-precision=fast
+    LANG_FLAGS = -std=c11 -fexcess-precision=fast $(CALLCONV_FLAGS) $(REGPARM_FLAGS)
+    # A function passed through a pointer of another calling convention, such
+    # as a comparison for qsort() built with -mregparm, reads its arguments
+    # from the wrong place. gcc 6.5 and the early 16.2 releases lack the
+    # warning.
+    CALLCONV_FLAGS := $(shell $(CC) -Werror=callconv-mismatch -x c -c -o /dev/null /dev/null \
+        2>/dev/null && echo -Werror=callconv-mismatch)
+    # With register arguments, libpng's pnglibconf.h gives its pointers to C
+    # library functions, such as longjmp(), the library's convention. Expanded
+    # when used: the Makefile sets CFLAGS after reading this file.
+    REGPARM_FLAGS = $(if $(filter -mregparm% -msasregparm,$(CFLAGS)),-DBENCH_REGPARM)
     # It also drops the non-reserved AMIGA that zutil.h picks its gzip
     # OS_CODE by.
     ZLIB_FLAGS = -DAMIGA

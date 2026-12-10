@@ -7,10 +7,10 @@
 // memcpy(). An overlapping move may have to copy backwards, where compilers
 // are more likely to generate wrong code.
 //
-// memcpy() is newlib's C version (third_party/newlib), so it depends on the
-// compiler under test. libnix's would call exec's CopyMem(), which is in ROM.
-// memmove() is the C library's; libnix's is an inline call to its prebuilt
-// __bcopz().
+// memcpy() and memmove() are the C library's. newlib's memcpy() is in
+// assembler, and its memmove() is in C, so it depends on the compiler under
+// test. libnix's memcpy() calls exec's CopyMem(), which is in ROM, and its
+// memmove() is an inline call to its prebuilt __bcopz().
 //
 // The small benchmarks copy up to 128 bytes, which GCC for AmigaOS always
 // expands inline. Some sizes are around 64 bytes, where an expander that

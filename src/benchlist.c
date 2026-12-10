@@ -27,6 +27,7 @@ extern const struct Bench bench_wipeout_tris;
 extern const struct Bench bench_libc_strtod;
 extern const struct Bench bench_libc_printf;
 extern const struct Bench bench_libc_qsort;
+extern const struct Bench bench_libc_math_trans;
 #ifdef BENCH_HAVE_NFS3
 extern const struct Bench bench_nfs3_project;
 extern const struct Bench bench_nfs3_clip;
@@ -62,6 +63,7 @@ const struct Bench *const BENCHES[] = {
     &bench_libc_strtod,
     &bench_libc_printf,
     &bench_libc_qsort,
+    &bench_libc_math_trans,
 #ifdef BENCH_HAVE_NFS3
     &bench_nfs3_project,
     &bench_nfs3_clip,

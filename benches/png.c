@@ -33,7 +33,8 @@ static struct buf encoded;
 static UBYTE *decoded;
 static png_bytep *rows;
 
-static void mem_read(png_structp png, png_bytep out, size_t length) {
+// The callbacks have libpng's calling convention, PNGCBAPI.
+static void PNGCBAPI mem_read(png_structp png, png_bytep out, size_t length) {
     struct buf *b = (struct buf *)png_get_io_ptr(png);
 
     if (b->pos + length > b->len)
@@ -42,7 +43,7 @@ static void mem_read(png_structp png, png_bytep out, size_t length) {
     b->pos += length;
 }
 
-static void mem_write(png_structp png, png_bytep data, size_t length) {
+static void PNGCBAPI mem_write(png_structp png, png_bytep data, size_t length) {
     struct buf *b = (struct buf *)png_get_io_ptr(png);
 
     if (b->len + length > b->capacity)
@@ -51,7 +52,7 @@ static void mem_write(png_structp png, png_bytep data, size_t length) {
     b->len += length;
 }
 
-static void mem_flush(png_structp png) {
+static void PNGCBAPI mem_flush(png_structp png) {
     (void)png;
 }
 
@@ -61,12 +62,12 @@ static void mem_flush(png_structp png) {
 // on a libpng error.
 // libpng allocates its row buffers and zlib's state through these, so
 // FASTMEM covers them too. Like libpng's own default, they do not clear.
-static png_voidp png_bench_malloc(png_structp png, png_alloc_size_t size) {
+static png_voidp PNGCBAPI png_bench_malloc(png_structp png, png_alloc_size_t size) {
     (void)png;
     return bench_alloc((ULONG)size, "libpng buffer");
 }
 
-static void png_bench_free(png_structp png, png_voidp ptr) {
+static void PNGCBAPI png_bench_free(png_structp png, png_voidp ptr) {
     (void)png;
     bench_free(ptr);
 }

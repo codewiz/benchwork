@@ -230,4 +230,14 @@
 #define PNG_sCAL_PRECISION 5
 #define PNG_sRGB_PROFILE_CHECKS 2
 /* end of settings */
+
+/* Benchwork: on AmigaOS, the C library's functions take their arguments on the
+   stack even with -mregparm, and libpng calls longjmp() through a pointer of
+   this convention. The callbacks and libpng's own functions default to it.
+   Only with register arguments, which compiler.mk tells by BENCH_REGPARM: gcc
+   compiles some of libpng differently with the attribute even without them,
+   which would move the code of every build. */
+#if defined(__amigaos__) && defined(__GNUC__) && defined(BENCH_REGPARM)
+    #define PNGCAPI __attribute__((stkparm))
+#endif
 #endif /* PNGLCONF_H */

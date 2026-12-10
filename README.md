@@ -50,6 +50,7 @@ Results for compilers, GCC releases and options, CPUs and emulators are in
 | strtod | 45 numbers: integers, prices, readings, physical constants, the extremes of a double | the C library's `strtod()`[^libcgroup] |
 | printf | the same numbers with `sprintf()`'s `%g` and `%.15g` | the C library's float formatting |
 | qsort | 2000 ints in four orders, 500 records by key, 500 strings | the C library's `qsort()`, through a comparison function |
+| math-trans | `sin()`, `cos()`, `tan()`, `atan2()`, `exp()`, `log()`, `pow()` and `sqrt()` of 24 numbers | the C library's math functions, or AmigaOS's mathieee libraries that they call |
 
 [^libc]: Out-of-line `memcpy`, `memset` and `memmove` are each compiler's
     own C library's, so these rows compare the compiler together with its
@@ -69,7 +70,9 @@ Results for compilers, GCC releases and options, CPUs and emulators are in
     against the same numbers written as C constants, `printf()`'s against
     the strings a correct library prints, and `qsort()`'s on keys that leave
     one correct order. A library that rounds wrongly fails the benchmark
-    rather than reporting a time. The group has a geomean of its own, and
+    rather than reporting a time. The math functions are checked to 8
+    digits, because AmigaOS's mathieee libraries are accurate to about 9
+    without an FPU. The group has a geomean of its own, and
     the results tables can leave it out with `--skip-groups=libc`.
 
 
@@ -81,11 +84,11 @@ The compiler defaults to `m68k-amigaos-gcc` from the PATH; override `CC`
 to compare toolchains, and `BUILD` to keep their objects apart:
 
 ```
-make CC=gcc-6.5/bin/m68k-amigaos-gcc BUILD=build-gcc6 TARGET=benchwork-gcc6
+make CC=gcc-6.5/bin/m68k-amigaos-gcc OPT="-O2 -fomit-frame-pointer" BUILD=build-gcc6 TARGET=benchwork-gcc6
 ```
 
-`CPUFLAGS` (default `-m68020-60`) and `OPT` (default `-O2 -fomit-frame-pointer`)
-are the knobs a comparison usually turns.
+`CPUFLAGS` (default `-m68020-60`) and `OPT` (default `-O2`) are the knobs a
+comparison usually turns. Only gcc 6.5 needs `-fomit-frame-pointer`.
 
 
 ### VBCC
