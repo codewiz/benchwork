@@ -35,151 +35,151 @@
 <line class="grid" x1="810.0" y1="36" x2="810.0" y2="2640"/>
 <text class="t axis" x="810.0" y="2658" text-anchor="middle">2000x</text>
 <text class="t big" x="168" y="75.0" text-anchor="end">dhrystone</text>
-<path class="s0" d="M180,36 h39.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-39.1 z"/>
-<text class="t muted" x="228.1" y="46">1.68x</text>
+<path class="s0" d="M180,36 h55.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-55.8 z"/>
+<text class="t muted" x="244.8" y="46">2.06x</text>
 <path class="s1" d="M180,50 h80.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-80.3 z"/>
 <text class="t muted" x="269.3" y="60">2.76x</text>
 <path class="s2" d="M180,64 h107.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-107.6 z"/>
 <text class="t muted" x="296.6" y="74">3.84x</text>
-<path class="s3" d="M180,78 h363.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-363.8 z"/>
-<text class="t muted" x="552.8" y="88">84.6x</text>
+<path class="s3" d="M180,78 h359.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-359.3 z"/>
+<text class="t muted" x="548.3" y="88">80.1x</text>
 <path class="s4" d="M180,92 h282.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-282.7 z"/>
 <text class="t muted" x="471.7" y="102">31.8x</text>
 <text class="t big" x="168" y="159.0" text-anchor="end">scene-2d</text>
-<path class="s0" d="M180,120 h76.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-76.7 z"/>
-<text class="t muted" x="265.7" y="130">2.65x</text>
+<path class="s0" d="M180,120 h83.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-83.4 z"/>
+<text class="t muted" x="272.4" y="130">2.87x</text>
 <path class="s1" d="M180,134 h121.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-121.8 z"/>
 <text class="t muted" x="310.8" y="144">4.56x</text>
 <path class="s2" d="M180,148 h147.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-147.0 z"/>
 <text class="t muted" x="336.0" y="158">6.18x</text>
-<path class="s3" d="M180,162 h332.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-332.4 z"/>
-<text class="t muted" x="521.4" y="172">57.9x</text>
+<path class="s3" d="M180,162 h333.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-333.1 z"/>
+<text class="t muted" x="522.1" y="172">58.4x</text>
 <path class="s4" d="M180,176 h374.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-374.0 z"/>
 <text class="t muted" x="563.0" y="186">95.7x</text>
 <text class="t big" x="168" y="243.0" text-anchor="end">quantize-floyd</text>
-<path class="s0" d="M180,204 h107.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-107.3 z"/>
-<text class="t muted" x="296.3" y="214">3.83x</text>
+<path class="s0" d="M180,204 h114.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-114.8 z"/>
+<text class="t muted" x="303.8" y="214">4.19x</text>
 <path class="s1" d="M180,218 h104.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-104.0 z"/>
 <text class="t muted" x="293.0" y="228">3.68x</text>
 <path class="s2" d="M180,232 h180.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-180.1 z"/>
 <text class="t muted" x="369.1" y="242">9.22x</text>
-<path class="s3" d="M180,246 h400.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-400.9 z"/>
-<text class="t muted" x="589.9" y="256">132x</text>
+<path class="s3" d="M180,246 h401.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-401.2 z"/>
+<text class="t muted" x="590.2" y="256">133x</text>
 <path class="s4" d="M180,260 h339.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-339.2 z"/>
 <text class="t muted" x="528.2" y="270">62.8x</text>
 <text class="t big" x="168" y="327.0" text-anchor="end">lha-pack</text>
-<path class="s0" d="M180,288 h103.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-103.1 z"/>
-<text class="t muted" x="292.1" y="298">3.64x</text>
+<path class="s0" d="M180,288 h147.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-147.7 z"/>
+<text class="t muted" x="336.7" y="298">6.23x</text>
 <path class="s1" d="M180,302 h140.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-140.4 z"/>
 <text class="t muted" x="329.4" y="312">5.71x</text>
 <path class="s2" d="M180,316 h192.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-192.3 z"/>
 <text class="t muted" x="381.3" y="326">10.7x</text>
-<path class="s3" d="M180,330 h397.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-397.9 z"/>
-<text class="t muted" x="586.9" y="340">128x</text>
+<path class="s3" d="M180,330 h396.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-396.8 z"/>
+<text class="t muted" x="585.8" y="340">126x</text>
 <path class="s4" d="M180,344 h328.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-328.8 z"/>
 <text class="t muted" x="517.8" y="354">55.4x</text>
 <text class="t big" x="168" y="411.0" text-anchor="end">lha-unpack</text>
-<path class="s0" d="M180,372 h55.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-55.8 z"/>
-<text class="t muted" x="244.8" y="382">2.06x</text>
+<path class="s0" d="M180,372 h92.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-92.9 z"/>
+<text class="t muted" x="281.9" y="382">3.22x</text>
 <path class="s1" d="M180,386 h100.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-100.7 z"/>
 <text class="t muted" x="289.7" y="396">3.54x</text>
 <path class="s2" d="M180,400 h146.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-146.4 z"/>
 <text class="t muted" x="335.4" y="410">6.14x</text>
-<path class="s3" d="M180,414 h342.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-342.0 z"/>
-<text class="t muted" x="531.0" y="424">65.0x</text>
+<path class="s3" d="M180,414 h341.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-341.5 z"/>
+<text class="t muted" x="530.5" y="424">64.6x</text>
 <path class="s4" d="M180,428 h306.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-306.5 z"/>
 <text class="t muted" x="495.5" y="438">42.3x</text>
 <text class="t big" x="168" y="495.0" text-anchor="end">zlib-deflate</text>
-<path class="s0" d="M180,456 h130.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-130.5 z"/>
-<text class="t muted" x="319.5" y="466">5.07x</text>
+<path class="s0" d="M180,456 h191.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-191.9 z"/>
+<text class="t muted" x="380.9" y="466">10.6x</text>
 <path class="s1" d="M180,470 h168.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-168.6 z"/>
 <text class="t muted" x="357.6" y="480">8.02x</text>
 <path class="s2" d="M180,484 h234.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-234.3 z"/>
 <text class="t muted" x="423.3" y="494">17.7x</text>
-<path class="s3" d="M180,498 h417.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.2 z"/>
-<text class="t muted" x="606.2" y="508">161x</text>
+<path class="s3" d="M180,498 h417.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.6 z"/>
+<text class="t muted" x="606.6" y="508">162x</text>
 <path class="s4" d="M180,512 h377.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-377.8 z"/>
 <text class="t muted" x="566.8" y="522">100x</text>
 <text class="t big" x="168" y="579.0" text-anchor="end">zlib-inflate</text>
-<path class="s0" d="M180,540 h95.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-95.2 z"/>
-<text class="t muted" x="284.2" y="550">3.31x</text>
+<path class="s0" d="M180,540 h119.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-119.3 z"/>
+<text class="t muted" x="308.3" y="550">4.42x</text>
 <path class="s1" d="M180,554 h108.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-108.1 z"/>
 <text class="t muted" x="297.1" y="564">3.87x</text>
 <path class="s2" d="M180,568 h172.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-172.2 z"/>
 <text class="t muted" x="361.2" y="578">8.38x</text>
-<path class="s3" d="M180,582 h370.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-370.0 z"/>
-<text class="t muted" x="559.0" y="592">91.1x</text>
+<path class="s3" d="M180,582 h370.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-370.4 z"/>
+<text class="t muted" x="559.4" y="592">91.5x</text>
 <path class="s4" d="M180,596 h310.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-310.3 z"/>
 <text class="t muted" x="499.3" y="606">44.3x</text>
 <text class="t big" x="168" y="663.0" text-anchor="end">png-encode</text>
-<path class="s0" d="M180,624 h136.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-136.0 z"/>
-<text class="t muted" x="325.0" y="634">5.41x</text>
+<path class="s0" d="M180,624 h153.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-153.8 z"/>
+<text class="t muted" x="342.8" y="634">6.71x</text>
 <path class="s1" d="M180,638 h106.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-106.7 z"/>
 <text class="t muted" x="295.7" y="648">3.80x</text>
 <path class="s2" d="M180,652 h200.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-200.7 z"/>
 <text class="t muted" x="389.7" y="662">11.8x</text>
-<path class="s3" d="M180,666 h378.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-378.3 z"/>
-<text class="t muted" x="567.3" y="676">101x</text>
+<path class="s3" d="M180,666 h378.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-378.7 z"/>
+<text class="t muted" x="567.7" y="676">101x</text>
 <path class="s4" d="M180,680 h305.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-305.5 z"/>
 <text class="t muted" x="494.5" y="690">41.9x</text>
 <text class="t big" x="168" y="747.0" text-anchor="end">png-decode</text>
-<path class="s0" d="M180,708 h116.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-116.5 z"/>
-<text class="t muted" x="305.5" y="718">4.28x</text>
+<path class="s0" d="M180,708 h165.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-165.1 z"/>
+<text class="t muted" x="354.1" y="718">7.70x</text>
 <path class="s1" d="M180,722 h112.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-112.2 z"/>
 <text class="t muted" x="301.2" y="732">4.06x</text>
 <path class="s2" d="M180,736 h208.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-208.9 z"/>
 <text class="t muted" x="397.9" y="746">13.0x</text>
-<path class="s3" d="M180,750 h361.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-361.1 z"/>
-<text class="t muted" x="550.1" y="760">81.9x</text>
+<path class="s3" d="M180,750 h361.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-361.8 z"/>
+<text class="t muted" x="550.8" y="760">82.5x</text>
 <path class="s4" d="M180,764 h320.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-320.5 z"/>
 <text class="t muted" x="509.5" y="774">50.1x</text>
 <text class="t big" x="168" y="831.0" text-anchor="end">ftgrays</text>
-<path class="s0" d="M180,792 h69.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-69.4 z"/>
-<text class="t muted" x="258.4" y="802">2.43x</text>
+<path class="s0" d="M180,792 h85.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-85.4 z"/>
+<text class="t muted" x="274.4" y="802">2.94x</text>
 <path class="s1" d="M180,806 h104.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-104.5 z"/>
 <text class="t muted" x="293.5" y="816">3.70x</text>
 <path class="s2" d="M180,820 h148.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-148.9 z"/>
 <text class="t muted" x="337.9" y="830">6.32x</text>
-<path class="s3" d="M180,834 h359.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-359.7 z"/>
-<text class="t muted" x="548.7" y="844">80.5x</text>
+<path class="s3" d="M180,834 h360.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-360.4 z"/>
+<text class="t muted" x="549.4" y="844">81.1x</text>
 <path class="s4" d="M180,848 h308.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-308.6 z"/>
 <text class="t muted" x="497.6" y="858">43.4x</text>
 <text class="t big" x="168" y="915.0" text-anchor="end">memcpy-small</text>
-<path class="s0" d="M180,876 h108.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-108.1 z"/>
-<text class="t muted" x="297.1" y="886">3.87x</text>
+<path class="s0" d="M180,876 h156.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-156.0 z"/>
+<text class="t muted" x="345.0" y="886">6.90x</text>
 <path class="s1" d="M180,890 h135.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-135.5 z"/>
 <text class="t muted" x="324.5" y="900">5.38x</text>
 <path class="s2" d="M180,904 h165.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-165.1 z"/>
 <text class="t muted" x="354.1" y="914">7.70x</text>
-<path class="s3" d="M180,918 h480.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-480.3 z"/>
-<text class="t muted" x="669.3" y="928">345x</text>
+<path class="s3" d="M180,918 h480.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-480.8 z"/>
+<text class="t muted" x="669.8" y="928">347x</text>
 <path class="s4" d="M180,932 h402.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-402.4 z"/>
 <text class="t muted" x="591.4" y="942">135x</text>
 <text class="t big" x="168" y="999.0" text-anchor="end">memcpy-large</text>
-<path class="s0" d="M180,960 h297.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-297.1 z"/>
-<text class="t muted" x="486.1" y="970">37.8x</text>
+<path class="s0" d="M180,960 h345.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-345.1 z"/>
+<text class="t muted" x="534.1" y="970">67.5x</text>
 <path class="s1" d="M180,974 h273.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-273.0 z"/>
 <text class="t muted" x="462.0" y="984">28.3x</text>
 <path class="s2" d="M180,988 h359.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-359.2 z"/>
 <text class="t muted" x="548.2" y="998">80.0x</text>
-<path class="s3" d="M180,1002 h592.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-592.6 z"/>
-<text class="t muted" x="781.6" y="1012">1336x</text>
+<path class="s3" d="M180,1002 h593.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-593.4 z"/>
+<text class="t muted" x="782.4" y="1012">1349x</text>
 <path class="s4" d="M180,1016 h557.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-557.0 z"/>
 <text class="t muted" x="746.0" y="1026">870x</text>
 <text class="t big" x="168" y="1083.0" text-anchor="end">memcpy-var-small</text>
-<path class="s0" d="M180,1044 h155.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-155.2 z"/>
-<text class="t muted" x="344.2" y="1054">6.83x</text>
+<path class="s0" d="M180,1044 h221.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-221.6 z"/>
+<text class="t muted" x="410.6" y="1054">15.2x</text>
 <path class="s1" d="M180,1058 h195.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-195.5 z"/>
 <text class="t muted" x="384.5" y="1068">11.1x</text>
 <path class="s2" d="M180,1072 h261.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-261.2 z"/>
 <text class="t muted" x="450.2" y="1082">24.5x</text>
-<path class="s3" d="M180,1086 h421.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-421.7 z"/>
-<text class="t muted" x="610.7" y="1096">170x</text>
+<path class="s3" d="M180,1086 h421.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-421.8 z"/>
+<text class="t muted" x="610.8" y="1096">170x</text>
 <path class="s4" d="M180,1100 h357.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-357.3 z"/>
 <text class="t muted" x="546.3" y="1110">78.2x</text>
 <text class="t big" x="168" y="1167.0" text-anchor="end">memcpy-var-large</text>
-<path class="s0" d="M180,1128 h220.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-220.8 z"/>
-<text class="t muted" x="409.8" y="1138">15.1x</text>
+<path class="s0" d="M180,1128 h353.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-353.5 z"/>
+<text class="t muted" x="542.5" y="1138">74.7x</text>
 <path class="s1" d="M180,1142 h267.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-267.3 z"/>
 <text class="t muted" x="456.3" y="1152">26.4x</text>
 <path class="s2" d="M180,1156 h365.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-365.5 z"/>
@@ -189,45 +189,45 @@
 <path class="s4" d="M180,1184 h519.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-519.6 z"/>
 <text class="t muted" x="708.6" y="1194">554x</text>
 <text class="t big" x="168" y="1251.0" text-anchor="end">memmove-small</text>
-<path class="s0" d="M180,1212 h59.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-59.8 z"/>
-<text class="t muted" x="248.8" y="1222">2.16x</text>
+<path class="s0" d="M180,1212 h92.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-92.9 z"/>
+<text class="t muted" x="281.9" y="1222">3.22x</text>
 <path class="s1" d="M180,1226 h74.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-74.9 z"/>
 <text class="t muted" x="263.9" y="1236">2.59x</text>
 <path class="s2" d="M180,1240 h128.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-128.6 z"/>
 <text class="t muted" x="317.6" y="1250">4.95x</text>
-<path class="s3" d="M180,1254 h309.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-309.9 z"/>
-<text class="t muted" x="498.9" y="1264">44.1x</text>
+<path class="s3" d="M180,1254 h309.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-309.5 z"/>
+<text class="t muted" x="498.5" y="1264">43.9x</text>
 <text class="t muted" x="186" y="1278">wrong output</text>
 <text class="t big" x="168" y="1335.0" text-anchor="end">memmove-large</text>
-<path class="s0" d="M180,1296 h213.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-213.2 z"/>
-<text class="t muted" x="402.2" y="1306">13.7x</text>
+<path class="s0" d="M180,1296 h273.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-273.5 z"/>
+<text class="t muted" x="462.5" y="1306">28.4x</text>
 <path class="s1" d="M180,1310 h159.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-159.0 z"/>
 <text class="t muted" x="348.0" y="1320">7.15x</text>
 <path class="s2" d="M180,1324 h279.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-279.0 z"/>
 <text class="t muted" x="468.0" y="1334">30.4x</text>
-<path class="s3" d="M180,1338 h451.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-451.2 z"/>
-<text class="t muted" x="640.2" y="1348">243x</text>
+<path class="s3" d="M180,1338 h451.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-451.0 z"/>
+<text class="t muted" x="640.0" y="1348">242x</text>
 <path class="s4" d="M180,1352 h408.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-408.2 z"/>
 <text class="t muted" x="597.2" y="1362">144x</text>
 <text class="t big" x="168" y="1419.0" text-anchor="end">sort-long</text>
-<path class="s0" d="M180,1380 h85.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-85.6 z"/>
-<text class="t muted" x="274.6" y="1390">2.95x</text>
+<path class="s0" d="M180,1380 h108.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-108.5 z"/>
+<text class="t muted" x="297.5" y="1390">3.88x</text>
 <path class="s1" d="M180,1394 h89.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-89.0 z"/>
 <text class="t muted" x="278.0" y="1404">3.07x</text>
 <path class="s2" d="M180,1408 h180.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-180.2 z"/>
 <text class="t muted" x="369.2" y="1418">9.23x</text>
-<path class="s3" d="M180,1422 h352.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-352.9 z"/>
-<text class="t muted" x="541.9" y="1432">74.1x</text>
+<path class="s3" d="M180,1422 h353.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-353.7 z"/>
+<text class="t muted" x="542.7" y="1432">74.9x</text>
 <text class="t muted" x="186" y="1446">not built</text>
 <text class="t big" x="168" y="1503.0" text-anchor="end">json-parse</text>
-<path class="s0" d="M180,1464 h73.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-73.6 z"/>
-<text class="t muted" x="262.6" y="1474">2.55x</text>
+<path class="s0" d="M180,1464 h76.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-76.9 z"/>
+<text class="t muted" x="265.9" y="1474">2.65x</text>
 <path class="s1" d="M180,1478 h113.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-113.3 z"/>
 <text class="t muted" x="302.3" y="1488">4.12x</text>
 <path class="s2" d="M180,1492 h129.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-129.9 z"/>
 <text class="t muted" x="318.9" y="1502">5.03x</text>
-<path class="s3" d="M180,1506 h369.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-369.3 z"/>
-<text class="t muted" x="558.3" y="1516">90.3x</text>
+<path class="s3" d="M180,1506 h368.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-368.0 z"/>
+<text class="t muted" x="557.0" y="1516">88.9x</text>
 <text class="t muted" x="186" y="1530">not built</text>
 <text class="t big" x="168" y="1587.0" text-anchor="end">json-print</text>
 <path class="s0" d="M180,1548 h127.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-127.2 z"/>
@@ -236,8 +236,8 @@
 <text class="t muted" x="336.4" y="1572">6.22x</text>
 <path class="s2" d="M180,1576 h157.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-157.8 z"/>
 <text class="t muted" x="346.8" y="1586">7.04x</text>
-<path class="s3" d="M180,1590 h421.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-421.5 z"/>
-<text class="t muted" x="610.5" y="1600">170x</text>
+<path class="s3" d="M180,1590 h422.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-422.8 z"/>
+<text class="t muted" x="611.8" y="1600">172x</text>
 <text class="t muted" x="186" y="1614">not built</text>
 <text class="t big" x="168" y="1671.0" text-anchor="end">wipeout-tris</text>
 <path class="s0" d="M180,1632 h85.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-85.7 z"/>
@@ -246,39 +246,39 @@
 <text class="t muted" x="299.9" y="1656">4.00x</text>
 <path class="s2" d="M180,1660 h116.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-116.5 z"/>
 <text class="t muted" x="305.5" y="1670">4.28x</text>
-<path class="s3" d="M180,1674 h405.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-405.5 z"/>
-<text class="t muted" x="594.5" y="1684">140x</text>
+<path class="s3" d="M180,1674 h404.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-404.6 z"/>
+<text class="t muted" x="593.6" y="1684">138x</text>
 <path class="s4" d="M180,1688 h365.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-365.8 z"/>
 <text class="t muted" x="554.8" y="1698">86.6x</text>
 <text class="t big" x="168" y="1755.0" text-anchor="end">strtod</text>
-<path class="s0" d="M180,1716 h89.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-89.5 z"/>
-<text class="t muted" x="278.5" y="1726">3.09x</text>
+<path class="s0" d="M180,1716 h99.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-99.2 z"/>
+<text class="t muted" x="288.2" y="1726">3.47x</text>
 <path class="s1" d="M180,1730 h119.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-119.3 z"/>
 <text class="t muted" x="308.3" y="1740">4.43x</text>
 <path class="s2" d="M180,1744 h157.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-157.8 z"/>
 <text class="t muted" x="346.8" y="1754">7.05x</text>
-<path class="s3" d="M180,1758 h354.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-354.0 z"/>
-<text class="t muted" x="543.0" y="1768">75.1x</text>
+<path class="s3" d="M180,1758 h354.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-354.8 z"/>
+<text class="t muted" x="543.8" y="1768">75.8x</text>
 <text class="t muted" x="186" y="1782">not built</text>
 <text class="t big" x="168" y="1839.0" text-anchor="end">printf</text>
-<path class="s0" d="M180,1800 h91.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-91.7 z"/>
-<text class="t muted" x="280.7" y="1810">3.17x</text>
+<path class="s0" d="M180,1800 h96.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-96.4 z"/>
+<text class="t muted" x="285.4" y="1810">3.36x</text>
 <path class="s1" d="M180,1814 h122.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-122.5 z"/>
 <text class="t muted" x="311.5" y="1824">4.60x</text>
 <path class="s2" d="M180,1828 h152.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-152.7 z"/>
 <text class="t muted" x="341.7" y="1838">6.63x</text>
-<path class="s3" d="M180,1842 h378.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-378.8 z"/>
-<text class="t muted" x="567.8" y="1852">101x</text>
+<path class="s3" d="M180,1842 h379.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-379.8 z"/>
+<text class="t muted" x="568.8" y="1852">103x</text>
 <text class="t muted" x="186" y="1866">not built</text>
 <text class="t big" x="168" y="1923.0" text-anchor="end">qsort</text>
-<path class="s0" d="M180,1884 h83.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-83.6 z"/>
-<text class="t muted" x="272.6" y="1894">2.88x</text>
+<path class="s0" d="M180,1884 h108.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-108.6 z"/>
+<text class="t muted" x="297.6" y="1894">3.89x</text>
 <path class="s1" d="M180,1898 h98.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-98.2 z"/>
 <text class="t muted" x="287.2" y="1908">3.43x</text>
 <path class="s2" d="M180,1912 h167.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-167.8 z"/>
 <text class="t muted" x="356.8" y="1922">7.94x</text>
-<path class="s3" d="M180,1926 h354.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-354.4 z"/>
-<text class="t muted" x="543.4" y="1936">75.5x</text>
+<path class="s3" d="M180,1926 h356.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-356.2 z"/>
+<text class="t muted" x="545.2" y="1936">77.1x</text>
 <text class="t muted" x="186" y="1950">not built</text>
 <text class="t big" x="168" y="2007.0" text-anchor="end">math-trans</text>
 <path class="s0" d="M180,1968 h165.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-165.7 z"/>
@@ -296,8 +296,8 @@
 <text class="t muted" x="242.8" y="2076">2.01x</text>
 <path class="s2" d="M180,2080 h43.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-43.8 z"/>
 <text class="t muted" x="232.8" y="2090">1.78x</text>
-<path class="s3" d="M180,2094 h324.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-324.5 z"/>
-<text class="t muted" x="513.5" y="2104">52.6x</text>
+<path class="s3" d="M180,2094 h324.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-324.8 z"/>
+<text class="t muted" x="513.8" y="2104">52.8x</text>
 <text class="t muted" x="186" y="2118">wrong output</text>
 <text class="t big" x="168" y="2175.0" text-anchor="end">nfs3-clip</text>
 <path class="s0" d="M180,2136 h36.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-36.1 z"/>
@@ -305,62 +305,62 @@
 <text class="t muted" x="186" y="2160">wrong output</text>
 <path class="s2" d="M180,2164 h65.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-65.5 z"/>
 <text class="t muted" x="254.5" y="2174">2.31x</text>
-<path class="s3" d="M180,2178 h330.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-330.5 z"/>
-<text class="t muted" x="519.5" y="2188">56.6x</text>
+<path class="s3" d="M180,2178 h331.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-331.3 z"/>
+<text class="t muted" x="520.3" y="2188">57.1x</text>
 <text class="t muted" x="186" y="2202">wrong output</text>
 <text class="t big" x="168" y="2259.0" text-anchor="end">sha512</text>
-<path class="s0" d="M180,2220 h154.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-154.7 z"/>
-<text class="t muted" x="343.7" y="2230">6.78x</text>
+<path class="s0" d="M180,2220 h161.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-161.5 z"/>
+<text class="t muted" x="350.5" y="2230">7.37x</text>
 <path class="s1" d="M180,2234 h192.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-192.9 z"/>
 <text class="t muted" x="381.9" y="2244">10.8x</text>
 <path class="s2" d="M180,2248 h214.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-214.2 z"/>
 <text class="t muted" x="403.2" y="2258">13.9x</text>
-<path class="s3" d="M180,2262 h441.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-441.8 z"/>
-<text class="t muted" x="630.8" y="2272">217x</text>
+<path class="s3" d="M180,2262 h441.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-441.5 z"/>
+<text class="t muted" x="630.5" y="2272">216x</text>
 <path class="s4" d="M180,2276 h443.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-443.7 z"/>
 <text class="t muted" x="632.7" y="2286">222x</text>
 <text class="t big" x="168" y="2343.0" text-anchor="end">aesgcm</text>
-<path class="s0" d="M180,2304 h58.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-58.9 z"/>
-<text class="t muted" x="247.9" y="2314">2.13x</text>
+<path class="s0" d="M180,2304 h101.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-101.7 z"/>
+<text class="t muted" x="290.7" y="2314">3.58x</text>
 <path class="s1" d="M180,2318 h98.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-98.9 z"/>
 <text class="t muted" x="287.9" y="2328">3.46x</text>
 <path class="s2" d="M180,2332 h159.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-159.7 z"/>
 <text class="t muted" x="348.7" y="2342">7.21x</text>
-<path class="s3" d="M180,2346 h310.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-310.9 z"/>
-<text class="t muted" x="499.9" y="2356">44.7x</text>
+<path class="s3" d="M180,2346 h312.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-312.2 z"/>
+<text class="t muted" x="501.2" y="2356">45.4x</text>
 <path class="s4" d="M180,2360 h384.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-384.9 z"/>
 <text class="t muted" x="573.9" y="2370">109x</text>
 <text class="t big" x="168" y="2427.0" text-anchor="end">chacha20poly1305</text>
-<path class="s0" d="M180,2388 h43.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-43.0 z"/>
-<text class="t muted" x="232.0" y="2398">1.76x</text>
+<path class="s0" d="M180,2388 h57.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-57.3 z"/>
+<text class="t muted" x="246.3" y="2398">2.10x</text>
 <path class="s1" d="M180,2402 h76.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-76.6 z"/>
 <text class="t muted" x="265.6" y="2412">2.64x</text>
 <path class="s2" d="M180,2416 h108.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-108.3 z"/>
 <text class="t muted" x="297.3" y="2426">3.88x</text>
-<path class="s3" d="M180,2430 h384.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-384.6 z"/>
-<text class="t muted" x="573.6" y="2440">109x</text>
+<path class="s3" d="M180,2430 h384.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-384.3 z"/>
+<text class="t muted" x="573.3" y="2440">108x</text>
 <path class="s4" d="M180,2444 h373.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-373.8 z"/>
 <text class="t muted" x="562.8" y="2454">95.4x</text>
 <text class="t big" x="168" y="2511.0" text-anchor="end">x25519</text>
-<path class="s0" d="M180,2472 h108.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-108.2 z"/>
-<text class="t muted" x="297.2" y="2482">3.87x</text>
+<path class="s0" d="M180,2472 h115.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-115.0 z"/>
+<text class="t muted" x="304.0" y="2482">4.20x</text>
 <path class="s1" d="M180,2486 h154.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-154.8 z"/>
 <text class="t muted" x="343.8" y="2496">6.79x</text>
 <path class="s2" d="M180,2500 h172.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-172.2 z"/>
 <text class="t muted" x="361.2" y="2510">8.38x</text>
-<path class="s3" d="M180,2514 h480.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-480.1 z"/>
-<text class="t muted" x="669.1" y="2524">344x</text>
+<path class="s3" d="M180,2514 h479.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-479.5 z"/>
+<text class="t muted" x="668.5" y="2524">341x</text>
 <path class="s4" d="M180,2528 h423.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.2 z"/>
 <text class="t muted" x="612.2" y="2538">173x</text>
 <text class="t big name" x="168" y="2595.0" text-anchor="end">geomean</text>
-<path class="s0" d="M180,2556 h118.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-118.7 z"/>
-<text class="t muted" x="307.7" y="2566">4.40x</text>
+<path class="s0" d="M180,2556 h154.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-154.0 z"/>
+<text class="t muted" x="343.0" y="2566">6.73x</text>
 <path class="s1" d="M180,2570 h140.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-140.6 z"/>
 <text class="t muted" x="329.6" y="2580">5.72x</text>
 <path class="s2" d="M180,2584 h197.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-197.0 z"/>
 <text class="t muted" x="386.0" y="2594">11.3x</text>
-<path class="s3" d="M180,2598 h409.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-409.2 z"/>
-<text class="t muted" x="598.2" y="2608">146x</text>
+<path class="s3" d="M180,2598 h409.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-409.1 z"/>
+<text class="t muted" x="598.1" y="2608">146x</text>
 <path class="s4" d="M180,2612 h374.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-374.5 z"/>
 <text class="t muted" x="563.5" y="2622">96.2x</text>
 </svg>
