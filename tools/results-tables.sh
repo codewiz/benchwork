@@ -29,12 +29,12 @@ sizes() { tools/results-sizes.py --results-dir "$R" "$@"; }
 # which the C libraries of SAS/C and gcc 6.5 get wrong. results-table.py
 # fails when a check value differs, which vbcc's miscompiles make expected
 # here: the fixup reads which ones from its stderr.
-compilers=("$R/gcc-6.5.0b-O2-040.txt" "$G-rc27-O2-040.txt" "$R/vbcc-20260112-O3-040.txt"
+compilers=("$R/gcc-6.5.0b-O2-040.txt" "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt"
     "$R/sasc-6.58-040-040.txt")
 { tools/results-table.py --best \
     --geomean-skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519 \
     "6.5.0b[^gcc6]=${compilers[0]}" \
-    "16.2-rc27[^rc27]=${compilers[1]}" \
+    "16.2-rc28[^rc28]=${compilers[1]}" \
     "vbcc 2026-01-12[^vbcc]=${compilers[2]}" \
     "SAS/C 6.58[^sasc]=${compilers[3]}" 2>"$T/compilers.err" ||
     true; } |
@@ -58,9 +58,9 @@ tools/results-table.py --best --skip-groups=memory,libc \
     "rc20=$L-rc20-O2-040.txt" "rc22=$L-rc22-O2-040.txt" \
     "rc23=$L-rc23-O2-040.txt" "rc24=$L-rc24-O2-040.txt" \
     "rc25=$L-rc25-O2-040.txt" "rc26=$L-rc26-O2-040.txt" \
-    "rc27=$L-rc27-O2-040.txt" "rc28-pre=$L-rc28-pre-O2-040.txt" >"$T/releases.md"
+    "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" >"$T/releases.md"
 tools/results-sizes.py --results-dir "$R/releases" \
-    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc22,rc23,rc24,rc25,rc26,rc27,rc28-pre}-O2-040 \
+    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc22,rc23,rc24,rc25,rc26,rc27,rc28}-O2-040 \
     >>"$T/releases.md"
 tools/results-table.py --best --groups=memory,libc \
     "rc5=$L-rc5-O2-040.txt" "rc11=$L-rc11-O2-040.txt" "rc12=$L-rc12-O2-040.txt" \
@@ -68,27 +68,27 @@ tools/results-table.py --best --groups=memory,libc \
     "rc18=$L-rc18-O2-040.txt" "rc20=$L-rc20-O2-040.txt" \
     "rc22=$L-rc22-O2-040.txt" "rc24=$L-rc24-O2-040.txt" \
     "rc25=$L-rc25-O2-040.txt" "rc26=$L-rc26-O2-040.txt" \
-    "rc27=$L-rc27-O2-040.txt" "rc28-pre=$L-rc28-pre-O2-040.txt" >"$T/releases-memory.md"
+    "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" >"$T/releases-memory.md"
 # The same on the 68000, with the releases its charts show.
 r000() { for r in "$@"; do echo "$r=$L-$r-000-O2-000.txt"; done; }
 # shellcheck disable=SC2046 # one word per release
 tools/results-table.py --best --skip-groups=memory,libc \
-    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27 rc28-pre) \
+    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27 rc28) \
     >"$T/releases-000.md"
 tools/results-sizes.py --results-dir "$R/releases" \
-    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc21,rc22,rc24,rc25,rc26,rc27,rc28-pre}-000-O2-000 \
+    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc21,rc22,rc24,rc25,rc26,rc27,rc28}-000-O2-000 \
     >>"$T/releases-000.md"
 # shellcheck disable=SC2046
 tools/results-table.py --best --groups=memory,libc \
-    $(r000 rc5 rc11 rc14 rc18 rc20 rc21 rc22 rc24 rc26 rc27 rc28-pre) \
+    $(r000 rc5 rc11 rc14 rc18 rc20 rc21 rc22 rc24 rc26 rc27 rc28) \
     >"$T/releases-memory-000.md"
 # Their code sizes: the releases in which a size changes, and rc6, the first
 # that builds p96cts.
 tools/results-sizes-table.py "$R/releases/release-sizes.txt" \
-    rc5 rc6 rc11 rc12 rc14 rc17 rc22 rc23 rc24 rc25 rc26 rc27 rc28-pre >"$T/releases-size.md"
+    rc5 rc6 rc11 rc12 rc14 rc17 rc22 rc23 rc24 rc25 rc26 rc27 rc28 >"$T/releases-size.md"
 # The same objects built for the 68000; rc20 stands for rc19, as above.
 tools/results-sizes-table.py "$R/releases/release-sizes-000.txt" \
-    rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc22 rc23 rc24 rc25 rc26 rc27 rc28-pre \
+    rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc22 rc23 rc24 rc25 rc26 rc27 rc28 \
     >"$T/releases-size-000.md"
 tools/results-splice.py results/gcc-releases-raw.md "$T/releases.md" \
     "$T/releases-memory.md" "$T/releases-000.md" "$T/releases-memory-000.md" \
@@ -96,34 +96,34 @@ tools/results-splice.py results/gcc-releases-raw.md "$T/releases.md" \
 
 # Optimization levels, on the 68030 with its cache.
 tools/results-table.py --best \
-    "-O2=$G-rc27-030-O2-030-cache.txt" "-Os=$G-rc27-030-Os-030-cache.txt" \
-    "-O3=$G-rc27-030-O3-030-cache.txt" \
-    "-O2 -flto=$G-rc27-030-O2-lto-030-cache.txt" |
+    "-O2=$G-rc28-030-O2-030-cache.txt" "-Os=$G-rc28-030-Os-030-cache.txt" \
+    "-O3=$G-rc28-030-O3-030-cache.txt" \
+    "-O2 -flto=$G-rc28-030-O2-lto-030-cache.txt" |
     sed 's/^| dhrystone /| dhrystone[^dhry-lto] /' >"$T/opt.md"
-sizes gcc-16.2-rc27-030-{O2,Os,O3,O2-lto}-030-cache >>"$T/opt.md"
+sizes gcc-16.2-rc28-030-{O2,Os,O3,O2-lto}-030-cache >>"$T/opt.md"
 tools/results-splice.py results/opt-levels.md "$T/opt.md"
 
 # The release binaries on a 68040, then -m68020-60 against -m68060 on a
 # 68060.
 tools/results-table.py \
-    "68000=$G-rc27-000-040.txt" "68020=$G-rc27-020-040.txt" \
-    "68020-60-FP=$G-rc27-020fp-040.txt" "68040-FP=$G-rc27-O2-040.txt" |
+    "68000=$G-rc28-000-040.txt" "68020=$G-rc28-020-040.txt" \
+    "68020-60-FP=$G-rc28-020fp-040.txt" "68040-FP=$G-rc28-O2-040.txt" |
     sed -E 's/^\| (wipeout-tris|nfs3-[a-z]+) /| \1[^softfloat] /' \
     >"$T/cpus.md"
-sizes gcc-16.2-rc27-{000,020,020fp,O2}-040 >>"$T/cpus.md"
+sizes gcc-16.2-rc28-{000,020,020fp,O2}-040 >>"$T/cpus.md"
 tools/results-table.py --best \
-    "-m68020-60 -m68881=$G-rc27-020fp-060-cache.txt" \
-    "-m68060 -m68881=$G-rc27-060fp-060-cache.txt" >"$T/060.md"
-sizes gcc-16.2-rc27-{020fp,060fp}-060-cache >>"$T/060.md"
+    "-m68020-60 -m68881=$G-rc28-020fp-060-cache.txt" \
+    "-m68060 -m68881=$G-rc28-060fp-060-cache.txt" >"$T/060.md"
+sizes gcc-16.2-rc28-{020fp,060fp}-060-cache >>"$T/060.md"
 tools/results-splice.py results/cpus.md "$T/cpus.md" "$T/060.md"
 
 # Register arguments.
 tools/results-table.py --best \
-    "stack args=$G-rc27-base-040.txt" \
-    "-mregparm=2=$G-rc27-regparm2-040.txt" \
-    "-mregparm=4=$G-rc27-regparm4-040.txt" \
-    "-msasregparm=$G-rc27-sasregparm-040.txt" >"$T/regparm.md"
-sizes gcc-16.2-rc27-{base,regparm2,regparm4,sasregparm}-040 >>"$T/regparm.md"
+    "stack args=$G-rc28-base-040.txt" \
+    "-mregparm=2=$G-rc28-regparm2-040.txt" \
+    "-mregparm=4=$G-rc28-regparm4-040.txt" \
+    "-msasregparm=$G-rc28-sasregparm-040.txt" >"$T/regparm.md"
+sizes gcc-16.2-rc28-{base,regparm2,regparm4,sasregparm}-040 >>"$T/regparm.md"
 tools/results-splice.py results/regparm.md "$T/regparm.md"
 
 # The C runtimes. Their runs are not part of regen-results.sh: they boot

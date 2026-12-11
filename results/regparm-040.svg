@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1742" viewBox="0 0 940 1742" role="img" aria-label="GCC 16.2-rc27 register arguments on a 68040, speed relative to stack arguments">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1798" viewBox="0 0 940 1798" role="img" aria-label="GCC 16.2-rc28 register arguments on a 68040, speed relative to stack arguments">
 <style>.t{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#0b0b0b}.t.muted{fill:#52514e}.t.big{font-size:16px}.t.name{font-weight:600}.t.axis{fill:#52514e;font-size:12px}.grid{stroke:#e6e5e1;stroke-width:1}.ref{stroke:#0b0b0b;stroke-width:2}.bg{fill:#fcfcfb}.ring{stroke:#fcfcfb;stroke-width:2}.dot{fill:#0b0b0b}.s0{fill:#2a78d6}.k0{stroke:#2a78d6}.s1{fill:#eb6834}.k1{stroke:#eb6834}.s2{fill:#1baf7a}.k2{stroke:#1baf7a}@media(prefers-color-scheme:dark){.t{fill:#ffffff}.t.muted{fill:#c3c2b7}.t.axis{fill:#c3c2b7}.grid{stroke:#333331}.ref{stroke:#ffffff}.bg{fill:#1a1a19}.ring{stroke:#1a1a19}.dot{fill:#ffffff}.s0{fill:#3987e5}.k0{stroke:#3987e5}.s1{fill:#d95926}.k1{stroke:#d95926}.s2{fill:#199e70}.k2{stroke:#199e70}}</style>
-<rect class="bg" width="940" height="1742"/>
+<rect class="bg" width="940" height="1798"/>
 <text class="t muted" x="928" y="21" text-anchor="end">Speed: more is better &#9654;</text>
 <rect class="s0" x="180" y="8" width="14" height="14" rx="2"/>
 <text class="t big" x="200" y="21">-mregparm=2</text>
@@ -8,137 +8,142 @@
 <text class="t big" x="343" y="21">-mregparm=4</text>
 <rect class="s2" x="466" y="8" width="14" height="14" rx="2"/>
 <text class="t big" x="486" y="21">-msasregparm</text>
-<line class="grid" x1="180.0" y1="36" x2="180.0" y2="1716"/>
-<text class="t axis" x="180.0" y="1734" text-anchor="middle">0.0x</text>
-<line class="grid" x1="390.0" y1="36" x2="390.0" y2="1716"/>
-<text class="t axis" x="390.0" y="1734" text-anchor="middle">0.5x</text>
-<line class="ref" x1="600.0" y1="36" x2="600.0" y2="1716"/>
-<text class="t axis" x="600.0" y="1734" text-anchor="middle">1.0x</text>
-<line class="grid" x1="810.0" y1="36" x2="810.0" y2="1716"/>
-<text class="t axis" x="810.0" y="1734" text-anchor="middle">1.5x</text>
+<line class="grid" x1="180.0" y1="36" x2="180.0" y2="1772"/>
+<text class="t axis" x="180.0" y="1790" text-anchor="middle">0.0x</text>
+<line class="grid" x1="390.0" y1="36" x2="390.0" y2="1772"/>
+<text class="t axis" x="390.0" y="1790" text-anchor="middle">0.5x</text>
+<line class="ref" x1="600.0" y1="36" x2="600.0" y2="1772"/>
+<text class="t axis" x="600.0" y="1790" text-anchor="middle">1.0x</text>
+<line class="grid" x1="810.0" y1="36" x2="810.0" y2="1772"/>
+<text class="t axis" x="810.0" y="1790" text-anchor="middle">1.5x</text>
 <text class="t big" x="168" y="61.0" text-anchor="end">dhrystone</text>
 <path class="s0" d="M180,36 h465.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-465.0 z"/>
-<text class="t muted" x="654.0" y="46">50022 Dhry/s (+11.66%)</text>
-<path class="s1" d="M180,50 h470.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-470.7 z"/>
-<text class="t muted" x="659.7" y="60">50629 Dhry/s (+13.01%)</text>
-<path class="s2" d="M180,64 h465.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-465.9 z"/>
-<text class="t muted" x="654.9" y="74">50122 Dhry/s (+11.88%)</text>
+<text class="t muted" x="654.0" y="46">59555 Dhry/s (+11.67%)</text>
+<path class="s1" d="M180,50 h466.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-466.1 z"/>
+<text class="t muted" x="655.1" y="60">59698 Dhry/s (+11.94%)</text>
+<path class="s2" d="M180,64 h466.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-466.1 z"/>
+<text class="t muted" x="655.1" y="74">59697 Dhry/s (+11.94%)</text>
 <text class="t big" x="168" y="117.0" text-anchor="end">scene-2d</text>
-<path class="s0" d="M180,92 h414.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-414.5 z"/>
-<path class="s1" d="M180,106 h410.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-410.8 z"/>
-<path class="s2" d="M180,120 h414.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-414.5 z"/>
+<path class="s0" d="M180,92 h412.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-412.8 z"/>
+<path class="s1" d="M180,106 h407.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-407.9 z"/>
+<path class="s2" d="M180,120 h412.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-412.8 z"/>
 <text class="t big" x="168" y="173.0" text-anchor="end">quantize-floyd</text>
-<path class="s0" d="M180,148 h415.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.8 z"/>
-<path class="s1" d="M180,162 h415.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.5 z"/>
-<path class="s2" d="M180,176 h415.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.9 z"/>
+<path class="s0" d="M180,148 h416.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.2 z"/>
+<path class="s1" d="M180,162 h416.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.4 z"/>
+<path class="s2" d="M180,176 h416.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.5 z"/>
 <text class="t big" x="168" y="229.0" text-anchor="end">lha-pack</text>
-<path class="s0" d="M180,204 h426.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-426.1 z"/>
-<path class="s1" d="M180,218 h428.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-428.0 z"/>
-<path class="s2" d="M180,232 h428.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-428.0 z"/>
+<path class="s0" d="M180,204 h419.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.4 z"/>
+<path class="s1" d="M180,218 h424.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-424.7 z"/>
+<path class="s2" d="M180,232 h423.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.3 z"/>
 <text class="t big" x="168" y="285.0" text-anchor="end">lha-unpack</text>
-<path class="s0" d="M180,260 h423.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.2 z"/>
-<path class="s1" d="M180,274 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
-<path class="s2" d="M180,288 h422.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-422.0 z"/>
+<path class="s0" d="M180,260 h424.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-424.8 z"/>
+<path class="s1" d="M180,274 h423.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.3 z"/>
+<path class="s2" d="M180,288 h424.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-424.3 z"/>
 <text class="t big" x="168" y="341.0" text-anchor="end">zlib-deflate</text>
-<path class="s0" d="M180,316 h417.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.9 z"/>
-<path class="s1" d="M180,330 h418.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.3 z"/>
-<path class="s2" d="M180,344 h418.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.4 z"/>
+<path class="s0" d="M180,316 h417.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.2 z"/>
+<path class="s1" d="M180,330 h416.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.2 z"/>
+<path class="s2" d="M180,344 h417.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.3 z"/>
 <text class="t big" x="168" y="397.0" text-anchor="end">zlib-inflate</text>
-<path class="s0" d="M180,372 h417.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.1 z"/>
-<path class="s1" d="M180,386 h417.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.0 z"/>
-<path class="s2" d="M180,400 h416.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.8 z"/>
+<path class="s0" d="M180,372 h415.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.7 z"/>
+<path class="s1" d="M180,386 h415.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.7 z"/>
+<path class="s2" d="M180,400 h415.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.5 z"/>
 <text class="t big" x="168" y="453.0" text-anchor="end">png-encode</text>
-<path class="s0" d="M180,428 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
+<path class="s0" d="M180,428 h418.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.7 z"/>
 <path class="s1" d="M180,442 h417.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.2 z"/>
-<path class="s2" d="M180,456 h416.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.9 z"/>
+<path class="s2" d="M180,456 h418.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.1 z"/>
 <text class="t big" x="168" y="509.0" text-anchor="end">png-decode</text>
-<path class="s0" d="M180,484 h415.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.6 z"/>
-<path class="s1" d="M180,498 h415.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.8 z"/>
-<path class="s2" d="M180,512 h419.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.2 z"/>
+<path class="s0" d="M180,484 h412.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-412.5 z"/>
+<path class="s1" d="M180,498 h415.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.4 z"/>
+<path class="s2" d="M180,512 h412.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-412.5 z"/>
 <text class="t big" x="168" y="565.0" text-anchor="end">ftgrays</text>
-<path class="s0" d="M180,540 h422.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-422.8 z"/>
-<path class="s1" d="M180,554 h427.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-427.5 z"/>
-<path class="s2" d="M180,568 h428.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-428.5 z"/>
+<path class="s0" d="M180,540 h427.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-427.6 z"/>
+<path class="s1" d="M180,554 h436.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-436.4 z"/>
+<path class="s2" d="M180,568 h431.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-431.5 z"/>
 <text class="t big" x="168" y="621.0" text-anchor="end">memcpy-small</text>
-<path class="s0" d="M180,596 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
-<path class="s1" d="M180,610 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
-<path class="s2" d="M180,624 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
+<path class="s0" d="M180,596 h394.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-394.2 z"/>
+<text class="t muted" x="605.0" y="606">19786 KB/s (-5.20%)</text>
+<path class="s1" d="M180,610 h394.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-394.2 z"/>
+<text class="t muted" x="605.0" y="620">19786 KB/s (-5.20%)</text>
+<path class="s2" d="M180,624 h417.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.2 z"/>
 <text class="t big" x="168" y="677.0" text-anchor="end">memcpy-large</text>
 <path class="s0" d="M180,652 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
 <path class="s1" d="M180,666 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
 <path class="s2" d="M180,680 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
 <text class="t big" x="168" y="733.0" text-anchor="end">memcpy-var-small</text>
-<path class="s0" d="M180,708 h409.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-409.0 z"/>
-<path class="s1" d="M180,722 h415.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.3 z"/>
-<path class="s2" d="M180,736 h412.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-412.8 z"/>
+<path class="s0" d="M180,708 h422.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-422.8 z"/>
+<path class="s1" d="M180,722 h423.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.5 z"/>
+<path class="s2" d="M180,736 h423.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.5 z"/>
 <text class="t big" x="168" y="789.0" text-anchor="end">memcpy-var-large</text>
-<path class="s0" d="M180,764 h415.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.6 z"/>
-<path class="s1" d="M180,778 h415.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.7 z"/>
-<path class="s2" d="M180,792 h415.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.7 z"/>
+<path class="s0" d="M180,764 h416.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.1 z"/>
+<path class="s1" d="M180,778 h414.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-414.9 z"/>
+<path class="s2" d="M180,792 h415.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.8 z"/>
 <text class="t big" x="168" y="845.0" text-anchor="end">memmove-small</text>
 <path class="s0" d="M180,820 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
 <path class="s1" d="M180,834 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
 <path class="s2" d="M180,848 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
 <text class="t big" x="168" y="901.0" text-anchor="end">memmove-large</text>
-<path class="s0" d="M180,876 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
-<path class="s1" d="M180,890 h415.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.8 z"/>
-<path class="s2" d="M180,904 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
-<text class="t big" x="168" y="957.0" text-anchor="end">json-parse</text>
-<path class="s0" d="M180,932 h426.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-426.9 z"/>
-<path class="s1" d="M180,946 h414.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-414.6 z"/>
-<path class="s2" d="M180,960 h427.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-427.7 z"/>
-<text class="t big" x="168" y="1013.0" text-anchor="end">json-print</text>
-<path class="s0" d="M180,988 h418.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.4 z"/>
-<path class="s1" d="M180,1002 h420.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-420.1 z"/>
-<path class="s2" d="M180,1016 h421.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-421.6 z"/>
-<text class="t big" x="168" y="1069.0" text-anchor="end">wipeout-tris</text>
-<path class="s0" d="M180,1044 h407.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-407.5 z"/>
-<path class="s1" d="M180,1058 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
-<path class="s2" d="M180,1072 h417.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.3 z"/>
-<text class="t big" x="168" y="1125.0" text-anchor="end">strtod</text>
-<path class="s0" d="M180,1100 h411.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-411.8 z"/>
-<path class="s1" d="M180,1114 h411.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-411.5 z"/>
-<path class="s2" d="M180,1128 h413.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-413.8 z"/>
-<text class="t big" x="168" y="1181.0" text-anchor="end">printf</text>
-<path class="s0" d="M180,1156 h417.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.1 z"/>
-<path class="s1" d="M180,1170 h416.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.1 z"/>
-<path class="s2" d="M180,1184 h406.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-406.7 z"/>
-<text class="t big" x="168" y="1237.0" text-anchor="end">qsort</text>
-<path class="s0" d="M180,1212 h416.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.4 z"/>
-<path class="s1" d="M180,1226 h416.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.2 z"/>
-<path class="s2" d="M180,1240 h416.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.2 z"/>
-<text class="t big" x="168" y="1293.0" text-anchor="end">math-trans</text>
-<path class="s0" d="M180,1268 h439.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-439.2 z"/>
-<text class="t muted" x="628.2" y="1278">21079 call/s (+5.52%)</text>
-<path class="s1" d="M180,1282 h415.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.3 z"/>
-<path class="s2" d="M180,1296 h446.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-446.2 z"/>
-<text class="t muted" x="635.2" y="1306">21415 call/s (+7.20%)</text>
-<text class="t big" x="168" y="1349.0" text-anchor="end">nfs3-project</text>
-<path class="s0" d="M180,1324 h421.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-421.6 z"/>
-<path class="s1" d="M180,1338 h420.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-420.0 z"/>
-<path class="s2" d="M180,1352 h419.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.2 z"/>
-<text class="t big" x="168" y="1405.0" text-anchor="end">nfs3-clip</text>
-<path class="s0" d="M180,1380 h417.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.3 z"/>
-<path class="s1" d="M180,1394 h416.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.2 z"/>
-<path class="s2" d="M180,1408 h417.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.4 z"/>
-<text class="t big" x="168" y="1461.0" text-anchor="end">sha512</text>
-<path class="s0" d="M180,1436 h420.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-420.3 z"/>
-<path class="s1" d="M180,1450 h420.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-420.2 z"/>
-<path class="s2" d="M180,1464 h420.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-420.3 z"/>
-<text class="t big" x="168" y="1517.0" text-anchor="end">aesgcm</text>
-<path class="s0" d="M180,1492 h400.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-400.6 z"/>
-<path class="s1" d="M180,1506 h409.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-409.7 z"/>
-<path class="s2" d="M180,1520 h410.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-410.3 z"/>
-<text class="t big" x="168" y="1573.0" text-anchor="end">chacha20poly1305</text>
-<path class="s0" d="M180,1548 h415.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.1 z"/>
-<path class="s1" d="M180,1562 h415.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.2 z"/>
-<path class="s2" d="M180,1576 h415.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.1 z"/>
-<text class="t big" x="168" y="1629.0" text-anchor="end">x25519</text>
-<path class="s0" d="M180,1604 h404.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-404.3 z"/>
-<path class="s1" d="M180,1618 h414.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-414.6 z"/>
-<path class="s2" d="M180,1632 h413.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-413.9 z"/>
-<text class="t big name" x="168" y="1685.0" text-anchor="end">geomean</text>
-<path class="s0" d="M180,1660 h418.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.6 z"/>
-<path class="s1" d="M180,1674 h418.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.5 z"/>
-<path class="s2" d="M180,1688 h420.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-420.1 z"/>
+<path class="s0" d="M180,876 h415.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.9 z"/>
+<path class="s1" d="M180,890 h417.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.7 z"/>
+<path class="s2" d="M180,904 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
+<text class="t big" x="168" y="957.0" text-anchor="end">sort-long</text>
+<path class="s0" d="M180,932 h423.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.9 z"/>
+<path class="s1" d="M180,946 h423.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.9 z"/>
+<path class="s2" d="M180,960 h423.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.9 z"/>
+<text class="t big" x="168" y="1013.0" text-anchor="end">json-parse</text>
+<path class="s0" d="M180,988 h392.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-392.3 z"/>
+<text class="t muted" x="605.0" y="998">80.5 KB/s (-5.64%)</text>
+<path class="s1" d="M180,1002 h396.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-396.7 z"/>
+<path class="s2" d="M180,1016 h408.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-408.6 z"/>
+<text class="t big" x="168" y="1069.0" text-anchor="end">json-print</text>
+<path class="s0" d="M180,1044 h422.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-422.6 z"/>
+<path class="s1" d="M180,1058 h419.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.4 z"/>
+<path class="s2" d="M180,1072 h416.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.1 z"/>
+<text class="t big" x="168" y="1125.0" text-anchor="end">wipeout-tris</text>
+<path class="s0" d="M180,1100 h413.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-413.7 z"/>
+<path class="s1" d="M180,1114 h411.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-411.9 z"/>
+<path class="s2" d="M180,1128 h410.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-410.6 z"/>
+<text class="t big" x="168" y="1181.0" text-anchor="end">strtod</text>
+<path class="s0" d="M180,1156 h413.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-413.9 z"/>
+<path class="s1" d="M180,1170 h413.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-413.1 z"/>
+<path class="s2" d="M180,1184 h412.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-412.1 z"/>
+<text class="t big" x="168" y="1237.0" text-anchor="end">printf</text>
+<path class="s0" d="M180,1212 h415.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.5 z"/>
+<path class="s1" d="M180,1226 h413.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-413.2 z"/>
+<path class="s2" d="M180,1240 h408.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-408.8 z"/>
+<text class="t big" x="168" y="1293.0" text-anchor="end">qsort</text>
+<path class="s0" d="M180,1268 h416.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.1 z"/>
+<path class="s1" d="M180,1282 h415.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.9 z"/>
+<path class="s2" d="M180,1296 h416.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.3 z"/>
+<text class="t big" x="168" y="1349.0" text-anchor="end">math-trans</text>
+<path class="s0" d="M180,1324 h414.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-414.9 z"/>
+<path class="s1" d="M180,1338 h402.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-402.1 z"/>
+<path class="s2" d="M180,1352 h415.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.2 z"/>
+<text class="t big" x="168" y="1405.0" text-anchor="end">nfs3-project</text>
+<path class="s0" d="M180,1380 h417.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.0 z"/>
+<path class="s1" d="M180,1394 h417.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.0 z"/>
+<path class="s2" d="M180,1408 h417.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.0 z"/>
+<text class="t big" x="168" y="1461.0" text-anchor="end">nfs3-clip</text>
+<path class="s0" d="M180,1436 h414.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-414.0 z"/>
+<path class="s1" d="M180,1450 h415.9 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.9 z"/>
+<path class="s2" d="M180,1464 h415.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-415.5 z"/>
+<text class="t big" x="168" y="1517.0" text-anchor="end">sha512</text>
+<path class="s0" d="M180,1492 h416.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.3 z"/>
+<path class="s1" d="M180,1506 h416.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.4 z"/>
+<path class="s2" d="M180,1520 h416.8 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.8 z"/>
+<text class="t big" x="168" y="1573.0" text-anchor="end">aesgcm</text>
+<path class="s0" d="M180,1548 h416.6 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.6 z"/>
+<path class="s1" d="M180,1562 h423.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-423.3 z"/>
+<path class="s2" d="M180,1576 h422.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-422.3 z"/>
+<text class="t big" x="168" y="1629.0" text-anchor="end">chacha20poly1305</text>
+<path class="s0" d="M180,1604 h419.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.5 z"/>
+<path class="s1" d="M180,1618 h419.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.4 z"/>
+<path class="s2" d="M180,1632 h419.3 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.3 z"/>
+<text class="t big" x="168" y="1685.0" text-anchor="end">x25519</text>
+<path class="s0" d="M180,1660 h427.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-427.4 z"/>
+<path class="s1" d="M180,1674 h420.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-420.5 z"/>
+<path class="s2" d="M180,1688 h419.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-419.5 z"/>
+<text class="t big name" x="168" y="1741.0" text-anchor="end">geomean</text>
+<path class="s0" d="M180,1716 h417.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.7 z"/>
+<path class="s1" d="M180,1730 h417.5 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-417.5 z"/>
+<path class="s2" d="M180,1744 h418.7 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-418.7 z"/>
 </svg>

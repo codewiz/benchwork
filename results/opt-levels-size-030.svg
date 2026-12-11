@@ -12,14 +12,14 @@
 <text class="t axis" x="810.0" y="166" text-anchor="middle">1.5x</text>
 <text class="t big" x="168" y="55.0" text-anchor="end">-O2</text>
 <path class="s0" d="M180,44.0 h416.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-416.0 z"/>
-<text class="t muted" x="605.0" y="54.0">458564</text>
+<text class="t muted" x="605.0" y="54.0">463680</text>
 <text class="t big" x="168" y="83.0" text-anchor="end">-Os</text>
-<path class="s1" d="M180,72.0 h372.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-372.1 z"/>
-<text class="t muted" x="605.0" y="82.0">410648 (-10.45%)</text>
+<path class="s1" d="M180,72.0 h364.2 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-364.2 z"/>
+<text class="t muted" x="605.0" y="82.0">406504 (-12.33%)</text>
 <text class="t big" x="168" y="111.0" text-anchor="end">-O3</text>
-<path class="s2" d="M180,100.0 h544.1 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-544.1 z"/>
-<text class="t muted" x="733.1" y="110.0">598420 (+30.50%)</text>
+<path class="s2" d="M180,100.0 h556.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-556.0 z"/>
+<text class="t muted" x="745.0" y="110.0">618188 (+33.32%)</text>
 <text class="t big" x="168" y="139.0" text-anchor="end">-O2 -flto</text>
-<path class="s3" d="M180,128.0 h350.0 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-350.0 z"/>
-<text class="t muted" x="605.0" y="138.0">386516 (-15.71%)</text>
+<path class="s3" d="M180,128.0 h346.4 a4,4 0 0 1 4,4 v4 a4,4 0 0 1 -4,4 h-346.4 z"/>
+<text class="t muted" x="605.0" y="138.0">386788 (-16.58%)</text>
 </svg>

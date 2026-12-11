@@ -51,7 +51,7 @@
 <text class="t axis" x="614.8" y="670" text-anchor="middle">rc25</text>
 <text class="t axis" x="669.8" y="670" text-anchor="middle">rc26</text>
 <text class="t axis" x="724.9" y="670" text-anchor="middle">rc27</text>
-<text class="t axis" x="766.0" y="670" text-anchor="start">rc28-pre</text>
+<text class="t axis" x="766.0" y="670" text-anchor="start">rc28</text>
 <path class="k2" d="M64.0,166.1L119.1,165.9L174.2,165.8L229.2,167.3L284.3,167.3L339.4,167.3L394.5,167.3L449.5,167.3L504.6,167.3L559.7,168.4L614.8,168.4L669.8,167.3L724.9,241.2L780.0,239.7" fill="none" stroke-width="2" stroke-linejoin="round"><title>scene-2d</title></path>
 <circle class="s2 ring" cx="64.0" cy="166.1" r="4"/>
 <circle cx="64.0" cy="166.1" r="7" fill="transparent"><title>scene-2d rc5: 117944 ms, 1085 px/s, +0.00% speed</title></circle>
@@ -80,7 +80,7 @@
 <circle class="s2 ring" cx="724.9" cy="241.2" r="4"/>
 <circle cx="724.9" cy="241.2" r="7" fill="transparent"><title>scene-2d rc27: 72012 ms, 1777 px/s, +63.78% speed</title></circle>
 <circle class="s2 ring" cx="780.0" cy="239.7" r="4"/>
-<circle cx="780.0" cy="239.7" r="7" fill="transparent"><title>scene-2d rc28-pre: 72706 ms, 1761 px/s, +62.22% speed</title></circle>
+<circle cx="780.0" cy="239.7" r="7" fill="transparent"><title>scene-2d rc28: 72706 ms, 1761 px/s, +62.22% speed</title></circle>
 <path class="grid" d="M782,239.7 L790,239.7 h6" fill="none"/>
 <text class="t" x="800" y="243.7">scene-2d</text>
 <path class="k2" d="M64.0,406.4L119.1,411.1L174.2,415.1L229.2,413.8L284.3,413.8L339.4,413.8L394.5,413.8L449.5,413.8L504.6,413.8L559.7,412.4L614.8,412.4L669.8,413.7L724.9,419.1L780.0,419.1" fill="none" stroke-width="2" stroke-linejoin="round"><title>quantize-floyd</title></path>
@@ -111,7 +111,7 @@
 <circle class="s2 ring" cx="724.9" cy="419.1" r="4"/>
 <circle cx="724.9" cy="419.1" r="7" fill="transparent"><title>quantize-floyd rc27: 22372 ms, 2861 px/s, +8.67% speed</title></circle>
 <circle class="s2 ring" cx="780.0" cy="419.1" r="4"/>
-<circle cx="780.0" cy="419.1" r="7" fill="transparent"><title>quantize-floyd rc28-pre: 22372 ms, 2861 px/s, +8.67% speed</title></circle>
+<circle cx="780.0" cy="419.1" r="7" fill="transparent"><title>quantize-floyd rc28: 22372 ms, 2861 px/s, +8.67% speed</title></circle>
 <path class="grid" d="M782,419.1 L790,430.6 h6" fill="none"/>
 <text class="t" x="800" y="434.6">quantize-floyd</text>
 <path class="k0" d="M64.0,368.5L119.1,368.2L174.2,368.3L229.2,372.2L284.3,372.2L339.4,371.7L394.5,372.6L449.5,372.6L504.6,372.6L559.7,373.1L614.8,373.3L669.8,372.9L724.9,373.8L780.0,391.4" fill="none" stroke-width="2" stroke-linejoin="round"><title>lha-pack</title></path>
@@ -142,7 +142,7 @@
 <circle class="s0 ring" cx="724.9" cy="373.8" r="4"/>
 <circle cx="724.9" cy="373.8" r="7" fill="transparent"><title>lha-pack rc27: 30123 ms, 2.12 KB/s, +3.52% speed</title></circle>
 <circle class="s0 ring" cx="780.0" cy="391.4" r="4"/>
-<circle cx="780.0" cy="391.4" r="7" fill="transparent"><title>lha-pack rc28-pre: 26833 ms, 2.39 KB/s, +16.22% speed</title></circle>
+<circle cx="780.0" cy="391.4" r="7" fill="transparent"><title>lha-pack rc28: 26833 ms, 2.39 KB/s, +16.22% speed</title></circle>
 <path class="grid" d="M782,391.4 L790,402.0 h6" fill="none"/>
 <text class="t" x="800" y="406.0">lha-pack</text>
 <path class="k0" d="M64.0,567.1L119.1,567.4L174.2,567.4L229.2,566.5L284.3,566.5L339.4,566.5L394.5,569.5L449.5,569.5L504.6,569.5L559.7,570.2L614.8,570.2L669.8,570.0L724.9,570.0L780.0,569.9" fill="none" stroke-width="2" stroke-linejoin="round"><title>lha-unpack</title></path>
@@ -173,7 +173,7 @@
 <circle class="s0 ring" cx="724.9" cy="570.0" r="4"/>
 <circle cx="724.9" cy="570.0" r="7" fill="transparent"><title>lha-unpack rc27: 8298 ms, 7.71 KB/s, +1.95% speed</title></circle>
 <circle class="s0 ring" cx="780.0" cy="569.9" r="4"/>
-<circle cx="780.0" cy="569.9" r="7" fill="transparent"><title>lha-unpack rc28-pre: 8303 ms, 7.71 KB/s, +1.89% speed</title></circle>
+<circle cx="780.0" cy="569.9" r="7" fill="transparent"><title>lha-unpack rc28: 8303 ms, 7.71 KB/s, +1.89% speed</title></circle>
 <path class="grid" d="M782,569.9 L790,582.2 h6" fill="none"/>
 <text class="t" x="800" y="586.2">lha-unpack</text>
 <path class="k0" d="M64.0,422.8L119.1,421.4L174.2,418.7L229.2,420.3L284.3,420.3L339.4,420.3L394.5,420.3L449.5,420.3L504.6,420.3L559.7,420.6L614.8,420.7L669.8,422.1L724.9,422.1L780.0,435.5" fill="none" stroke-width="2" stroke-linejoin="round"><title>zlib-deflate</title></path>
@@ -204,7 +204,7 @@
 <circle class="s0 ring" cx="724.9" cy="422.1" r="4"/>
 <circle cx="724.9" cy="422.1" r="7" fill="transparent"><title>zlib-deflate rc27: 21933 ms, 2.92 KB/s, -0.45% speed</title></circle>
 <circle class="s0 ring" cx="780.0" cy="435.5" r="4"/>
-<circle cx="780.0" cy="435.5" r="7" fill="transparent"><title>zlib-deflate rc28-pre: 20080 ms, 3.19 KB/s, +8.74% speed</title></circle>
+<circle cx="780.0" cy="435.5" r="7" fill="transparent"><title>zlib-deflate rc28: 20080 ms, 3.19 KB/s, +8.74% speed</title></circle>
 <path class="grid" d="M782,435.5 L790,456.6 h6" fill="none"/>
 <text class="t" x="800" y="460.6">zlib-deflate</text>
 <path class="k0" d="M64.0,614.6L119.1,615.1L174.2,613.5L229.2,615.0L284.3,615.0L339.4,615.0L394.5,614.9L449.5,614.9L504.6,614.9L559.7,614.9L614.8,614.9L669.8,618.1L724.9,618.1L780.0,634.0" fill="none" stroke-width="2" stroke-linejoin="round"><title>zlib-inflate</title></path>
@@ -235,7 +235,7 @@
 <circle class="s0 ring" cx="724.9" cy="618.1" r="4"/>
 <circle cx="724.9" cy="618.1" r="7" fill="transparent"><title>zlib-inflate rc27: 6049 ms, 31.7 KB/s, +2.38% speed</title></circle>
 <circle class="s0 ring" cx="780.0" cy="634.0" r="4"/>
-<circle cx="780.0" cy="634.0" r="7" fill="transparent"><title>zlib-inflate rc28-pre: 5452 ms, 35.2 KB/s, +13.60% speed</title></circle>
+<circle cx="780.0" cy="634.0" r="7" fill="transparent"><title>zlib-inflate rc28: 5452 ms, 35.2 KB/s, +13.60% speed</title></circle>
 <path class="grid" d="M782,634.0 L790,634.0 h6" fill="none"/>
 <text class="t" x="800" y="638.0">zlib-inflate</text>
 <path class="k0" d="M64.0,356.5L119.1,357.6L174.2,358.2L229.2,362.9L284.3,362.9L339.4,362.9L394.5,366.3L449.5,366.3L504.6,366.3L559.7,375.1L614.8,375.1L669.8,374.9L724.9,375.0L780.0,376.0" fill="none" stroke-width="2" stroke-linejoin="round"><title>png-encode</title></path>
@@ -266,7 +266,7 @@
 <circle class="s0 ring" cx="724.9" cy="375.0" r="4"/>
 <circle cx="724.9" cy="375.0" r="7" fill="transparent"><title>png-encode rc27: 29891 ms, 2141 px/s, +12.90% speed</title></circle>
 <circle class="s0 ring" cx="780.0" cy="376.0" r="4"/>
-<circle cx="780.0" cy="376.0" r="7" fill="transparent"><title>png-encode rc28-pre: 29696 ms, 2155 px/s, +13.64% speed</title></circle>
+<circle cx="780.0" cy="376.0" r="7" fill="transparent"><title>png-encode rc28: 29696 ms, 2155 px/s, +13.64% speed</title></circle>
 <path class="grid" d="M782,376.0 L790,376.0 h6" fill="none"/>
 <text class="t" x="800" y="380.0">png-encode</text>
 <path class="k0" d="M64.0,399.4L119.1,400.6L174.2,399.6L229.2,417.2L284.3,417.2L339.4,417.2L394.5,417.1L449.5,417.1L504.6,417.1L559.7,417.2L614.8,417.2L669.8,417.4L724.9,417.9L780.0,424.5" fill="none" stroke-width="2" stroke-linejoin="round"><title>png-decode</title></path>
@@ -297,7 +297,7 @@
 <circle class="s0 ring" cx="724.9" cy="417.9" r="4"/>
 <circle cx="724.9" cy="417.9" r="7" fill="transparent"><title>png-decode rc27: 22550 ms, 8514 px/s, +12.90% speed</title></circle>
 <circle class="s0 ring" cx="780.0" cy="424.5" r="4"/>
-<circle cx="780.0" cy="424.5" r="7" fill="transparent"><title>png-decode rc28-pre: 21593 ms, 8892 px/s, +17.90% speed</title></circle>
+<circle cx="780.0" cy="424.5" r="7" fill="transparent"><title>png-decode rc28: 21593 ms, 8892 px/s, +17.90% speed</title></circle>
 <path class="grid" d="M782,424.5 L790,443.6 h6" fill="none"/>
 <text class="t" x="800" y="447.6">png-decode</text>
 <path class="k2" d="M64.0,387.6L119.1,390.6L174.2,390.2L229.2,390.9L284.3,390.9L339.4,390.8L394.5,390.9L449.5,390.9L504.6,390.9L559.7,391.1L614.8,391.1L669.8,391.0L724.9,417.4L780.0,417.6" fill="none" stroke-width="2" stroke-linejoin="round"><title>ftgrays</title></path>
@@ -328,7 +328,7 @@
 <circle class="s2 ring" cx="724.9" cy="417.4" r="4"/>
 <circle cx="724.9" cy="417.4" r="7" fill="transparent"><title>ftgrays rc27: 22622 ms, 24.9 glyph/s, +21.61% speed</title></circle>
 <circle class="s2 ring" cx="780.0" cy="417.6" r="4"/>
-<circle cx="780.0" cy="417.6" r="7" fill="transparent"><title>ftgrays rc28-pre: 22597 ms, 25.0 glyph/s, +21.74% speed</title></circle>
+<circle cx="780.0" cy="417.6" r="7" fill="transparent"><title>ftgrays rc28: 22597 ms, 25.0 glyph/s, +21.74% speed</title></circle>
 <path class="grid" d="M782,417.6 L790,417.6 h6" fill="none"/>
 <text class="t" x="800" y="421.6">ftgrays</text>
 <path class="k5" d="M64.0,594.6L119.1,599.3L174.2,594.2L229.2,592.1L284.3,592.8L339.4,594.1L394.5,587.4L449.5,586.4L504.6,586.4L559.7,587.0L614.8,589.6L669.8,590.5L724.9,591.6L780.0,592.9" fill="none" stroke-width="2" stroke-linejoin="round"><title>json-parse</title></path>
@@ -359,7 +359,7 @@
 <circle class="s5 ring" cx="724.9" cy="591.6" r="4"/>
 <circle cx="724.9" cy="591.6" r="7" fill="transparent"><title>json-parse rc27: 7203 ms, 6.77 KB/s, -1.96% speed</title></circle>
 <circle class="s5 ring" cx="780.0" cy="592.9" r="4"/>
-<circle cx="780.0" cy="592.9" r="7" fill="transparent"><title>json-parse rc28-pre: 7141 ms, 6.83 KB/s, -1.12% speed</title></circle>
+<circle cx="780.0" cy="592.9" r="7" fill="transparent"><title>json-parse rc28: 7141 ms, 6.83 KB/s, -1.12% speed</title></circle>
 <path class="grid" d="M782,592.9 L790,595.2 h6" fill="none"/>
 <text class="t" x="800" y="599.2">json-parse</text>
 <path class="k5" d="M64.0,538.1L119.1,542.3L174.2,542.4L229.2,542.0L284.3,542.6L339.4,542.8L394.5,542.9L449.5,541.4L504.6,545.6L559.7,545.7L614.8,546.2L669.8,547.4L724.9,567.2L780.0,569.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>json-print</title></path>
@@ -390,7 +390,7 @@
 <circle class="s5 ring" cx="724.9" cy="567.2" r="4"/>
 <circle cx="724.9" cy="567.2" r="7" fill="transparent"><title>json-print rc27: 8454 ms, 5.77 KB/s, +21.08% speed</title></circle>
 <circle class="s5 ring" cx="780.0" cy="569.2" r="4"/>
-<circle cx="780.0" cy="569.2" r="7" fill="transparent"><title>json-print rc28-pre: 8346 ms, 5.84 KB/s, +22.65% speed</title></circle>
+<circle cx="780.0" cy="569.2" r="7" fill="transparent"><title>json-print rc28: 8346 ms, 5.84 KB/s, +22.65% speed</title></circle>
 <path class="grid" d="M782,569.2 L790,569.2 h6" fill="none"/>
 <text class="t" x="800" y="573.2">json-print</text>
 <path class="k2" d="M64.0,92.7L119.1,99.8L174.2,99.8L229.2,102.0L284.3,102.0L339.4,102.0L394.5,102.0L449.5,102.0L504.6,102.0L559.7,102.0L614.8,102.0L669.8,101.2L724.9,101.2L780.0,101.3" fill="none" stroke-width="2" stroke-linejoin="round"><title>wipeout-tris</title></path>
@@ -421,7 +421,7 @@
 <circle class="s2 ring" cx="724.9" cy="101.2" r="4"/>
 <circle cx="724.9" cy="101.2" r="7" fill="transparent"><title>wipeout-tris rc27: 180583 ms, 454 tri/s, +5.76% speed</title></circle>
 <circle class="s2 ring" cx="780.0" cy="101.3" r="4"/>
-<circle cx="780.0" cy="101.3" r="7" fill="transparent"><title>wipeout-tris rc28-pre: 180539 ms, 454 tri/s, +5.78% speed</title></circle>
+<circle cx="780.0" cy="101.3" r="7" fill="transparent"><title>wipeout-tris rc28: 180539 ms, 454 tri/s, +5.78% speed</title></circle>
 <path class="grid" d="M782,101.3 L790,101.3 h6" fill="none"/>
 <text class="t" x="800" y="105.3">wipeout-tris</text>
 <path class="k2" d="M64.0,58.5L119.1,59.2L174.2,59.4L229.2,59.8L284.3,59.8L339.4,59.8L394.5,59.8L449.5,59.8L504.6,59.8L559.7,59.8L614.8,59.9L669.8,59.4L724.9,59.4L780.0,64.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>nfs3-project</title></path>
@@ -452,7 +452,7 @@
 <circle class="s2 ring" cx="724.9" cy="59.4" r="4"/>
 <circle cx="724.9" cy="59.4" r="7" fill="transparent"><title>nfs3-project rc27: 237745 ms, 210 vert/s, +0.58% speed</title></circle>
 <circle class="s2 ring" cx="780.0" cy="64.2" r="4"/>
-<circle cx="780.0" cy="64.2" r="7" fill="transparent"><title>nfs3-project rc28-pre: 230332 ms, 217 vert/s, +3.81% speed</title></circle>
+<circle cx="780.0" cy="64.2" r="7" fill="transparent"><title>nfs3-project rc28: 230332 ms, 217 vert/s, +3.81% speed</title></circle>
 <path class="grid" d="M782,64.2 L790,64.2 h6" fill="none"/>
 <text class="t" x="800" y="68.2">nfs3-project</text>
 <path class="k2" d="M64.0,121.1L119.1,121.2L174.2,121.2L229.2,120.9L284.3,120.9L339.4,120.9L394.5,120.9L449.5,120.1L504.6,120.1L559.7,120.1L614.8,120.2L669.8,120.4L724.9,121.8L780.0,122.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>nfs3-clip</title></path>
@@ -483,7 +483,7 @@
 <circle class="s2 ring" cx="724.9" cy="121.8" r="4"/>
 <circle cx="724.9" cy="121.8" r="7" fill="transparent"><title>nfs3-clip rc27: 157759 ms, 38.0 poly/s, +0.43% speed</title></circle>
 <circle class="s2 ring" cx="780.0" cy="122.2" r="4"/>
-<circle cx="780.0" cy="122.2" r="7" fill="transparent"><title>nfs3-clip rc28-pre: 157310 ms, 38.1 poly/s, +0.72% speed</title></circle>
+<circle cx="780.0" cy="122.2" r="7" fill="transparent"><title>nfs3-clip rc28: 157310 ms, 38.1 poly/s, +0.72% speed</title></circle>
 <path class="grid" d="M782,122.2 L790,122.2 h6" fill="none"/>
 <text class="t" x="800" y="126.2">nfs3-clip</text>
 <path class="k3" d="M64.0,330.0L119.1,332.4L174.2,332.4L229.2,277.0L284.3,326.3L339.4,326.3L394.5,326.4L449.5,326.4L504.6,326.4L559.7,326.4L614.8,326.4L669.8,322.3L724.9,322.3L780.0,322.1" fill="none" stroke-width="2" stroke-linejoin="round"><title>sha512</title></path>
@@ -514,7 +514,7 @@
 <circle class="s3 ring" cx="724.9" cy="322.3" r="4"/>
 <circle cx="724.9" cy="322.3" r="7" fill="transparent"><title>sha512 rc27: 42264 ms, 3.03 KB/s, -4.94% speed</title></circle>
 <circle class="s3 ring" cx="780.0" cy="322.1" r="4"/>
-<circle cx="780.0" cy="322.1" r="7" fill="transparent"><title>sha512 rc28-pre: 42303 ms, 3.03 KB/s, -5.03% speed</title></circle>
+<circle cx="780.0" cy="322.1" r="7" fill="transparent"><title>sha512 rc28: 42303 ms, 3.03 KB/s, -5.03% speed</title></circle>
 <path class="grid" d="M782,322.1 L790,322.1 h6" fill="none"/>
 <text class="t" x="800" y="326.1">sha512</text>
 <path class="k3" d="M64.0,337.2L119.1,337.1L174.2,337.1L229.2,287.0L284.3,341.7L339.4,341.7L394.5,340.7L449.5,340.7L504.6,340.7L559.7,340.7L614.8,340.8L669.8,342.8L724.9,342.8L780.0,349.0" fill="none" stroke-width="2" stroke-linejoin="round"><title>aesgcm</title></path>
@@ -545,7 +545,7 @@
 <circle class="s3 ring" cx="724.9" cy="342.8" r="4"/>
 <circle cx="724.9" cy="342.8" r="7" fill="transparent"><title>aesgcm rc27: 36923 ms, 3.47 KB/s, +3.77% speed</title></circle>
 <circle class="s3 ring" cx="780.0" cy="349.0" r="4"/>
-<circle cx="780.0" cy="349.0" r="7" fill="transparent"><title>aesgcm rc28-pre: 35457 ms, 3.61 KB/s, +8.05% speed</title></circle>
+<circle cx="780.0" cy="349.0" r="7" fill="transparent"><title>aesgcm rc28: 35457 ms, 3.61 KB/s, +8.05% speed</title></circle>
 <path class="grid" d="M782,349.0 L790,349.0 h6" fill="none"/>
 <text class="t" x="800" y="353.0">aesgcm</text>
 <path class="k3" d="M64.0,344.0L119.1,347.8L174.2,347.8L229.2,342.8L284.3,346.8L339.4,346.8L394.5,346.7L449.5,346.7L504.6,346.7L559.7,346.7L614.8,346.7L669.8,346.3L724.9,451.1L780.0,456.4" fill="none" stroke-width="2" stroke-linejoin="round"><title>chacha20poly1305</title></path>
@@ -576,7 +576,7 @@
 <circle class="s3 ring" cx="724.9" cy="451.1" r="4"/>
 <circle cx="724.9" cy="451.1" r="7" fill="transparent"><title>chacha20poly1305 rc27: 18124 ms, 7.06 KB/s, +102.20% speed</title></circle>
 <circle class="s3 ring" cx="780.0" cy="456.4" r="4"/>
-<circle cx="780.0" cy="456.4" r="7" fill="transparent"><title>chacha20poly1305 rc28-pre: 17509 ms, 7.31 KB/s, +109.30% speed</title></circle>
+<circle cx="780.0" cy="456.4" r="7" fill="transparent"><title>chacha20poly1305 rc28: 17509 ms, 7.31 KB/s, +109.30% speed</title></circle>
 <path class="grid" d="M782,456.4 L790,469.6 h6" fill="none"/>
 <text class="t" x="800" y="473.6">chacha20poly1305</text>
 <path class="k3" d="M64.0,173.0L119.1,178.6L174.2,178.6L229.2,169.8L284.3,175.3L339.4,175.3L394.5,175.3L449.5,175.3L504.6,175.3L559.7,175.3L614.8,175.3L669.8,177.8L724.9,331.7L780.0,331.7" fill="none" stroke-width="2" stroke-linejoin="round"><title>x25519</title></path>
@@ -607,7 +607,7 @@
 <circle class="s3 ring" cx="724.9" cy="331.7" r="4"/>
 <circle cx="724.9" cy="331.7" r="7" fill="transparent"><title>x25519 rc27: 39733 ms, 0.0252 kex/s, +183.65% speed</title></circle>
 <circle class="s3 ring" cx="780.0" cy="331.7" r="4"/>
-<circle cx="780.0" cy="331.7" r="7" fill="transparent"><title>x25519 rc28-pre: 39733 ms, 0.0252 kex/s, +183.65% speed</title></circle>
+<circle cx="780.0" cy="331.7" r="7" fill="transparent"><title>x25519 rc28: 39733 ms, 0.0252 kex/s, +183.65% speed</title></circle>
 <path class="grid" d="M782,331.7 L790,335.1 h6" fill="none"/>
 <text class="t" x="800" y="339.1">x25519</text>
 <path class="ref" d="M64.0,348.8L119.1,350.9L174.2,350.6L229.2,345.5L284.3,351.9L339.4,352.0L394.5,351.9L449.5,351.8L504.6,352.0L559.7,352.6L614.8,352.8L669.8,353.1L724.9,374.6L780.0,378.7" fill="none" stroke-width="3" stroke-linejoin="round"><title>geomean</title></path>
@@ -638,7 +638,7 @@
 <circle class="dot ring" cx="724.9" cy="374.6" r="4"/>
 <circle cx="724.9" cy="374.6" r="7" fill="transparent"><title>geomean rc27: 29957 ms, +18.52% speed</title></circle>
 <circle class="dot ring" cx="780.0" cy="378.7" r="4"/>
-<circle cx="780.0" cy="378.7" r="7" fill="transparent"><title>geomean rc28-pre: 29170 ms, +21.72% speed</title></circle>
+<circle cx="780.0" cy="378.7" r="7" fill="transparent"><title>geomean rc28: 29170 ms, +21.72% speed</title></circle>
 <path class="grid" d="M782,378.7 L790,389.0 h6" fill="none"/>
 <text class="t name" x="800" y="393.0">geomean</text>
 </svg>
