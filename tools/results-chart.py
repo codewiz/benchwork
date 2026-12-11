@@ -45,7 +45,7 @@ WIDTH = 940
 TOP = 36          # the legend
 AXIS = 26         # the axis below the plot
 LABEL_MIN = 0.05  # the smallest change that gets a label on the speed charts
-LOG_TICKS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
+LOG_TICKS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]
 
 
 def esc(s):

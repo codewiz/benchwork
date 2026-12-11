@@ -85,10 +85,12 @@ tools/results-chart.py --hide-base -o results/runtimes-040.svg \
     -t "C runtimes on a 68040 under AmigaOS 3.2.3, speed relative to newlib" \
     "newlib=$C/newlib.txt" "libnix=$C/nix20.txt" "clib2=$C/clib2.txt"
 
-# The emulators, against the cycle-counted 68040: up to two orders of
-# magnitude apart, hence the log axis.
+# The emulators, against the cycle-counted 68040: up to three orders of
+# magnitude apart, hence the log axis. The geomeans use the benchmarks every
+# column ran correctly, as in results-tables.sh.
 E=$R/emulators
-tools/results-chart.py --log --hide-base --geomean-skip=json-parse,json-print \
+emu_skip=json-parse,json-print,sort-long,strtod,printf,qsort,math-trans,nfs3-project,nfs3-clip,memmove-small
+tools/results-chart.py --log --hide-base --geomean-skip=$emu_skip \
     -o results/emulators-040.svg \
     -t "m68k emulators on benchwork-040, speed relative to a 25 MHz 68040" \
     "25 MHz 68040=$E/68040-25mhz.txt" "Copperline=$E/copperline-jit.txt" \

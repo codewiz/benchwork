@@ -146,18 +146,21 @@ tools/results-splice.py results/runtimes.md "$T/runtimes.md" \
 
 # The emulators, against the same binary on the cycle-counted 68040. Their
 # runs are not part of regen-results.sh: two of them boot AmigaOS, and
-# Emu68's ran an older binary on a PiStorm, without the JSON benchmarks,
-# which every geomean therefore leaves out (see results/emulators.md).
-# Emu68's nfs3 check values differ from the others', which a footnote
-# explains.
+# Emu68's ran an older binary on a PiStorm. The geomeans use the benchmarks
+# every column ran correctly (see results/emulators.md): Emu68's binary lacks
+# the JSON benchmarks, sort-long and the C library group, its nfs3 and
+# memmove-small check values differ (see the footnotes), and vamos gets
+# nfs3-clip and math-trans wrong.
 E=$R/emulators
-{ tools/results-table.py --speedup --geomean-skip=json-parse,json-print \
+emu_skip=json-parse,json-print,sort-long,strtod,printf,qsort,math-trans,nfs3-project,nfs3-clip,memmove-small
+{ tools/results-table.py --speedup --geomean-skip=$emu_skip \
     "25 MHz 68040=$E/68040-25mhz.txt" \
     "Copperline=$E/copperline-jit.txt" "vamos=$E/vamos.txt" \
     "volamos=$E/volamos-jit.txt" "Amiberry=$E/amiberry-jit.txt" \
     "Emu68[^emu68]=$E/emu68-1800.txt" 2>"$T/emulators.err" || true; } |
-    sed -E 's/^\| (nfs3-[a-z]+) /| \1[^emu68fpu] /' >"$T/emulators.md"
-if grep -v '^nfs3-[a-z]*: check values differ' "$T/emulators.err"; then
+    sed -E -e 's/^\| (nfs3-[a-z]+) /| \1[^emu68fpu] /' \
+        -e 's/^\| memmove-small /| memmove-small[^emu68memmove] /' >"$T/emulators.md"
+if grep -vE '^(nfs3-[a-z]*|memmove-small): check values differ' "$T/emulators.err"; then
     exit 1
 fi
 tools/results-splice.py results/emulators.md "$T/emulators.md"
