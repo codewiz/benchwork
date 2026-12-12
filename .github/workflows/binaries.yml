@@ -9,7 +9,7 @@ on:
   workflow_call:
 
 env:
-  TOOLCHAIN: 16.2-rc23
+  TOOLCHAIN: 16.2-rc28
 
 jobs:
   binaries:
@@ -29,6 +29,8 @@ jobs:
           path: ~/m68k-amigaos-gcc-16.2
           key: m68k-amigaos-gcc-${{ env.TOOLCHAIN }}-x86_64-linux
 
+      # The release tarball unpacks to the prefix it was built for, under
+      # $HOME, so nothing has to be relocated.
       - name: Download the toolchain
         if: steps.cache.outputs.cache-hit != 'true'
         env:
@@ -36,14 +38,19 @@ jobs:
         run: |
           gh release download "v$TOOLCHAIN" -R AmigaPorts/m68k-amigaos-gcc \
             -p "m68k-amigaos-gcc-$TOOLCHAIN-x86_64-linux.tar.xz"
-          tar -xJf m68k-amigaos-gcc-*.tar.xz -C "$HOME"
-          rm m68k-amigaos-gcc-*.tar.xz
+          tar -xJf "m68k-amigaos-gcc-$TOOLCHAIN-x86_64-linux.tar.xz" -C "$HOME"
+          rm "m68k-amigaos-gcc-$TOOLCHAIN-x86_64-linux.tar.xz"
+
+      # The compiler's version line also goes on the run's summary page.
+      - name: Add the toolchain to the PATH
+        run: |
+          echo "$HOME/m68k-amigaos-gcc-16.2/bin" >> "$GITHUB_PATH"
+          "$HOME/m68k-amigaos-gcc-16.2/bin/m68k-amigaos-gcc" --version | head -1 |
+            tee -a "$GITHUB_STEP_SUMMARY"
 
       # The toolchain also brings the lha that packs the Aminet archive.
       - name: Build the release
         run: |
-          export PATH="$HOME/m68k-amigaos-gcc-16.2/bin:$PATH"
-          m68k-amigaos-gcc --version | head -1
           lha --version | head -1
           make -j "$(nproc)" release
 
