@@ -1,11 +1,12 @@
 name: Build
 
-# The release on every push and pull request, so a tag push is never the
-# first build of it; release.yml publishes the same archive for a tag.
+# The release on every push to main and to a pull request, so a tag push is
+# never the first build of it; release.yml publishes the same archive for a
+# tag.
 on:
   push:
     branches:
-      - '**'
+      - main
   pull_request:
   workflow_dispatch:
 
