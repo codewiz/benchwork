@@ -43,10 +43,10 @@ Results for compilers, GCC releases and options, CPUs and emulators are in
 | wipeout-tris | render_push_tris() from arczi84's Wipeout port | a game's per-triangle path: float UV scaling, byte clamps, 96-byte struct copies |
 | nfs3-project | projectObjectVertex() from arczi84's NFS3 port (C++, gcc only) | float multiply-add chains, a perspective divide, bit tests on float results |
 | nfs3-clip | PolygonClipWork::run() from arczi84's NFS3 port (C++, gcc only) | triangle clipping: float compares, divides, interpolation |
-| sha512 | AmiSSL's OpenSSL 4.0.3 SHA-512 and SHA-384 (gcc and vbcc) | 64-bit rotates, shifts and adds split into 32-bit halves |
-| aesgcm | AmiSSL's OpenSSL 4.0.3 AES-128-GCM on TLS 1.3 records (gcc and vbcc) | AES table lookups, then GHASH's 64-bit shifts and XORs (about 60% of the time) |
-| chacha20poly1305 | AmiSSL's OpenSSL 4.0.3 ChaCha20-Poly1305 on TLS 1.3 records (gcc and vbcc) | ChaCha20's 32-bit adds, XORs and rotates, then Poly1305's 32x32->64 multiplies (about 47% of the time) |
-| x25519 | AmiSSL's OpenSSL 4.0.3 X25519, both ends of a TLS key exchange (gcc and vbcc) | signed 32x32->64 multiplies and carries over ten 26-bit limbs, constant-time table lookups |
+| sha512 | AmiSSL 6.2's OpenSSL 4.1.1 SHA-512 and SHA-384 (gcc and vbcc) | 64-bit rotates, shifts and adds split into 32-bit halves |
+| aesgcm | AmiSSL 6.2's OpenSSL 4.1.1 AES-128-GCM on TLS 1.3 records (gcc and vbcc) | AES table lookups, then GHASH's 64-bit shifts and XORs (about 60% of the time) |
+| chacha20poly1305 | AmiSSL 6.2's OpenSSL 4.1.1 ChaCha20-Poly1305 on TLS 1.3 records (gcc and vbcc) | ChaCha20's 32-bit adds, XORs and rotates, then Poly1305's 32x32->64 multiplies (about 47% of the time) |
+| x25519 | AmiSSL 6.2's OpenSSL 4.1.1 X25519, both ends of a TLS key exchange (gcc and vbcc) | signed 32x32->64 multiplies and carries over ten 26-bit limbs, constant-time table lookups |
 | strtod | 45 numbers: integers, prices, readings, physical constants, the extremes of a double | the C library's `strtod()`[^libcgroup] |
 | printf | the same numbers with `sprintf()`'s `%g` and `%.15g` | the C library's float formatting |
 | qsort | 2000 ints in four orders, 500 records by key, 500 strings | the C library's `qsort()`, through a comparison function |

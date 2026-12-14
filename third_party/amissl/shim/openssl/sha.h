@@ -1,5 +1,5 @@
 /* Shim for the Benchwork build of sha512.c: the SHA-512 part of OpenSSL's
-   include/openssl/sha.h, copied from OpenSSL 4.0.3 as AmiSSL ships it.
+   include/openssl/sha.h, copied from OpenSSL 4.1.1 as AmiSSL ships it.
    Apache License 2.0, see ../../LICENSE.  */
 #ifndef BENCHWORK_OPENSSL_SHA_H
 #define BENCHWORK_OPENSSL_SHA_H

@@ -1,5 +1,5 @@
 /* Shim for the Benchwork build of gcm128.c: the GCM part of OpenSSL's
-   include/openssl/modes.h, copied from OpenSSL 4.0.3 as AmiSSL ships it.
+   include/openssl/modes.h, copied from OpenSSL 4.1.1 as AmiSSL ships it.
    Apache License 2.0, see ../../LICENSE.  */
 #ifndef BENCHWORK_OPENSSL_MODES_H
 #define BENCHWORK_OPENSSL_MODES_H

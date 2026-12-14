@@ -1,6 +1,6 @@
 /* Shim for the Benchwork build of curve25519.c: OpenSSL's internal
    include/crypto/ecx.h, reduced to the key lengths and the X25519 and
-   Ed25519 prototypes. From OpenSSL 4.0.3, Apache License 2.0
+   Ed25519 prototypes. From OpenSSL 4.1.1, Apache License 2.0
    (../../LICENSE). */
 #ifndef BENCHWORK_CRYPTO_ECX_H
 #define BENCHWORK_CRYPTO_ECX_H

@@ -1,5 +1,5 @@
 /* Shim for the Benchwork build of sha512.c: OPENSSL_store_u64_be() from
-   OpenSSL's include/openssl/byteorder.h (4.0.3), in its portable form.
+   OpenSSL's include/openssl/byteorder.h (4.1.1), in its portable form.
    Apache License 2.0, see ../../LICENSE.  */
 #ifndef BENCHWORK_OPENSSL_BYTEORDER_H
 #define BENCHWORK_OPENSSL_BYTEORDER_H

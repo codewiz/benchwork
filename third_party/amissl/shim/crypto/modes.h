@@ -1,27 +1,24 @@
 /* Shim for the Benchwork build of gcm128.c: the GCM part of OpenSSL's
    internal crypto/modes.h, without the byte-swap asm that no m68k build
-   selects.  From OpenSSL 4.0.3, Apache License 2.0 (../../LICENSE). */
+   selects.  From OpenSSL 4.1.1, Apache License 2.0 (../../LICENSE). */
+#include <stdint.h>
+
 #include <openssl/modes.h>
 
-typedef long long i64;
-typedef unsigned long long u64;
 #define U64(C) C##ULL
-
-typedef unsigned int u32;
-typedef unsigned char u8;
 
 #define STRICT_ALIGNMENT 1
 
-#define GETU32(p) ((u32)(p)[0] << 24 | (u32)(p)[1] << 16 | (u32)(p)[2] << 8 | (u32)(p)[3])
-#define PUTU32(p, v) ((p)[0] = (u8)((v) >> 24), (p)[1] = (u8)((v) >> 16), (p)[2] = (u8)((v) >> 8), (p)[3] = (u8)(v))
+#define GETU32(p) ((uint32_t)(p)[0] << 24 | (uint32_t)(p)[1] << 16 | (uint32_t)(p)[2] << 8 | (uint32_t)(p)[3])
+#define PUTU32(p, v) ((p)[0] = (uint8_t)((v) >> 24), (p)[1] = (uint8_t)((v) >> 16), (p)[2] = (uint8_t)((v) >> 8), (p)[3] = (uint8_t)(v))
 
 /*- GCM definitions */ typedef struct {
-    u64 hi, lo;
+    uint64_t hi, lo;
 } u128;
 
-typedef void (*gcm_init_fn)(u128 Htable[16], const u64 H[2]);
-typedef void (*gcm_ghash_fn)(u64 Xi[2], const u128 Htable[16], const u8 *inp, size_t len);
-typedef void (*gcm_gmult_fn)(u64 Xi[2], const u128 Htable[16]);
+typedef void (*gcm_init_fn)(u128 Htable[16], const uint64_t H[2]);
+typedef void (*gcm_ghash_fn)(uint64_t Xi[2], const u128 Htable[16], const uint8_t *inp, size_t len);
+typedef void (*gcm_gmult_fn)(uint64_t Xi[2], const u128 Htable[16]);
 struct gcm_funcs_st {
     gcm_init_fn ginit;
     gcm_ghash_fn ghash;
@@ -31,9 +28,9 @@ struct gcm_funcs_st {
 struct gcm128_context {
     /* Following 6 names follow names in GCM specification */
     union {
-        u64 u[2];
-        u32 d[4];
-        u8 c[16];
+        uint64_t u[2];
+        uint32_t d[4];
+        uint8_t c[16];
         size_t t[16 / sizeof(size_t)];
     } Yi, EKi, EK0, len, Xi, H;
     /*
@@ -50,7 +47,7 @@ struct gcm128_context {
 #endif
 };
 
-void ossl_gcm_init_4bit(u128 Htable[16], const u64 H[2]);
-void ossl_gcm_ghash_4bit(u64 Xi[2], const u128 Htable[16],
-    const u8 *inp, size_t len);
-void ossl_gcm_gmult_4bit(u64 Xi[2], const u128 Htable[16]);
+void ossl_gcm_init_4bit(u128 Htable[16], const uint64_t H[2]);
+void ossl_gcm_ghash_4bit(uint64_t Xi[2], const u128 Htable[16],
+    const uint8_t *inp, size_t len);
+void ossl_gcm_gmult_4bit(uint64_t Xi[2], const u128 Htable[16]);
