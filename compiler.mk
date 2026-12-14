@@ -151,9 +151,12 @@ else  # AmigaDev GCC 16.2 or newer
         -Wstrict-prototypes -Wmissing-prototypes -Wvla -Wformat=2 \
         -Wcast-align -Wold-style-definition -Wmissing-declarations \
         -Wnull-dereference -Wduplicated-cond -Wlogical-op -Wjump-misses-init
+    # The first line of --version names the toolchain release, such as
+    # "(AmigaDev 16.2-rc28)"; __VERSION__ is the same for every release.
+    GCC_VERSION := $(shell $(CC) --version | head -1)
     DEFINES = -DBENCH_CFLAGS='"$(REPORTED_CFLAGS)"' \
         -DBENCH_VERSION='"$(VERSION)"' -DBENCH_DATE='"$(DATE)"' \
-        -DBENCH_HAVE_NFS3 -DBENCH_HAVE_AMISSL
+        -DBENCH_COMPILER='"$(GCC_VERSION)"' -DBENCH_HAVE_NFS3 -DBENCH_HAVE_AMISSL
     AMISSL_SRCS = $(AMISSL_LONGLONG_SRCS)
     COMPILE = $(CC) $(ALL_CFLAGS) -MMD -MP -c -o $@ $<
     LINK = $(CC) $(CFLAGS) -o $@ $(OBJS) $(LIBS)

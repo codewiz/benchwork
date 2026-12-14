@@ -26,7 +26,8 @@
 #define BENCH_DATE "?"
 #endif
 
-// vbcc has no version macro; its build passes the name from the Makefile.
+// The Makefile passes the compiler's own banner for gcc and vbcc: vbcc has
+// no version macro, and gcc's __VERSION__ leaves out the toolchain release.
 #ifndef BENCH_COMPILER
     #if defined(__GNUC__)
         #define BENCH_COMPILER "gcc " __VERSION__
