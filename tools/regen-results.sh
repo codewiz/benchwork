@@ -22,7 +22,8 @@
 #
 # Environment:
 #   TOOLCHAINS  where the AmigaPorts release tarballs are unpacked, as
-#               m68k-amigaos-gcc-16.2-rc<N> and m68k-amigaos-gcc-6.5
+#               m68k-amigaos-gcc-16.2-rc<N> and m68k-amigaos-gcc-6.5, and
+#               bebbo's gcc 6 as m68k-amigaos-gcc-6.5-bebbo
 #               (default ~/amiga)
 #   VBCC_TOOLCHAIN  the toolchain whose vbccm68k is measured, one with
 #               vbcc's 2026-01-12 sources (default rc20,
@@ -122,6 +123,8 @@ v060=(--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait "13.1,9.1" "${l
 # 16.2, 6.5 uses a frame pointer by default. Its libnix prints some numbers
 # wrong with %g, so its printf benchmark fails, and with it the run.
 "${run[@]}" "$tc-6.5" gcc-6.5.0b-O2-040 "-m68040 -m68881" \
+    "-O2 -fomit-frame-pointer" "${v040[@]}" || true
+"${run[@]}" "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-040 "-m68040 -m68881" \
     "-O2 -fomit-frame-pointer" "${v040[@]}" || true
 for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 25 26 27 28; do
     "${run[@]}" "$tc-16.2-rc$rc" "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" -O2 \

@@ -3,9 +3,10 @@
 #
 # Fill in the cells of the compilers table that have no time.
 #
-# The table has the columns benchmark | gcc 6.5 | gcc 16.2 | vbcc | SAS/C,
-# and the runs are given in that order. results-table.py's stderr says which
-# check values differ. The empty cells become:
+# The table has the columns benchmark | gcc 6.5 | bebbo's gcc 6.5 |
+# gcc 16.2 | vbcc | SAS/C, and the runs are given in that order.
+# results-table.py's stderr says which check values differ. The empty cells
+# become:
 #   run's own check failed           "wrong output"
 #   vbcc, check value differs        "wrong output"
 #   vbcc, benchmark missing          "failed" ("not built" for the C++
@@ -19,7 +20,12 @@ import re
 import sys
 from pathlib import Path
 
-if len(sys.argv) != 7:
+# The columns of the table.
+GCC = (1, 2, 3)
+VBCC = 4
+SASC = 5
+
+if len(sys.argv) != 3 + SASC:
     sys.exit(f"Usage: {sys.argv[0]} <table.md> <results-table.py stderr> <run of each column>...")
 
 table, mismatches = Path(sys.argv[1]), Path(sys.argv[2])
@@ -47,26 +53,26 @@ GEOMEAN_SKIP = {
 vbcc_broken = False
 for line in table.read_text().splitlines():
     cells = [c.strip() for c in line.strip("|").split("|")]
-    if len(cells) != 5 or cells[0] in ("benchmark", "---"):
+    if len(cells) != 1 + SASC or cells[0] in ("benchmark", "---"):
         print(line)
         continue
     name = re.sub(r"\[\^[^]]*\]", "", cells[0])
     if name == "**GEOMEAN**":
         if vbcc_broken:
-            cells[3] = ""
+            cells[VBCC] = ""
     else:
-        for col in range(1, 5):
+        for col in range(1, 1 + SASC):
             if not cells[col] and name in wrong_output[col - 1]:
                 cells[col] = "wrong output"
         if name in wrong:
-            cells[3] = "wrong output"
-        elif not cells[3]:
-            cells[3] = "not built" if name.startswith("nfs3-") else "failed"
-        if cells[3] in ("wrong output", "failed") and name not in GEOMEAN_SKIP:
+            cells[VBCC] = "wrong output"
+        elif not cells[VBCC]:
+            cells[VBCC] = "not built" if name.startswith("nfs3-") else "failed"
+        if cells[VBCC] in ("wrong output", "failed") and name not in GEOMEAN_SKIP:
             vbcc_broken = True
-        if not cells[4]:
-            cells[4] = "not built"
-        for col in (1, 2):
+        if not cells[SASC]:
+            cells[SASC] = "not built"
+        for col in GCC:
             if not cells[col]:
                 cells[col] = "failed"
     print(("| " + " | ".join(cells) + " |").replace("|  |", "| |"))

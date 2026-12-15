@@ -29,14 +29,15 @@ sizes() { tools/results-sizes.py --results-dir "$R" "$@"; }
 # which the C libraries of SAS/C and gcc 6.5 get wrong. results-table.py
 # fails when a check value differs, which vbcc's miscompiles make expected
 # here: the fixup reads which ones from its stderr.
-compilers=("$R/gcc-6.5.0b-O2-040.txt" "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt"
-    "$R/sasc-6.58-040-040.txt")
+compilers=("$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt"
+    "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt")
 { tools/results-table.py --best \
     --geomean-skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519 \
     "6.5.0b[^gcc6]=${compilers[0]}" \
-    "16.2-rc28[^rc28]=${compilers[1]}" \
-    "vbcc 2026-01-12[^vbcc]=${compilers[2]}" \
-    "SAS/C 6.58[^sasc]=${compilers[3]}" 2>"$T/compilers.err" ||
+    "6.5.0b bebbo[^bebbo]=${compilers[1]}" \
+    "16.2-rc28[^rc28]=${compilers[2]}" \
+    "vbcc 2026-01-12[^vbcc]=${compilers[3]}" \
+    "SAS/C 6.58[^sasc]=${compilers[4]}" 2>"$T/compilers.err" ||
     true; } |
     sed -E -e 's/^\| (nfs3-[a-z]+) /| \1[^cxx] /' \
         -e 's/^\| (sha512|aesgcm|chacha20poly1305|x25519) /| \1[^longlong] /' \

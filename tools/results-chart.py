@@ -376,8 +376,10 @@ def main(args):
         base_times, base_checks = c[5][:2] if c[5] else columns[0][1:3]
         if n in wrong[c[0]]:
             return "wrong"
-        if n not in c[1] or n not in base_times:
+        if n not in c[1]:
             return "not built" if n in skip and n not in failed[c[0]] else "failed"
+        if n not in base_times:
+            return "no reference time"
         if c[2].get(n) != base_checks.get(n):
             return "wrong"
         return base_times[n] / c[1][n]

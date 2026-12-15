@@ -1,7 +1,7 @@
 ## Results
 
-- [m68k compilers](compilers.md): gcc 6.5, gcc 16.2, vbcc and
-  SAS/C on the same benchmarks.
+- [m68k compilers](compilers.md): two builds of gcc 6.5, gcc 16.2, vbcc
+  and SAS/C on the same benchmarks.
 - [GCC 16.2 releases](gcc-releases.md): every AmigaPorts release
   since rc5.
 - [GCC optimization levels](opt-levels.md): `-O2`, `-Os`, `-O3` and

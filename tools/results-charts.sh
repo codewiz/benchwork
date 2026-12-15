@@ -21,11 +21,13 @@ G=$R/gcc-16.2
 size() { cut -d' ' -f2 "$R/sizes/gcc-16.2-$1"; }
 
 tools/results-chart.py \
-    --geomean-skip=nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519 \
+    --geomean-skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519 \
     -o results/compilers-040.svg \
     -t "m68k compilers on benchwork-040, speed relative to gcc 6.5.0b" \
-    "gcc 6.5.0b=$R/gcc-6.5.0b-O2-040.txt" "gcc 16.2-rc28=$G-rc28-O2-040.txt" \
-    "vbcc 2026-01-12=$R/vbcc-20260112-O3-040.txt" \
+    "gcc 6.5.0b=$R/gcc-6.5.0b-O2-040.txt" \
+    "6.5.0b bebbo=$R/gcc-6.5.0b-bebbo-O2-040.txt" \
+    "gcc 16.2-rc28=$G-rc28-O2-040.txt" \
+    "vbcc=$R/vbcc-20260112-O3-040.txt" \
     "SAS/C 6.58=$R/sasc-6.58-040-040.txt"
 
 # The releases, the application workloads apart from the memory and libc
