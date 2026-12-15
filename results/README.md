@@ -14,7 +14,9 @@
 - [C runtimes](runtimes.md): newlib, libnix and clib2 on AmigaOS
   3.2.3, measured on Amiberry.
 - [m68k emulators](emulators.md): vamos, volamos, Amiberry and
-  Copperline on the same host, against a 68040.
+  Copperline on the same host, and Emu68 on a PiStorm, against a 68040.
+- [Emu68 on PiStorm](emu68.md): every Emu68 run sent in, each against
+  its own binary on a 68040.
 
 ## Methodology
 

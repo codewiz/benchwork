@@ -89,10 +89,21 @@ tools/results-chart.py --hide-base -o results/runtimes-040.svg \
 # magnitude apart, hence the log axis. The geomeans use the benchmarks every
 # column ran correctly, as in results-tables.sh.
 E=$R/emulators
-emu_skip=json-parse,json-print,sort-long,strtod,printf,qsort,math-trans,nfs3-project,nfs3-clip,memmove-small
+M=$R/emu68
+emu_skip=math-trans,nfs3-project,nfs3-clip
 tools/results-chart.py --log --hide-base --geomean-skip=$emu_skip \
     -o results/emulators-040.svg \
     -t "m68k emulators on benchwork-040, speed relative to a 25 MHz 68040" \
     "25 MHz 68040=$E/68040-25mhz.txt" "Copperline=$E/copperline-jit.txt" \
     "vamos=$E/vamos.txt" "volamos=$E/volamos-jit.txt" \
-    "Amiberry=$E/amiberry-jit.txt" "Emu68=$E/emu68-1800.txt"
+    "Amiberry=$E/amiberry-jit.txt" "Emu68=$M/cm5-2400-ci.txt:$M/68040-ci.txt"
+
+# Emu68 on PiStorms, each run against its own binary on the 68040, with the
+# geomeans of results-tables.sh.
+emu68_skip=json-parse,json-print,sort-long,strtod,printf,qsort,math-trans,nfs3-project,nfs3-clip
+tools/results-chart.py --log --geomean-skip=$emu68_skip -o results/emu68-040.svg \
+    -t "Emu68 on benchwork-040, speed relative to a 25 MHz 68040" \
+    "Pi 4, 1800 MHz=$M/pi4-1800-v2.0.txt:$M/68040-v2.0.txt" \
+    "Pi 4, 2100 MHz=$M/pi4-2100-v2.0.txt:$M/68040-v2.0.txt" \
+    "CM5=$M/cm5-2400-v2.1.txt:$M/68040-v2.1.txt" \
+    "CM5, rc28=$M/cm5-2400-ci.txt:$M/68040-ci.txt"
