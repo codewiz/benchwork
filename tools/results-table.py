@@ -6,6 +6,11 @@
 # row. Columns after the first also show their change against the first
 # column in parentheses.
 #
+# A column given as LABEL=FILE:BASE is measured against BASE instead: the
+# same binary on the reference machine, for runs of different binaries such
+# as those sent in from hardware. Its geomean change covers the benchmarks
+# that FILE and BASE both have.
+#
 # --best puts the fastest cell of each row in bold, every one of them when
 # several tie at whole milliseconds.
 #
@@ -19,8 +24,9 @@
 # --skip-groups=G,... leaves those groups out, rows and geomean alike: the
 # groups are the ones benches/*.c give each benchmark.
 #
-# The check values are compared across the files and a mismatch is reported
-# on stderr, since differing output means the times cannot be compared.
+# The check values are compared across the files, or a column's against its
+# BASE, and a mismatch is reported on stderr, since differing output means
+# the times cannot be compared.
 
 import glob
 import math
@@ -82,17 +88,39 @@ def parse(path, skip=(), keep=None):
                 printed = float(line.split()[1])
     # The geomean is recomputed from the rows rather than taken from the
     # binary, whose own log() and exp() are part of what is under test.
-    geomean = None
     kept = [t for name, t in times.items() if name not in skip]
-    if kept:
-        geomean = math.exp(sum(map(math.log, kept)) / len(kept))
-        # The binary's own geomean covers every row, so it is only
-        # comparable when none was skipped or left out.
-        if (printed is not None and len(kept) == len(times) and not dropped
-                and abs(printed - geomean) > geomean / 1000):
-            print(f"{path}: the binary printed GEOMEAN {printed:.3f}, the rows "
-                  f"give {geomean:.3f}", file=sys.stderr)
+    geomean = geomean_of(kept)
+    # The binary's own geomean covers every row, so it is only comparable
+    # when none was skipped or left out.
+    if (kept and printed is not None and len(kept) == len(times) and not dropped
+            and abs(printed - geomean) > geomean / 1000):
+        print(f"{path}: the binary printed GEOMEAN {printed:.3f}, the rows "
+              f"give {geomean:.3f}", file=sys.stderr)
     return times, checks, rates, geomean
+
+
+def geomean_of(values):
+    return math.exp(sum(map(math.log, values)) / len(values)) if values else None
+
+
+def column(arg, skip=(), keep=None):
+    """A LABEL=FILE argument read as (label, times, checks, rates, geomean,
+    base). LABEL=FILE:BASE also reads BASE, the same binary run on the
+    reference machine, to measure the column against instead of the first
+    column: base is then BASE's times and check values and the geomeans of
+    both over the benchmarks both have, and None for a plain LABEL=FILE."""
+    # The last "=", so that a label can be a flag like -mregparm=2.
+    label, _, spec = arg.rpartition("=")
+    path, _, base_path = spec.partition(":")
+    times, checks, rates, geomean = parse(path, skip, keep)
+    base = None
+    if base_path:
+        base_times, base_checks, _, _ = parse(base_path, skip, keep)
+        both = [n for n in times if n in base_times and n not in skip]
+        base = (base_times, base_checks,
+                geomean_of([times[n] for n in both]),
+                geomean_of([base_times[n] for n in both]))
+    return label, times, checks, rates, geomean, base
 
 
 def cell(value, base, first, speedup=False):
@@ -136,11 +164,7 @@ def main(args):
                  "[--geomean-skip=NAME,...] [--groups=G,...] "
                  "[--skip-groups=G,...] LABEL=FILE ...")
     keep = selector(only, skip_groups)
-    columns = []
-    for arg in files:
-        # The last "=", so that a label can be a flag like -mregparm=2.
-        label, _, path = arg.rpartition("=")
-        columns.append((label, *parse(path, skip, keep)))
+    columns = [column(arg, skip, keep) for arg in files]
 
     # In the order of the runs: a benchmark that a column has and the ones
     # before it lack goes after the one it follows in that column.
@@ -154,27 +178,37 @@ def main(args):
 
     status = 0
     for name in names:
-        seen = {c[2].get(name) for c in columns} - {None}
+        seen = {c[2].get(name) for c in columns if not c[5]} - {None}
         if len(seen) > 1:
             print(f"{name}: check values differ: {' '.join(sorted(seen))}",
                   file=sys.stderr)
             status = 1
+    for label, _, checks, _, _, base in columns:
+        if not base:
+            continue
+        for name in names:
+            mine, ref = checks.get(name), base[1].get(name)
+            if mine and ref and mine != ref:
+                print(f"{label}: {name}: check values differ: {mine} {ref}",
+                      file=sys.stderr)
+                status = 1
 
     print("| benchmark | " + " | ".join(c[0] for c in columns) + " |")
     print("|---|" + "---:|" * len(columns))
-    base_times = columns[0][1]
+    refs = [c[5][0] if c[5] else columns[0][1] for c in columns]
     for name in names:
         values = [c[1].get(name) for c in columns]
         # Ties are judged at the printed precision, whole milliseconds.
         fastest = min(round(v) for v in values if v is not None)
-        cells = [cell(v, base_times.get(name), i == 0, speedup)
+        cells = [cell(v, refs[i].get(name), i == 0 and not columns[i][5], speedup)
                  for i, v in enumerate(values)]
         if best:
             cells = [f"**{text}**" if v is not None and round(v) == fastest
                      else text
                      for v, text in zip(values, cells)]
         print(f"| {name} | " + " | ".join(cells) + " |")
-    cells = [cell(c[4], columns[0][4], i == 0, speedup)
+    cells = [cell(c[5][2], c[5][3], False, speedup) if c[5]
+             else cell(c[4], columns[0][4], i == 0, speedup)
              for i, c in enumerate(columns)]
     print("| **GEOMEAN** | " + " | ".join(f"**{v}**" for v in cells) + " |")
     return status

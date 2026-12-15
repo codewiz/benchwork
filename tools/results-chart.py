@@ -3,7 +3,8 @@
 #
 # Draw benchwork output files as an SVG: one cluster of horizontal bars per
 # benchmark (and one for the geomean), one bar per file, with the speed
-# relative to the first file, whose bars all sit at 1.0; --help lists the
+# relative to the first file, whose bars all sit at 1.0, or to the BASE of a
+# column given as LABEL=FILE:BASE, as in results-table.py; --help lists the
 # options.
 #
 # --sizes draws one bar per build for its code size instead. --lines draws
@@ -344,15 +345,18 @@ def main(args):
     keep = results_table.selector(set(filter(None, opts.groups.split(","))),
                                   set(filter(None, opts.skip_groups.split(","))))
     columns = []
-    # The benchmarks each column's run reported as failed, by label.
-    failed = {}
+    # The benchmarks each column's run reported as failed or as producing
+    # the wrong output, which leaves no time, by label.
+    failed, wrong = {}, {}
     for arg in opts.columns:
-        # The last "=", so that a label can be a flag like -mregparm=2.
-        label, _, path = arg.rpartition("=")
-        columns.append((label, *results_table.parse(path, skip, keep)))
+        columns.append(results_table.column(arg, skip, keep))
+        label = columns[-1][0]
+        path = arg.rpartition("=")[2].partition(":")[0]
         with open(path) as f:
-            failed[label] = {line.split()[0] for line in f
-                             if line.rstrip().endswith(" failed")}
+            output = [line.rstrip() for line in f]
+        failed[label] = {line.split()[0] for line in output if line.endswith(" failed")}
+        wrong[label] = {line.split()[0] for line in output
+                        if line.endswith(" produced wrong output")}
     if opts.lines:
         write(opts.output, lines(opts, columns))
         return
@@ -362,26 +366,29 @@ def main(args):
         for name in times:
             if name not in names:
                 names.append(name)
-    base_times, base_checks = columns[0][1], columns[0][2]
-
-    # A cell is the speed relative to the first column, "failed" when the
-    # benchmark did not run, or "wrong" when its output differs from the first
-    # column's, which makes its time meaningless. A column with any such cell gets no
-    # geomean. A benchmark left out of the geomean costs no column its
-    # geomean, and one that a column lacks was not built for it unless the
-    # run said it failed.
+    # A cell is the speed relative to the first column, or to the column's
+    # own BASE, "failed" when the benchmark did not run, or "wrong" when its
+    # output differs from the reference's, which makes its time meaningless.
+    # A column with any such cell gets no geomean. A benchmark left out of
+    # the geomean costs no column its geomean, and one that a column lacks
+    # was not built for it unless the run said it failed.
     def cell(c, n):
+        base_times, base_checks = c[5][:2] if c[5] else columns[0][1:3]
+        if n in wrong[c[0]]:
+            return "wrong"
         if n not in c[1] or n not in base_times:
             return "not built" if n in skip and n not in failed[c[0]] else "failed"
         if c[2].get(n) != base_checks.get(n):
             return "wrong"
         return base_times[n] / c[1][n]
 
+    def geomean(c):
+        return c[5][3] / c[5][2] if c[5] else columns[0][4] / c[4]
+
     rows = [(n, [cell(c, n) for c in columns]) for n in names]
     complete = [all(isinstance(r[1][i], float) or r[0] in skip for r in rows)
                 for i in range(len(columns))]
-    base_geomean = columns[0][4]
-    rows.append(("geomean", [base_geomean / c[4] if complete[i] else "n/a"
+    rows.append(("geomean", [geomean(c) if complete[i] else "n/a"
                              for i, c in enumerate(columns)]))
 
     ratios = [r for _, rs in rows for r in rs if isinstance(r, float)]
