@@ -219,6 +219,42 @@ make -s -j2 CC="$SC" BUILD="$work/build-sasc" TARGET="$work/benchwork-sasc" \
     true; } >"$results/sasc-6.58-040-040.txt" 2>&1
 echo "sasc: $(grep GEOMEAN "$results/sasc-6.58-040-040.txt")"
 
+# The same compilers optimizing for size, for the code size table of the
+# compilers page: built, not run. These vbcc and SAS/C options give the
+# smallest code of the ones tried. -O3 crashes vbcc on wipeout's kernel.c,
+# which the Makefile therefore builds with options of its own.
+build_os() {
+    local name=$1
+    shift
+    rm -rf "$work/build-$name"* "$work/benchwork-$name"*
+    make -s BUILD="$work/build-$name" TARGET="$work/benchwork-$name" "$@" \
+        >"$work/build-$name.log" 2>&1
+}
+for v in 6.5 6.5-bebbo; do
+    build_os "gcc-$v-Os" -j"$(nproc)" CC="$tc-$v/bin/m68k-amigaos-gcc" \
+        CPUFLAGS="-m68040 -m68881" OPT="-Os -fomit-frame-pointer"
+done
+build_os gcc-16.2-rc28-Os -j"$(nproc)" CC="$rc28/bin/m68k-amigaos-gcc" \
+    CPUFLAGS="-m68040 -m68881" OPT=-Os
+build_os vbcc-Os -j"$(nproc)" CC="$rc18/bin/vc +$PWD/$work/aos68k" OPT="-O1 -size" \
+    WIPEOUT_KERNEL_OPT="-O1 -size" release-040
+build_os sasc-Os -j2 CC="$SC" OPT="OPTIMIZE OPTIMIZERSIZE OPTIMIZERINLINELOCAL \
+OPTIMIZERCOMPLEXITY=8 OPTIMIZERDEPTH=8 OPTIMIZERRECURDEPTH=8" release-040
+tools/common-sizes.py --results-dir "$results" --size "$rc28/bin/m68k-amigaos-size" \
+    "gcc-6.5.0b-Os-040=$work/build-gcc-6.5-Os" \
+    "gcc-6.5.0b-bebbo-Os-040=$work/build-gcc-6.5-bebbo-Os" \
+    "gcc-16.2-rc28-Os-040=$work/build-gcc-16.2-rc28-Os" \
+    "vbcc-20260112-Os-040=$work/build-vbcc-Os-040" \
+    "sasc-6.58-Os-040=$work/build-sasc-Os-040"
+
+# The code sizes of the builds that ran.
+tools/common-sizes.py --results-dir "$results" --size "$rc28/bin/m68k-amigaos-size" \
+    "gcc-6.5.0b-O2-040=$work/build-gcc-6.5.0b-O2-040" \
+    "gcc-6.5.0b-bebbo-O2-040=$work/build-gcc-6.5.0b-bebbo-O2-040" \
+    "gcc-16.2-rc28-O2-040=$work/build-gcc-16.2-rc28-O2-040" \
+    "vbcc-20260112-O3-040=$work/build-vbcc-040" \
+    "sasc-6.58-040-040=$work/build-sasc-040"
+
 # Any failure but vbcc's known ones would make the tables lie.
 if grep -lE 'fail|changed|unknown benchmark' "$results"/*.txt | grep -v vbcc
 then

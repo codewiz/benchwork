@@ -1,35 +1,41 @@
 # Comparing m68k compilers
 
-Part of the [Benchwork results](README.md); see there for how they are
+Part of the [Benchwork results](README.md), which explain how the times are
 measured.
 
-All runs done with benchwork-040: gcc with `-O2 -m68040 -m68881`, vbcc and
-SAS/C with their full optimizers for the 68040 (see the notes under the
-table). gcc 6.5 also has `-fomit-frame-pointer`, which is the default in
-16.2. Each compiler links its own C library, so the memcpy and memmove rows
-compare the compiler together with its runtime.
+Each compiler builds Benchwork for the 68040 twice, optimized for speed and
+for size. There are two builds of gcc 6.5.0b. All percentages are relative to
+the AmigaPorts build of August 2026. bebbo's build of December 2026 has newer
+68k cost tables.
 
-There are two builds of gcc 6.5.0b: AmigaPorts' of August 2026, the
-reference, and bebbo's own of December 2026, whose 68k cost tables have
-been tuned since. Benchwork takes 6.9% less time with bebbo's, and 9.8% less
-with 16.2-rc28.
+gcc 16.2-rc28 generates the fastest and the smallest code: it takes 9.8% less
+time than the reference, and its code is 3.4% smaller. bebbo's gcc 6.5.0b is
+second in both, with 6.9% less time and 1.7% smaller code.
 
 ## Speed relative to gcc 6.5.0b
 
-Each bar is the time of AmigaPorts' gcc 6.5.0b divided by the compiler's, so
-longer is faster.
-gcc builds and runs as below; vbcc and SAS/C build `benchwork-040` with
-`make vbcc-release` and `make sasc-release` (see
-[Building](../README.md#building)), and run the same way.
+gcc uses `-O2 -m68040 -m68881`. gcc 6.5 also needs `-fomit-frame-pointer`,
+which is the default in 16.2. vbcc and SAS/C use their highest optimization
+settings, listed below the table.
+
+Each compiler links its own C library, so the memcpy, memmove, strtod,
+printf, qsort and math-trans benchmarks also measure the library.
+
+Each bar shows the speed relative to the AmigaPorts build of gcc 6.5.0b, so
+longer is faster. These commands build and run the gcc versions:
 
 ```shell
 make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT=-O2
 volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
+`make vbcc-release` and `make sasc-release` build the vbcc and SAS/C versions
+(see [Building](../README.md#building)), which run with the same volamos
+options.
+
 ![Speed of each benchmark relative to gcc 6.5.0b](compilers-040.svg)
 
-Same data in tabular form (time in milliseconds):
+The times in milliseconds, and the code size in bytes:
 
 | benchmark | 6.5.0b[^gcc6] | 6.5.0b bebbo[^bebbo] | 16.2-rc28[^rc28] | vbcc 2026-01-12[^vbcc] | SAS/C 6.58[^sasc] |
 |---|---:|---:|---:|---:|---:|
@@ -64,33 +70,60 @@ Same data in tabular form (time in milliseconds):
 | chacha20poly1305[^longlong] | 420 | **408 (-2.64%)** | 418 (-0.39%) | 1023 (+143.88%) | not built |
 | x25519[^longlong] | **1188** | 1353 (+13.96%) | 1243 (+4.65%) | failed | not built |
 | **GEOMEAN** | **1057** | **984 (-6.92%)** | **954 (-9.75%)** | | **1353 (+27.96%)** |
+| **CODE SIZE**[^size] | 244844 | 291204 (+18.93%) | 250608 (+2.35%) | 328084 (+34.00%) | 213432 (-12.83%) |
 
-[^gcc6]: gcc 6.5.0b 20260819091705, with newlib, built from AmigaPorts'
-    m68k-amigaos-gcc at f34b4e1, whose gcc 6 fixes include one for a
-    miscompile of zlib's deflate. (Its `--version` says `AmigaDev
-    v16.2-rc18-21-gf34b4e1`, the toolchain tree's own version.)
-[^bebbo]: gcc 6.5.0b 20261210095225: the `amiga6` branch of
-    [bebbo's gcc](https://franke.ms/git/bebbo/gcc) at c2014014d7 of
-    2026-12-15, built with amiga-gcc 67eb02b and linked with its prebuilt
+## Code size
+
+The size in bytes of the code and constant data, with each compiler
+optimizing for size:
+
+- gcc: `-Os -m68040 -m68881`, with `-fomit-frame-pointer` for gcc 6.5.
+- vbcc: `-O1 -size`, which generates smaller code than `-O2 -size` and
+  `-O3 -size`.
+- SAS/C: `OPTIMIZERSIZE` instead of `OPTIMIZERTIME` and `OPTIMIZERSCHEDULER`.
+
+The sizes don't include the C libraries. The total doesn't include AmiSSL and
+the NFS3 kernels, which some of the compilers can't build.
+
+| component | 6.5.0b | 6.5.0b bebbo | 16.2-rc28 | vbcc 2026-01-12 | SAS/C 6.58 |
+|---|---:|---:|---:|---:|---:|
+| libpng | 109568 | 107312 (-2.1%) | **105472 (-3.7%)** | 133508 (+21.8%) | 112136 (+2.3%) |
+| zlib | 34876 | 34360 (-1.5%) | **33276 (-4.6%)** | 40040 (+14.8%) | 34104 (-2.2%) |
+| cJSON | 9704 | 9600 (-1.1%) | **9264 (-4.5%)** | 12944 (+33.4%) | 10432 (+7.5%) |
+| LHa | 8948 | 8672 (-3.1%) | **8416 (-5.9%)** | 10796 (+20.7%) | 8796 (-1.7%) |
+| FreeType's ftgrays | 4124 | 4132 (+0.2%) | **4056 (-1.6%)** | 5644 (+36.9%) | 4348 (+5.4%) |
+| Dhrystone | 1392 | 1380 (-0.9%) | **1280 (-8.0%)** | 1832 (+31.6%) | 1300 (-6.6%) |
+| Wipeout's kernel | 544 | **512 (-5.9%)** | **512 (-5.9%)** | 2144 (+294.1%) | 600 (+10.3%) |
+| Benchwork's own code | 39208 | **38840 (-0.9%)** | 38920 (-0.7%) | 46160 (+17.7%) | 40788 (+4.0%) |
+| AmiSSL | 96332 | 88460 (-8.2%) | **86084 (-10.6%)** | 147656 (+53.3%) | not built |
+| NFS3 kernels | 3264 | **3164 (-3.1%)** | 3308 (+1.3%) | not built | not built |
+| **TOTAL** | 208364 | 204808 (-1.7%) | **201196 (-3.4%)** | 253068 (+21.5%) | 212504 (+2.0%) |
+
+[^gcc6]: gcc 6.5.0b 20260819091705 with newlib, built from AmigaPorts'
+    m68k-amigaos-gcc at f34b4e1. `--version` also shows `AmigaDev
+    v16.2-rc18-21-gf34b4e1`, the version of the toolchain sources.
+[^bebbo]: gcc 6.5.0b 20261210095225, built from the `amiga6` branch of
+    [bebbo's gcc](https://franke.ms/git/bebbo/gcc) at c2014014d7
+    (2026-12-15) with amiga-gcc 67eb02b, and linked with the prebuilt newlib
+    of amiga-gcc.
+[^rc28]: `m68k-amigaos-gcc (AmigaDev 16.2-rc28) 16.2.1b 20261010182711`, with
     newlib.
-[^rc28]: `m68k-amigaos-gcc (AmigaDev 16.2-rc28) 16.2.1b 20261010182711`,
-    with its default newlib runtime.
-[^vbcc]: vbcc from Volker Barthelmann's source release of 2026-01-12, as
-    16.2-rc20 ships it (it reports `vbcc V0.9i pre`), with rc18's vc, vc.lib,
-    m040.lib and amiga.lib: `make vbcc-release`, that is `vc +aos68k -O3
-    -cpu=68040 -fpu=68040`. Only `-O3` inlines, unrolls and optimizes
-    across functions. Wipeout's kernel.c is built at `-O2`, as `-O3` crashes
-    vbcc on it. x25519 fails its self-test (miscompiled from `-O1` up).
-[^sasc]: SAS/C 6.58, `make sasc-release`: `CPU=68040 MATH=68881` with
-    `OPTIMIZE OPTIMIZERTIME OPTIMIZERINLINELOCAL OPTIMIZERSCHEDULER` and the
-    optimizer depths at 8, `PARAMETERS=REGISTERS CODE=FAR DATA=FAR`, linked
-    with scm040.lib, sc.lib and amiga.lib.
-[^cxx]: The NFS3 kernels are C++, which of these compilers only gcc builds.
-    The geomean of this table leaves them out, so that it covers the same
-    benchmarks for every compiler; the other tables include them.
-[^longlong]: SHA-512, GHASH, Poly1305 and X25519 are built on 64-bit
-    integers, and SAS/C 6.58 has no `long long`. The geomean of this table
-    leaves them out as it does the NFS3 kernels.
-[^libc]: The C libraries of SAS/C 6.58 and of gcc 6.5 read or print some of
-    the numbers wrong, which the checks of these benchmarks catch. The
-    geomean of this table leaves them out too.
+[^vbcc]: The vbcc source release of 2026-01-12 (`vbcc V0.9i pre`) from
+    16.2-rc20, with the `vc` driver and libraries from 16.2-rc18. The options
+    are `+aos68k -O3 -cpu=68040 -fpu=68040`. Wipeout's kernel.c is built at
+    `-O2`, because vbcc crashes on it at `-O3`. vbcc miscompiles x25519 from
+    `-O1` up, so its self-test fails. vbcc has no geomean, because its check
+    value for math-trans differs.
+[^sasc]: The options are `CPU=68040 MATH=68881 OPTIMIZE OPTIMIZERTIME
+    OPTIMIZERINLINELOCAL OPTIMIZERSCHEDULER OPTIMIZERCOMPLEXITY=8
+    OPTIMIZERDEPTH=8 OPTIMIZERRECURDEPTH=8 PARAMETERS=REGISTERS CODE=FAR
+    DATA=FAR`. The libraries are scm040.lib, sc.lib and amiga.lib.
+[^libc]: The strtod functions of vbcc and SAS/C read some numbers wrong, and
+    the printf functions of gcc 6.5, vbcc and SAS/C print some wrong. The
+    geomean doesn't include these two benchmarks.
+[^cxx]: The NFS3 kernels are C++, and only gcc builds them. The geomean
+    doesn't include them.
+[^longlong]: These benchmarks use 64-bit integers, which SAS/C 6.58 doesn't
+    support. The geomean doesn't include them.
+[^size]: The size of the same files as the total in [Code size](#code-size),
+    but optimized for speed.

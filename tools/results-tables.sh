@@ -45,7 +45,13 @@ compilers=("$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt"
     >"$T/compilers.raw"
 tools/results-compilers-fixup.py "$T/compilers.raw" "$T/compilers.err" "${compilers[@]}" \
     >"$T/compilers.md"
-tools/results-splice.py results/compilers.md "$T/compilers.md"
+sizes common-{gcc-6.5.0b-O2-040,gcc-6.5.0b-bebbo-O2-040,gcc-16.2-rc28-O2-040,vbcc-20260112-O3-040,sasc-6.58-040-040} |
+    sed 's/CODE SIZE\*\*/&[^size]/' >>"$T/compilers.md"
+tools/common-sizes-table.py --results-dir "$R" \
+    "6.5.0b=gcc-6.5.0b-Os-040" "6.5.0b bebbo=gcc-6.5.0b-bebbo-Os-040" \
+    "16.2-rc28=gcc-16.2-rc28-Os-040" "vbcc 2026-01-12=vbcc-20260112-Os-040" \
+    "SAS/C 6.58=sasc-6.58-Os-040" >"$T/compilers-size.md"
+tools/results-splice.py results/compilers.md "$T/compilers.md" "$T/compilers-size.md"
 
 # The releases, run apart with the JSON benchmarks: the application
 # workloads, then the memory and libc groups, each with a geomean of its own.
