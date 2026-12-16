@@ -37,10 +37,32 @@ volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-
 the 68k code of the four mathieee libraries, so that the soft-float builds
 pay for their floating point (see [Raw data](#raw-data)).
 
+Each CPU has its own clock and memory settings, and a compiler option that
+matches it:
+
+| CPU | volamos options | compiler options |
+|---|---|---|
+| 68000 | `--clock-mhz 7.09 --cpu 68000` | `-m68000` |
+| 68030 | `--clock-mhz 25 --cpu 68030 --fpu --cache --mem-wait 480ns,240ns` | `-m68030 -m68881` |
+| 68040 | `--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640` | `-m68040 -m68881` |
+| 68060 | `--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1` | `-m68060 -m68881` |
+
+These pages were measured with development versions of volamos, from
+v0.25.0-17-g0e830b1 to v0.25.0-60-gae894f8 (`git describe --tags`). In
+v0.25.0-64-gc0db804, the timings of the 68030, 68040 and 68060 changed, by
+22% in the geomean of the 68040, so its results can't be compared with these.
+Costs in `ns` need v0.25.0-34-g47fabdc or later.
+
+The compiler options are those of the release binaries, except for the 68030,
+which has no release binary of its own. The pages that run other builds on a
+CPU say so.
+
 `--cache --mem-wait` model the instruction and data caches of the 68030,
-68040 and 68060, and the clocks of a cache line fill and of a write to
-memory, which Copperline's accelprobe measured on an A4000:
-`tools/regen-results.sh` explains the values. The 68000 has no cache, and
+68040 and 68060, and the cost of a cache line fill and of a write to memory,
+which Copperline's accelprobe measured on an A4000. The 68030 and 68040 use
+its motherboard RAM, which takes the same time at any CPU clock: `a3640` is
+1304 ns and 368 ns. The 68060 uses the RAM of a BFG9060, which runs at the
+CPU's clock, so its cost is in clocks. The 68000 has no cache, and
 fast RAM has no wait states. volamos runs the other native library calls in
 zero cycles, so absolute times are a little lower than on hardware; the
 comparisons between builds are what these pages are for.

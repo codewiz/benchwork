@@ -112,12 +112,13 @@ run=(tools/bench-run.sh --results-dir "$results")
 # such as fsin, are emulated, as 68040.library and 68060.library do on a
 # booted machine. gcc 6.5 emits them.
 #
-# --cache --mem-wait: the caches, and the clocks to read a cache line and to
-# write, which Copperline's accelprobe measured on an A4000:
+# --cache --mem-wait: the caches, and what it takes to read a cache line and
+# to write, which Copperline's accelprobe measured on an A4000:
 # - 68030: motherboard RAM, less the 6 clocks of the measuring loop
 # - 68040: motherboard RAM with an A3640
-# - 68060: the RAM of a BFG9060
-v030=(--clock-mhz 25 --cpu 68030 --fpu --cache --mem-wait "12,6" "${libs[@]}")
+# - 68060: the RAM of a BFG9060, in clocks, as it runs at the CPU's clock.
+#   Motherboard RAM takes the same time at any CPU clock.
+v030=(--clock-mhz 25 --cpu 68030 --fpu --cache --mem-wait "480ns,240ns" "${libs[@]}")
 v040=(--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 "${libs[@]}")
 v060=(--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait "13.1,9.1" "${libs[@]}")
 
@@ -216,6 +217,7 @@ run_vbcc() {
     names=$(volamos "$@" --stack 65536 -- "$vbcc" LIST - | cut -d' ' -f1)
     # shellcheck disable=SC2086 # one word per benchmark
     volamos "$@" --stack 65536 -- "$vbcc" REPEAT 1 $names >"$out" 2>&1 || true
+    tools/volamos-version.sh >>"$out"
     echo "vbcc-$cpu: $(grep GEOMEAN "$out")"
 }
 run_vbcc 040 "${v040[@]}"
@@ -232,6 +234,7 @@ run_sasc() {
     local cpu=$1 out=$results/sasc-6.58-$1-$1.txt
     shift
     volamos "$@" --stack 65536 -- "$work/benchwork-sasc-$cpu" REPEAT 1 >"$out" 2>&1 || true
+    tools/volamos-version.sh >>"$out"
     echo "sasc-$cpu: $(grep GEOMEAN "$out")"
 }
 run_sasc 040 "${v040[@]}"

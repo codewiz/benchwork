@@ -15,7 +15,7 @@ Each bar is `-O2`'s time divided by the build's, so longer is faster;
 
 ```shell
 make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68030 -m68881" OPT=-O2
-volamos --clock-mhz 25 --cpu 68030 --fpu --cache --mem-wait 12,6 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+volamos --clock-mhz 25 --cpu 68030 --fpu --cache --mem-wait 480ns,240ns --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
 ![Speed of each benchmark relative to -O2](opt-levels-030.svg)
