@@ -21,9 +21,9 @@
 # chart. Without both, that chart's table is left as it is.
 #
 # Environment:
-#   TOOLCHAINS  where the AmigaPorts release tarballs are unpacked, as
+#   TOOLCHAINS  where the AmigaDev release tarballs are unpacked, as
 #               m68k-amigaos-gcc-16.2-rc<N>, with two builds of gcc 6.5:
-#               AmigaPorts' last one, /opt/amiga-6.5.0b in the Docker image
+#               AmigaDev's last one, /opt/amiga-6.5.0b in the Docker image
 #               stefanreinauer/amiga-gcc:gcc-v6.5.0b-20261119, as
 #               m68k-amigaos-gcc-6.5-final, and bebbo's as
 #               m68k-amigaos-gcc-6.5-bebbo (default ~/amiga)
@@ -148,7 +148,7 @@ for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28; do
         "gcc-16.2-rc$rc-000-O2-000" -m68000 -O2 "${v000[@]}"
 done
 
-# gcc 6.5 on the 68000, for the compilers page. The AmigaPorts build
+# gcc 6.5 on the 68000, for the compilers page. The AmigaDev build
 # miscompiles x25519 for this CPU, so the benchmark fails, and with it the run.
 "${run[@]}" "$tc-6.5-final" gcc-6.5.0b-O2-000 -m68000 "-O2 -fomit-frame-pointer" \
     "${v000[@]}" || true

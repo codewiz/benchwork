@@ -37,7 +37,7 @@ compilers_table() {
     local name=$1 skip=$2
     shift 2
     { tools/results-table.py --best --geomean-skip="$skip" \
-        "6.5.0b[^gcc6]=$1" "6.5.0b bebbo[^bebbo]=$2" "16.2-rc28[^rc28]=$3" \
+        "6.5.0b AmigaDev[^gcc6]=$1" "6.5.0b bebbo[^bebbo]=$2" "16.2-rc28[^rc28]=$3" \
         "vbcc 2026-01-12[^vbcc]=$4" "SAS/C 6.58[^sasc]=$5" 2>"$T/$name.err" ||
         true; } |
         sed -E -e 's/^\| (nfs3-[a-z]+) /| \1[^cxx] /' \
@@ -58,7 +58,7 @@ compilers_table compilers-000 "$compilers_skip,math-trans" \
     "$R/sasc-6.58-000-000.txt"
 sed -i 's/^| math-trans /| math-trans[^trans] /' "$T/compilers-000.md"
 tools/common-sizes-table.py --results-dir "$R" \
-    "6.5.0b=gcc-6.5.0b-Os-040" "6.5.0b bebbo=gcc-6.5.0b-bebbo-Os-040" \
+    "6.5.0b AmigaDev=gcc-6.5.0b-Os-040" "6.5.0b bebbo=gcc-6.5.0b-bebbo-Os-040" \
     "16.2-rc28=gcc-16.2-rc28-Os-040" "vbcc 2026-01-12=vbcc-20260112-Os-040" \
     "SAS/C 6.58=sasc-6.58-Os-040" >"$T/compilers-size.md"
 tools/results-splice.py results/compilers.md "$T/compilers.md" "$T/compilers-000.md" \

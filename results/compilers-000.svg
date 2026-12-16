@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="2666" viewBox="0 0 940 2666" role="img" aria-label="m68k compilers on benchwork-000, speed relative to gcc 6.5.0b">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="2666" viewBox="0 0 940 2666" role="img" aria-label="m68k compilers on benchwork-000, speed relative to AmigaDev's gcc 6.5.0b">
 <style>.t{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#0b0b0b}.t.muted{fill:#52514e}.t.big{font-size:16px}.t.name{font-weight:600}.t.axis{fill:#52514e;font-size:12px}.grid{stroke:#e6e5e1;stroke-width:1}.ref{stroke:#0b0b0b;stroke-width:2}.bg{fill:#fcfcfb}.ring{stroke:#fcfcfb;stroke-width:2}.dot{fill:#0b0b0b}.s0{fill:#2a78d6}.k0{stroke:#2a78d6}.s1{fill:#eb6834}.k1{stroke:#eb6834}.s2{fill:#1baf7a}.k2{stroke:#1baf7a}.s3{fill:#eda100}.k3{stroke:#eda100}.s4{fill:#e87ba4}.k4{stroke:#e87ba4}@media(prefers-color-scheme:dark){.t{fill:#ffffff}.t.muted{fill:#c3c2b7}.t.axis{fill:#c3c2b7}.grid{stroke:#333331}.ref{stroke:#ffffff}.bg{fill:#1a1a19}.ring{stroke:#1a1a19}.dot{fill:#ffffff}.s0{fill:#3987e5}.k0{stroke:#3987e5}.s1{fill:#d95926}.k1{stroke:#d95926}.s2{fill:#199e70}.k2{stroke:#199e70}.s3{fill:#c98500}.k3{stroke:#c98500}.s4{fill:#d55181}.k4{stroke:#d55181}}</style>
 <rect class="bg" width="940" height="2666"/>
 <text class="t muted" x="928" y="21" text-anchor="end">Speed: more is better &#9654;</text>
 <rect class="s0" x="180" y="8" width="14" height="14" rx="2"/>
-<text class="t big" x="200" y="21">gcc 6.5.0b</text>
-<rect class="s1" x="306" y="8" width="14" height="14" rx="2"/>
-<text class="t big" x="326" y="21">6.5.0b bebbo</text>
-<rect class="s2" x="450" y="8" width="14" height="14" rx="2"/>
-<text class="t big" x="470" y="21">gcc 16.2-rc28</text>
-<rect class="s3" x="599" y="8" width="14" height="14" rx="2"/>
-<text class="t big" x="619" y="21">vbcc</text>
-<rect class="s4" x="683" y="8" width="14" height="14" rx="2"/>
-<text class="t big" x="703" y="21">SAS/C 6.58</text>
+<text class="t big" x="200" y="21">6.5 AmigaDev</text>
+<rect class="s1" x="324" y="8" width="14" height="14" rx="2"/>
+<text class="t big" x="344" y="21">6.5 bebbo</text>
+<rect class="s2" x="445" y="8" width="14" height="14" rx="2"/>
+<text class="t big" x="465" y="21">16.2-rc28</text>
+<rect class="s3" x="562" y="8" width="14" height="14" rx="2"/>
+<text class="t big" x="582" y="21">vbcc</text>
+<rect class="s4" x="646" y="8" width="14" height="14" rx="2"/>
+<text class="t big" x="666" y="21">SAS/C 6.58</text>
 <line class="grid" x1="180.0" y1="36" x2="180.0" y2="2640"/>
 <text class="t axis" x="180.0" y="2658" text-anchor="middle">0.0x</text>
 <line class="grid" x1="306.0" y1="36" x2="306.0" y2="2640"/>

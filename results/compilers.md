@@ -4,17 +4,22 @@ Part of the [Benchwork results](README.md), which explain how the times are
 measured.
 
 Each compiler builds Benchwork optimized for speed, for the 68040 and the
-68000, and optimized for size, for the 68040. There are two builds of gcc
-6.5.0b. All percentages are relative to the last AmigaPorts build, of November
-2026. bebbo's build of December 2026 has newer 68k cost tables.
+68000, and optimized for size, for the 68040.
+
+The baseline of all percentages is the last gcc 6.5.0b of AmigaDev, built
+from the `amiga6` branch at
+[0a5f82c43](https://github.com/AmigaPorts/gcc/commit/0a5f82c43) (2026-11-01),
+from the Docker image `stefanreinauer/amiga-gcc:gcc-v6.5.0b-20261119`. The
+other gcc 6.5.0b is bebbo's, of December 2026, which has newer 68k cost
+tables.
 
 On the 68040, gcc 16.2-rc28 generates the fastest and the smallest code: it
-takes 9.1% less time than the reference, and its code is 3.4% smaller. bebbo's
+takes 9.1% less time than the baseline, and its code is 3.4% smaller. bebbo's
 gcc 6.5.0b is second in both, with 6.3% less time and 1.7% smaller code. On
 the 68000, the two are equally fast: gcc 16.2-rc28 takes 9.4% less time than
-the reference, and bebbo's gcc 9.3%.
+the baseline, and bebbo's gcc 9.3%.
 
-## Speed relative to gcc 6.5.0b
+## Speed relative to AmigaDev's gcc 6.5.0b
 
 gcc uses `-O2`. gcc 6.5 also needs `-fomit-frame-pointer`, which is the
 default in 16.2. vbcc and SAS/C use their highest optimization settings,
@@ -23,8 +28,7 @@ listed below the tables.
 Each compiler links its own C library, so the memcpy, memmove, strtod,
 printf, qsort and math-trans benchmarks also measure the library.
 
-Each bar shows the speed relative to the AmigaPorts build of gcc 6.5.0b, so
-longer is faster.
+Each bar shows the speed relative to the baseline, so longer is faster.
 
 ### 68040
 
@@ -39,11 +43,11 @@ volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-
 (see [Building](../README.md#building)), which run with the same volamos
 options.
 
-![Speed of each benchmark on the 68040 relative to gcc 6.5.0b](compilers-040.svg)
+![Speed of each benchmark on the 68040 relative to AmigaDev's gcc 6.5.0b](compilers-040.svg)
 
 The times in milliseconds, and the code size in bytes:
 
-| benchmark | 6.5.0b[^gcc6] | 6.5.0b bebbo[^bebbo] | 16.2-rc28[^rc28] | vbcc 2026-01-12[^vbcc] | SAS/C 6.58[^sasc] |
+| benchmark | 6.5.0b AmigaDev[^gcc6] | 6.5.0b bebbo[^bebbo] | 16.2-rc28[^rc28] | vbcc 2026-01-12[^vbcc] | SAS/C 6.58[^sasc] |
 |---|---:|---:|---:|---:|---:|
 | dhrystone | 422 | 436 (+3.41%) | **375 (-11.08%)** | 473 (+12.07%) | 576 (+36.50%) |
 | scene-2d | 1501 | **1026 (-31.66%)** | 1043 (-30.51%) | 2288 (+52.46%) | 3195 (+112.86%) |
@@ -88,11 +92,11 @@ make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68000" OPT=-O2
 volamos --clock-mhz 7.09 --cpu 68000 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
-![Speed of each benchmark on the 68000 relative to gcc 6.5.0b](compilers-000.svg)
+![Speed of each benchmark on the 68000 relative to AmigaDev's gcc 6.5.0b](compilers-000.svg)
 
 The times in milliseconds:
 
-| benchmark | 6.5.0b[^gcc6] | 6.5.0b bebbo[^bebbo] | 16.2-rc28[^rc28] | vbcc 2026-01-12[^vbcc] | SAS/C 6.58[^sasc] |
+| benchmark | 6.5.0b AmigaDev[^gcc6] | 6.5.0b bebbo[^bebbo] | 16.2-rc28[^rc28] | vbcc 2026-01-12[^vbcc] | SAS/C 6.58[^sasc] |
 |---|---:|---:|---:|---:|---:|
 | dhrystone | 11359 | 10715 (-5.66%) | **10429 (-8.19%)** | 12943 (+13.95%) | 13759 (+21.13%) |
 | scene-2d | 146862 | **62086 (-57.72%)** | 72706 (-50.49%) | 154596 (+5.27%) | 181715 (+23.73%) |
@@ -139,7 +143,7 @@ optimizing for size:
 The sizes don't include the C libraries. The total doesn't include AmiSSL and
 the NFS3 kernels, which some of the compilers can't build.
 
-| component | 6.5.0b | 6.5.0b bebbo | 16.2-rc28 | vbcc 2026-01-12 | SAS/C 6.58 |
+| component | 6.5.0b AmigaDev | 6.5.0b bebbo | 16.2-rc28 | vbcc 2026-01-12 | SAS/C 6.58 |
 |---|---:|---:|---:|---:|---:|
 | libpng | 109568 | 107312 (-2.1%) | **105472 (-3.7%)** | 133508 (+21.8%) | 112136 (+2.3%) |
 | zlib | 34876 | 34360 (-1.5%) | **33276 (-4.6%)** | 40040 (+14.8%) | 34104 (-2.2%) |
@@ -185,7 +189,7 @@ the NFS3 kernels, which some of the compilers can't build.
 [^cxx]: The NFS3 kernels are C++, and only gcc builds them. The geomean
     doesn't include them.
 [^longlong]: These benchmarks use 64-bit integers, which SAS/C 6.58 doesn't
-    support. The geomean doesn't include them. AmigaPorts' gcc 6.5
+    support. The geomean doesn't include them. AmigaDev's gcc 6.5
     miscompiles x25519 for the 68000, and its self-test fails.
 [^size]: The size of the same files as the total in [Code size](#code-size),
     but optimized for speed.

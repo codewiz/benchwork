@@ -26,8 +26,8 @@ size() { cut -d' ' -f2 "$R/sizes/gcc-16.2-$1"; }
 compilers_skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519
 compilers_chart() {
     tools/results-chart.py --geomean-skip="$2" -o "results/compilers-$1.svg" \
-        -t "m68k compilers on benchwork-$1, speed relative to gcc 6.5.0b" \
-        "gcc 6.5.0b=$3" "6.5.0b bebbo=$4" "gcc 16.2-rc28=$5" "vbcc=$6" "SAS/C 6.58=$7"
+        -t "m68k compilers on benchwork-$1, speed relative to AmigaDev's gcc 6.5.0b" \
+        "6.5 AmigaDev=$3" "6.5 bebbo=$4" "16.2-rc28=$5" "vbcc=$6" "SAS/C 6.58=$7"
 }
 compilers_chart 040 "$compilers_skip" \
     "$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt" \

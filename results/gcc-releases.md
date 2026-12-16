@@ -3,7 +3,7 @@
 This page is part of the [Benchwork results](README.md), which describe how
 the benchmarks are measured.
 
-Benchwork was built with each AmigaPorts release[^releases] since rc5, the
+Benchwork was built with each AmigaDev release[^releases] since rc5, the
 oldest one still published, in two configurations: benchwork-040, with
 `-O2 -m68040 -m68881`, runs on a 68040, and benchwork-000, with
 `-O2 -m68000` and soft float, runs on a 68000. The numbers

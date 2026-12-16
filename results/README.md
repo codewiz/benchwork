@@ -2,7 +2,7 @@
 
 - [m68k compilers](compilers.md): two builds of gcc 6.5, gcc 16.2, vbcc
   and SAS/C on the same benchmarks.
-- [GCC 16.2 releases](gcc-releases.md): every AmigaPorts release
+- [GCC 16.2 releases](gcc-releases.md): every AmigaDev release
   since rc5.
 - [GCC optimization levels](opt-levels.md): `-O2`, `-Os`, `-O3` and
   LTO on a 68030 with its instruction cache.
@@ -68,7 +68,7 @@ builds.
 
 ### Compilers
 
-The gcc 16.2 releases are AmigaPorts' x86_64 Linux tarballs,
+The gcc 16.2 releases are AmigaDev's x86_64 Linux tarballs,
 with their default newlib runtime; each page names the exact version.
 
 ### Raw data
