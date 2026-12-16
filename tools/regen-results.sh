@@ -22,9 +22,11 @@
 #
 # Environment:
 #   TOOLCHAINS  where the AmigaPorts release tarballs are unpacked, as
-#               m68k-amigaos-gcc-16.2-rc<N> and m68k-amigaos-gcc-6.5, and
-#               bebbo's gcc 6 as m68k-amigaos-gcc-6.5-bebbo
-#               (default ~/amiga)
+#               m68k-amigaos-gcc-16.2-rc<N>, with two builds of gcc 6.5:
+#               AmigaPorts' last one, /opt/amiga-6.5.0b in the Docker image
+#               stefanreinauer/amiga-gcc:gcc-v6.5.0b-20261119, as
+#               m68k-amigaos-gcc-6.5-final, and bebbo's as
+#               m68k-amigaos-gcc-6.5-bebbo (default ~/amiga)
 #   VBCC_TOOLCHAIN  the toolchain whose vbccm68k is measured, one with
 #               vbcc's 2026-01-12 sources (default rc20,
 #               $TOOLCHAINS/m68k-amigaos-gcc-16.2-rc20)
@@ -120,9 +122,9 @@ v040=(--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 "${libs[@
 v060=(--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait "13.1,9.1" "${libs[@]}")
 
 # gcc 6.5 and the 16.2 releases the compilers page compares it with. Unlike
-# 16.2, 6.5 uses a frame pointer by default. Its libnix prints some numbers
-# wrong with %g, so its printf benchmark fails, and with it the run.
-"${run[@]}" "$tc-6.5" gcc-6.5.0b-O2-040 "-m68040 -m68881" \
+# 16.2, 6.5 uses a frame pointer by default. Its printf prints some numbers
+# wrong on the 68040, so the printf benchmark fails, and with it the run.
+"${run[@]}" "$tc-6.5-final" gcc-6.5.0b-O2-040 "-m68040 -m68881" \
     "-O2 -fomit-frame-pointer" "${v040[@]}" || true
 "${run[@]}" "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-040 "-m68040 -m68881" \
     "-O2 -fomit-frame-pointer" "${v040[@]}" || true
@@ -148,7 +150,7 @@ done
 
 # gcc 6.5 on the 68000, for the compilers page. The AmigaPorts build
 # miscompiles x25519 for this CPU, so the benchmark fails, and with it the run.
-"${run[@]}" "$tc-6.5" gcc-6.5.0b-O2-000 -m68000 "-O2 -fomit-frame-pointer" \
+"${run[@]}" "$tc-6.5-final" gcc-6.5.0b-O2-000 -m68000 "-O2 -fomit-frame-pointer" \
     "${v000[@]}" || true
 "${run[@]}" "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-000 -m68000 \
     "-O2 -fomit-frame-pointer" "${v000[@]}"
@@ -249,7 +251,7 @@ build_os() {
     make -s BUILD="$work/build-$name" TARGET="$work/benchwork-$name" "$@" \
         >"$work/build-$name.log" 2>&1
 }
-for v in 6.5 6.5-bebbo; do
+for v in 6.5-final 6.5-bebbo; do
     build_os "gcc-$v-Os" -j"$(nproc)" CC="$tc-$v/bin/m68k-amigaos-gcc" \
         CPUFLAGS="-m68040 -m68881" OPT="-Os -fomit-frame-pointer"
 done
@@ -260,7 +262,7 @@ build_os vbcc-Os -j"$(nproc)" CC="$rc18/bin/vc +$PWD/$work/aos68k" OPT="-O1 -siz
 build_os sasc-Os -j2 CC="$SC" OPT="OPTIMIZE OPTIMIZERSIZE OPTIMIZERINLINELOCAL \
 OPTIMIZERCOMPLEXITY=8 OPTIMIZERDEPTH=8 OPTIMIZERRECURDEPTH=8" release-040
 tools/common-sizes.py --results-dir "$results" --size "$rc28/bin/m68k-amigaos-size" \
-    "gcc-6.5.0b-Os-040=$work/build-gcc-6.5-Os" \
+    "gcc-6.5.0b-Os-040=$work/build-gcc-6.5-final-Os" \
     "gcc-6.5.0b-bebbo-Os-040=$work/build-gcc-6.5-bebbo-Os" \
     "gcc-16.2-rc28-Os-040=$work/build-gcc-16.2-rc28-Os" \
     "vbcc-20260112-Os-040=$work/build-vbcc-Os-040" \
