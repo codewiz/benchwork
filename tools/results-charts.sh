@@ -36,6 +36,15 @@ compilers_chart 000 "$compilers_skip,math-trans" \
     "$R/gcc-6.5.0b-O2-000.txt" "$R/gcc-6.5.0b-bebbo-O2-000.txt" \
     "$R/releases/gcc-16.2-rc28-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
     "$R/sasc-6.58-000-000.txt"
+# Their code sizes when optimizing for size, the totals of the table.
+common_size() { awk 'NR == 1 { print $2 }' "$R/sizes/common-$1"; }
+tools/results-chart.py --sizes -o results/compilers-size-040.svg \
+    -t "Code size with each compiler optimizing for size, relative to AmigaDev's gcc 6.5.0b" \
+    "6.5 AmigaDev=$(common_size gcc-6.5.0b-Os-040)" \
+    "6.5 bebbo=$(common_size gcc-6.5.0b-bebbo-Os-040)" \
+    "16.2-rc28=$(common_size gcc-16.2-rc28-Os-040)" \
+    "vbcc=$(common_size vbcc-20260112-Os-040)" \
+    "SAS/C 6.58=$(common_size sasc-6.58-Os-040)"
 
 # The releases, the application workloads apart from the memory and libc
 # groups: each chart has the releases in which one of its benchmarks moves by

@@ -63,8 +63,8 @@ in bold, every one of them when several tie at whole milliseconds.
 GEOMEAN is the geometric mean of a column, which weighs a 10% change in a
 short benchmark the same as in a long one. CODE SIZE is the text size
 `m68k-amigaos-size` reports for the whole binary, in bytes; the
-[compilers page](compilers.md) counts only the files that every compiler
-builds.
+[compilers' tables](compilers-raw.md) count only the files that every
+compiler builds.
 
 ### Compilers
 

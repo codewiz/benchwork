@@ -37,12 +37,13 @@ compilers_table() {
     local name=$1 skip=$2
     shift 2
     { tools/results-table.py --best --geomean-skip="$skip" \
-        "6.5.0b AmigaDev[^gcc6]=$1" "6.5.0b bebbo[^bebbo]=$2" "16.2-rc28[^rc28]=$3" \
-        "vbcc 2026-01-12[^vbcc]=$4" "SAS/C 6.58[^sasc]=$5" 2>"$T/$name.err" ||
+        "6.5.0b AmigaDev=$1" "6.5.0b bebbo=$2" "16.2-rc28=$3" \
+        "vbcc 2026-01-12=$4" "SAS/C 6.58=$5" 2>"$T/$name.err" ||
         true; } |
         sed -E -e 's/^\| (nfs3-[a-z]+) /| \1[^cxx] /' \
             -e 's/^\| (sha512|aesgcm|chacha20poly1305|x25519) /| \1[^longlong] /' \
             -e 's/^\| (strtod|printf) /| \1[^libc] /' \
+            -e 's/^\| math-trans /| math-trans[^trans] /' \
         >"$T/$name.raw"
     tools/results-compilers-fixup.py "$T/$name.raw" "$T/$name.err" "$skip" "$@" >"$T/$name.md"
 }
@@ -56,12 +57,11 @@ compilers_table compilers-000 "$compilers_skip,math-trans" \
     "$R/gcc-6.5.0b-O2-000.txt" "$R/gcc-6.5.0b-bebbo-O2-000.txt" \
     "$R/releases/gcc-16.2-rc28-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
     "$R/sasc-6.58-000-000.txt"
-sed -i 's/^| math-trans /| math-trans[^trans] /' "$T/compilers-000.md"
 tools/common-sizes-table.py --results-dir "$R" \
     "6.5.0b AmigaDev=gcc-6.5.0b-Os-040" "6.5.0b bebbo=gcc-6.5.0b-bebbo-Os-040" \
     "16.2-rc28=gcc-16.2-rc28-Os-040" "vbcc 2026-01-12=vbcc-20260112-Os-040" \
     "SAS/C 6.58=sasc-6.58-Os-040" >"$T/compilers-size.md"
-tools/results-splice.py results/compilers.md "$T/compilers.md" "$T/compilers-000.md" \
+tools/results-splice.py results/compilers-raw.md "$T/compilers.md" "$T/compilers-000.md" \
     "$T/compilers-size.md"
 
 # The releases, run apart with the JSON benchmarks: the application
