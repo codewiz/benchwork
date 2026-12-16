@@ -146,7 +146,14 @@ for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28; do
         "gcc-16.2-rc$rc-000-O2-000" -m68000 -O2 "${v000[@]}"
 done
 
-# Their code sizes, from the builds above and two other programs.
+# gcc 6.5 on the 68000, for the compilers page. The AmigaPorts build
+# miscompiles x25519 for this CPU, so the benchmark fails, and with it the run.
+"${run[@]}" "$tc-6.5" gcc-6.5.0b-O2-000 -m68000 "-O2 -fomit-frame-pointer" \
+    "${v000[@]}" || true
+"${run[@]}" "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-000 -m68000 \
+    "-O2 -fomit-frame-pointer" "${v000[@]}"
+
+# The releases' code sizes, from the builds above and two other programs.
 if [ -n "$odfs" ] && [ -n "$p96cts" ]; then
     tools/release-sizes.sh --results-dir "$results/releases" --odfs "$odfs" \
         --p96cts "$p96cts"
@@ -192,32 +199,44 @@ sed -e "s|/home/runner/m68k-amigaos-gcc-16.2|$rc18|g" \
     -e "s|=vlink|=$rc18/bin/vlink|" \
     "$rc18/bin/aos68k" >"$work/aos68k"
 
-rm -rf "$work/build-vbcc-040" "$work/benchwork-vbcc-040"
+rm -rf "$work"/build-vbcc-0[04]0 "$work"/benchwork-vbcc-0[04]0
 make -s -j"$(nproc)" CC="$rc18/bin/vc +$PWD/$work/aos68k" \
-    BUILD="$work/build-vbcc" TARGET="$work/benchwork-vbcc" release-040 \
+    BUILD="$work/build-vbcc" TARGET="$work/benchwork-vbcc" release-040 release-000 \
     >"$work/build-vbcc.log" 2>&1
 
 # volamos 0.13 lets vbcc's startup code clip the last word of the command
 # line (sidick/volamos#205), so the benchmarks are named, and a clipped name
 # still matches. vbcc's run always has failed benchmarks, so benchwork's exit
 # status is no news here; the check below looks at what failed.
-vbcc=$work/benchwork-vbcc-040
-names=$(volamos "${v040[@]}" --stack 65536 -- "$vbcc" LIST - | cut -d' ' -f1)
-# shellcheck disable=SC2086 # one word per benchmark
-{ volamos "${v040[@]}" --stack 65536 -- "$vbcc" REPEAT 1 $names 2>&1 ||
-    true; } >"$results/vbcc-20260112-O3-040.txt"
-echo "vbcc: $(grep GEOMEAN "$results/vbcc-20260112-O3-040.txt")"
+run_vbcc() {
+    local cpu=$1 vbcc=$work/benchwork-vbcc-$1 out=$results/vbcc-20260112-O3-$1.txt names
+    shift
+    names=$(volamos "$@" --stack 65536 -- "$vbcc" LIST - | cut -d' ' -f1)
+    # shellcheck disable=SC2086 # one word per benchmark
+    volamos "$@" --stack 65536 -- "$vbcc" REPEAT 1 $names >"$out" 2>&1 || true
+    echo "vbcc-$cpu: $(grep GEOMEAN "$out")"
+}
+run_vbcc 040 "${v040[@]}"
+run_vbcc 000 "${v000[@]}"
 
 # SAS/C, compiled under volamos: slow, and two jobs at most.
-rm -rf "$work/build-sasc-040" "$work/benchwork-sasc-040"
+rm -rf "$work"/build-sasc-0[04]0 "$work"/benchwork-sasc-0[04]0
 make -s -j2 CC="$SC" BUILD="$work/build-sasc" TARGET="$work/benchwork-sasc" \
-    release-040 >"$work/build-sasc.log" 2>&1
+    release-040 release-000 >"$work/build-sasc.log" 2>&1
 
 # Its C library reads and prints some numbers wrong, so the strtod and printf
 # benchmarks fail, and with them the run.
-{ volamos "${v040[@]}" --stack 65536 -- "$work/benchwork-sasc-040" REPEAT 1 ||
-    true; } >"$results/sasc-6.58-040-040.txt" 2>&1
-echo "sasc: $(grep GEOMEAN "$results/sasc-6.58-040-040.txt")"
+run_sasc() {
+    local cpu=$1 out=$results/sasc-6.58-$1-$1.txt
+    shift
+    volamos "$@" --stack 65536 -- "$work/benchwork-sasc-$cpu" REPEAT 1 >"$out" 2>&1 || true
+    echo "sasc-$cpu: $(grep GEOMEAN "$out")"
+}
+run_sasc 040 "${v040[@]}"
+# wipeout-tris takes 337 s, and volamos 0.25 loses 2^31 cycles, 303 s at this
+# clock, when that many pass without a library call. With --profile, it
+# counts them one instruction at a time.
+run_sasc 000 "${v000[@]}" --profile "$work/sasc-000.callgrind"
 
 # The same compilers optimizing for size, for the code size table of the
 # compilers page: built, not run. These vbcc and SAS/C options give the
@@ -255,8 +274,10 @@ tools/common-sizes.py --results-dir "$results" --size "$rc28/bin/m68k-amigaos-si
     "vbcc-20260112-O3-040=$work/build-vbcc-040" \
     "sasc-6.58-040-040=$work/build-sasc-040"
 
-# Any failure but vbcc's known ones would make the tables lie.
-if grep -lE 'fail|changed|unknown benchmark' "$results"/*.txt | grep -v vbcc
+# Any failure but the known ones of vbcc and of gcc 6.5 on the 68000 would
+# make the tables lie.
+if grep -lE 'fail|changed|unknown benchmark' "$results"/*.txt |
+    grep -vE 'vbcc|gcc-6\.5\.0b-O2-000'
 then
     echo "unexpected failures above"
     exit 1

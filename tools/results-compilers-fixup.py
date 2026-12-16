@@ -15,6 +15,8 @@
 #   gcc, benchmark missing           "failed"
 #   vbcc's geomean                   left empty if a benchmark it covers
 #                                    failed or gave the wrong output
+#
+# The geomean skip is results-table.py's --geomean-skip list.
 
 import re
 import sys
@@ -25,10 +27,12 @@ GCC = (1, 2, 3)
 VBCC = 4
 SASC = 5
 
-if len(sys.argv) != 3 + SASC:
-    sys.exit(f"Usage: {sys.argv[0]} <table.md> <results-table.py stderr> <run of each column>...")
+if len(sys.argv) != 4 + SASC:
+    sys.exit(f"Usage: {sys.argv[0]} <table.md> <results-table.py stderr> <geomean skip> "
+             "<run of each column>...")
 
 table, mismatches = Path(sys.argv[1]), Path(sys.argv[2])
+geomean_skip = set(sys.argv[3].split(","))
 wrong = {
     line.split(":")[0]
     for line in mismatches.read_text().splitlines()
@@ -36,19 +40,7 @@ wrong = {
 }
 # The benchmarks whose output a run's own check rejected, by column.
 WRONG_OUTPUT = re.compile(r"^([a-z][a-z0-9-]*) +run \d+ produced wrong output", re.MULTILINE)
-wrong_output = [set(WRONG_OUTPUT.findall(Path(p).read_text())) for p in sys.argv[3:]]
-
-# The benchmarks results-tables.sh leaves out of the geomean.
-GEOMEAN_SKIP = {
-    "strtod",
-    "printf",
-    "nfs3-project",
-    "nfs3-clip",
-    "sha512",
-    "aesgcm",
-    "chacha20poly1305",
-    "x25519",
-}
+wrong_output = [set(WRONG_OUTPUT.findall(Path(p).read_text())) for p in sys.argv[4:]]
 
 vbcc_broken = False
 for line in table.read_text().splitlines():
@@ -68,7 +60,7 @@ for line in table.read_text().splitlines():
             cells[VBCC] = "wrong output"
         elif not cells[VBCC]:
             cells[VBCC] = "not built" if name.startswith("nfs3-") else "failed"
-        if cells[VBCC] in ("wrong output", "failed") and name not in GEOMEAN_SKIP:
+        if cells[VBCC] in ("wrong output", "failed") and name not in geomean_skip:
             vbcc_broken = True
         if not cells[SASC]:
             cells[SASC] = "not built"

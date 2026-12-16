@@ -81,11 +81,11 @@ else ifneq (,$(filter sc sc-%,$(notdir $(firstword $(CC)))))
     CPUFLAGS_040 = CPU=68040 MATH=68881
     CPUFLAGS_060 = CPU=68060 MATH=68881
     # Register parameters and merged const strings; far code and data
-    # because the program and its static tables exceed the near sections;
-    # utility.library multiply and divide on the 68000, as libnix does.
+    # because the program and its static tables exceed the near sections.
+    # Without UTILITYLIBRARY, the 68000 build gets its 32-bit multiply and
+    # divide from sc.lib, as volamos runs utility.library's in zero cycles.
     LANG_FLAGS = PARAMETERS=REGISTERS CODE=FAR DATA=FAR STRINGMERGE \
-        STRINGSCONST UTILITYLIBRARY NOSTACKCHECK NOMULTIPLEINCLUDES NOICONS \
-        NOVERSION
+        STRINGSCONST NOSTACKCHECK NOMULTIPLEINCLUDES NOICONS NOVERSION
     INCLUDE_FLAG = INCLUDEDIRECTORY=
     DEFINE_FLAG = DEFINE=
     # It has no <stdint.h> and no <sys/times.h>.

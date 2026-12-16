@@ -20,15 +20,22 @@ cd "$(dirname "$0")/.."
 G=$R/gcc-16.2
 size() { cut -d' ' -f2 "$R/sizes/gcc-16.2-$1"; }
 
-tools/results-chart.py \
-    --geomean-skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519 \
-    -o results/compilers-040.svg \
-    -t "m68k compilers on benchwork-040, speed relative to gcc 6.5.0b" \
-    "gcc 6.5.0b=$R/gcc-6.5.0b-O2-040.txt" \
-    "6.5.0b bebbo=$R/gcc-6.5.0b-bebbo-O2-040.txt" \
-    "gcc 16.2-rc28=$G-rc28-O2-040.txt" \
-    "vbcc=$R/vbcc-20260112-O3-040.txt" \
-    "SAS/C 6.58=$R/sasc-6.58-040-040.txt"
+# The compilers, with the geomeans of results-tables.sh: the name of the CPU's
+# build, the benchmarks to leave out of the geomean and the run of each
+# compiler.
+compilers_skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519
+compilers_chart() {
+    tools/results-chart.py --geomean-skip="$2" -o "results/compilers-$1.svg" \
+        -t "m68k compilers on benchwork-$1, speed relative to gcc 6.5.0b" \
+        "gcc 6.5.0b=$3" "6.5.0b bebbo=$4" "gcc 16.2-rc28=$5" "vbcc=$6" "SAS/C 6.58=$7"
+}
+compilers_chart 040 "$compilers_skip" \
+    "$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt" \
+    "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt"
+compilers_chart 000 "$compilers_skip,math-trans" \
+    "$R/gcc-6.5.0b-O2-000.txt" "$R/gcc-6.5.0b-bebbo-O2-000.txt" \
+    "$R/releases/gcc-16.2-rc28-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
+    "$R/sasc-6.58-000-000.txt"
 
 # The releases, the application workloads apart from the memory and libc
 # groups: each chart has the releases in which one of its benchmarks moves by

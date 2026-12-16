@@ -29,29 +29,40 @@ sizes() { tools/results-sizes.py --results-dir "$R" "$@"; }
 # which the C libraries of SAS/C and gcc 6.5 get wrong. results-table.py
 # fails when a check value differs, which vbcc's miscompiles make expected
 # here: the fixup reads which ones from its stderr.
-compilers=("$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt"
-    "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt")
-{ tools/results-table.py --best \
-    --geomean-skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519 \
-    "6.5.0b[^gcc6]=${compilers[0]}" \
-    "6.5.0b bebbo[^bebbo]=${compilers[1]}" \
-    "16.2-rc28[^rc28]=${compilers[2]}" \
-    "vbcc 2026-01-12[^vbcc]=${compilers[3]}" \
-    "SAS/C 6.58[^sasc]=${compilers[4]}" 2>"$T/compilers.err" ||
-    true; } |
-    sed -E -e 's/^\| (nfs3-[a-z]+) /| \1[^cxx] /' \
-        -e 's/^\| (sha512|aesgcm|chacha20poly1305|x25519) /| \1[^longlong] /' \
-        -e 's/^\| (strtod|printf) /| \1[^libc] /' \
-    >"$T/compilers.raw"
-tools/results-compilers-fixup.py "$T/compilers.raw" "$T/compilers.err" "${compilers[@]}" \
-    >"$T/compilers.md"
+#
+# Takes the name of the table, the benchmarks to leave out of the geomean and
+# the run of each compiler.
+compilers_skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly1305,x25519
+compilers_table() {
+    local name=$1 skip=$2
+    shift 2
+    { tools/results-table.py --best --geomean-skip="$skip" \
+        "6.5.0b[^gcc6]=$1" "6.5.0b bebbo[^bebbo]=$2" "16.2-rc28[^rc28]=$3" \
+        "vbcc 2026-01-12[^vbcc]=$4" "SAS/C 6.58[^sasc]=$5" 2>"$T/$name.err" ||
+        true; } |
+        sed -E -e 's/^\| (nfs3-[a-z]+) /| \1[^cxx] /' \
+            -e 's/^\| (sha512|aesgcm|chacha20poly1305|x25519) /| \1[^longlong] /' \
+            -e 's/^\| (strtod|printf) /| \1[^libc] /' \
+        >"$T/$name.raw"
+    tools/results-compilers-fixup.py "$T/$name.raw" "$T/$name.err" "$skip" "$@" >"$T/$name.md"
+}
+compilers_table compilers "$compilers_skip" \
+    "$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt" \
+    "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt"
 sizes common-{gcc-6.5.0b-O2-040,gcc-6.5.0b-bebbo-O2-040,gcc-16.2-rc28-O2-040,vbcc-20260112-O3-040,sasc-6.58-040-040} |
     sed 's/CODE SIZE\*\*/&[^size]/' >>"$T/compilers.md"
+# SAS/C's soft-float log() is wrong, so math-trans fails too.
+compilers_table compilers-000 "$compilers_skip,math-trans" \
+    "$R/gcc-6.5.0b-O2-000.txt" "$R/gcc-6.5.0b-bebbo-O2-000.txt" \
+    "$R/releases/gcc-16.2-rc28-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
+    "$R/sasc-6.58-000-000.txt"
+sed -i 's/^| math-trans /| math-trans[^trans] /' "$T/compilers-000.md"
 tools/common-sizes-table.py --results-dir "$R" \
     "6.5.0b=gcc-6.5.0b-Os-040" "6.5.0b bebbo=gcc-6.5.0b-bebbo-Os-040" \
     "16.2-rc28=gcc-16.2-rc28-Os-040" "vbcc 2026-01-12=vbcc-20260112-Os-040" \
     "SAS/C 6.58=sasc-6.58-Os-040" >"$T/compilers-size.md"
-tools/results-splice.py results/compilers.md "$T/compilers.md" "$T/compilers-size.md"
+tools/results-splice.py results/compilers.md "$T/compilers.md" "$T/compilers-000.md" \
+    "$T/compilers-size.md"
 
 # The releases, run apart with the JSON benchmarks: the application
 # workloads, then the memory and libc groups, each with a geomean of its own.
