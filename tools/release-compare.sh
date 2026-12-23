@@ -71,9 +71,9 @@ fi
 # shellcheck disable=SC2034 # read through the nameref in the loop below
 v000=(--clock-mhz 7.09 --cpu 68000 "${libs[@]}")
 # shellcheck disable=SC2034
-v040=(--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 "${libs[@]}")
+v040=(--clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640 "${libs[@]}")
 # shellcheck disable=SC2034
-v060=(--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait "13.1,9.1" "${libs[@]}")
+v060=(--clock-mhz 50 --cpu 68060 --fpu --cache --mem-wait "13.1,9.1" "${libs[@]}")
 
 # name, CPUFLAGS, OPT, volamos arguments (an array's name)
 configs=(
