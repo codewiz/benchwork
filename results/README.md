@@ -23,14 +23,14 @@
 ### Timing
 
 Every number is the fastest repetition of a benchmark, in milliseconds,
-under [volamos](https://github.com/sidick/volamos) 0.25 with `--clock-mhz`:
+under [volamos](https://github.com/sidick/volamos) 0.28.0 with `--clock-mhz`:
 the emulated time is derived from the CPU's cycle count, so all repetitions
 of a run time the same and host load changes nothing. Each page shows how
 its builds were made and run, above its chart or table, for example:
 
 ```shell
 make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT=-O2
-volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+volamos --clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
 `<toolchain>` is the compiler's installation, and `<Libs>` a directory with
@@ -44,14 +44,17 @@ matches it:
 |---|---|---|
 | 68000 | `--clock-mhz 7.09 --cpu 68000` | `-m68000` |
 | 68030 | `--clock-mhz 25 --cpu 68030 --fpu --cache --mem-wait 480ns,240ns` | `-m68030 -m68881` |
-| 68040 | `--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640` | `-m68040 -m68881` |
-| 68060 | `--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1` | `-m68060 -m68881` |
+| 68040 | `--clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640` | `-m68040 -m68881` |
+| 68060 | `--clock-mhz 50 --cpu 68060 --fpu --cache --mem-wait 13.1,9.1` | `-m68060 -m68881` |
 
-These pages were measured with development versions of volamos, from
-v0.25.0-17-g0e830b1 to v0.25.0-60-gae894f8 (`git describe --tags`). In
-v0.25.0-64-gc0db804, the timings of the 68030, 68040 and 68060 changed, by
-22% in the geomean of the 68040, so its results can't be compared with these.
-Costs in `ns` need v0.25.0-34-g47fabdc or later.
+Code that uses FPU instructions that the 68040 and 68060 don't have also needs
+`--fpsp`: gcc 6.5, gcc 16.2 up to rc17, and soft float on the 68040, whose
+mathieee libraries use them. volamos emulates these instructions in no time.
+
+Each volamos version can have other timings for the 68030, 68040 and 68060, so
+results of different versions can't be compared. The emulators and Emu68 pages
+were measured with versions between 0.25.0 and 0.26.0, in which the 68040's
+geomean is about 22% lower. C runtimes were measured on Amiberry.
 
 The compiler options are those of the release binaries, except for the 68030,
 which has no release binary of its own. The pages that run other builds on a
@@ -76,7 +79,9 @@ few percent, while the geomean barely moves.
 Only each benchmark's work: checking its output and computing the check
 value happen after every repetition, outside the timing.
 
-The check value must be the same for every compiler and setting.
+The check value must be the same for every compiler and setting. The two NFS3
+benchmarks have a second valid one, for soft-float builds that call
+`mathieeesingbas.library`, which rounds some floats wrongly.
 
 ### Reading the tables
 

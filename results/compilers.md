@@ -8,11 +8,18 @@ Each compiler builds Benchwork optimized for speed, for the 68040 and the
 is the last gcc 6.5.0b of AmigaDev. The numbers are in
 [tables on a separate page](compilers-raw.md).
 
-On the 68040, gcc 16.2-rc28 generates the fastest and the smallest code: it
-takes 9.1% less time than the baseline, and its code is 3.4% smaller. bebbo's
-gcc 6.5.0b is second in both, with 6.3% less time and 1.7% smaller code. On
-the 68000, the two are equally fast: gcc 16.2-rc28 takes 9.4% less time than
-the baseline, and bebbo's gcc 9.3%.
+bebbo's gcc 6.5.0b generates the fastest code for the benchmarks that all
+compilers can build: it takes 15.1% less time than the baseline on the 68040,
+and 16.1% less on the 68000. gcc 16.2-rc29 is second, with 12.2% and 13.4%
+less. It generates the smallest code, 3.4% smaller than the baseline; bebbo's
+is 1.7% smaller.
+
+These numbers don't include the benchmarks with 64-bit integers, C++ code,
+`strtod()` and `printf()`, which not every compiler can build or get right. With them,
+gcc 16.2-rc29 takes 1.1% less time than bebbo's gcc on the 68000, and 2.8% more on
+the 68040. On the 68000, it leads in everything that calculates with floats
+(wipeout-tris, NFS3, math-trans, printf), and bebbo's gcc in scene-2d,
+quantize-floyd and zlib.
 
 ## Compilers
 
@@ -23,10 +30,10 @@ the baseline, and bebbo's gcc 9.3%.
   [0a5f82c43](https://github.com/AmigaPorts/gcc/commit/0a5f82c43)
   (2026-11-01).
 - **gcc 6.5.0b bebbo**: gcc 6.5.0b 20261210095225, built from the `amiga6`
-  branch of [bebbo's gcc](https://franke.ms/git/bebbo/gcc) at c2014014d7
-  (2026-12-15) with amiga-gcc 67eb02b, and linked with the prebuilt newlib of
-  amiga-gcc. It has newer 68k cost tables than the baseline.
-- **gcc 16.2-rc28**: `m68k-amigaos-gcc (AmigaDev 16.2-rc28) 16.2.1b
+  branch of [bebbo's gcc](https://franke.ms/git/bebbo/gcc) at 2a73a8d0fb
+  (2026-12-16) with amiga-gcc d6c2f35, and linked with the prebuilt newlib of
+  amiga-gcc. It has newer 68k cost tables and optimizations than the baseline.
+- **gcc 16.2-rc29**: `m68k-amigaos-gcc (AmigaDev 16.2-rc29) 16.2.1b
   20261010182711`, with newlib.
 - **vbcc**: the source release of 2026-01-12 (`vbcc V0.9i pre`) from
   16.2-rc20, with the `vc` driver and libraries from 16.2-rc18.
@@ -59,8 +66,11 @@ These commands build and run the gcc versions:
 
 ```shell
 make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT=-O2
-volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+volamos --clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
+
+The two gcc 6.5 versions also need `--fpsp`, because they use an FPU
+instruction that the 68040 doesn't have. volamos emulates it in no time.
 
 `make vbcc-release` and `make sasc-release` build the vbcc and SAS/C versions
 (see [Building](../README.md#building)), which run with the same volamos

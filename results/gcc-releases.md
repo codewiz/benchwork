@@ -14,7 +14,7 @@ changes that affected performance.
 ## Application workloads
 
 The charts plot the time of each benchmark, so lower is better. They omit
-the releases in which no benchmark changed by more than 1% from the
+the releases in which no benchmark changed by more than 2% from the
 previous release, except the latest one. They also omit rc19, which
 generates the same code as rc20. The vertical axes are logarithmic, so equal
 slopes are equal percentage changes.
@@ -23,10 +23,12 @@ slopes are equal percentage changes.
 
 ```shell
 make CC=<toolchain>/bin/m68k-amigaos-gcc CPUFLAGS="-m68040 -m68881" OPT=-O2
-volamos --clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
+volamos --clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640 --libs-dir <Libs> --stack 65536 -- benchwork REPEAT 1
 ```
 
-![Time of each application workload in the 16.2 releases from rc5 to rc28, in ms](gcc-releases-040.svg)
+The releases up to rc17 also need `--fpsp` (see [Timing](README.md#timing)).
+
+![Time of each application workload in the 16.2 releases from rc5 to rc29, in ms](gcc-releases-040.svg)
 
 ### 68000 (soft-float)
 
@@ -47,7 +49,7 @@ application workloads.
 
 The same runs as the [application workloads](#68040-fpu) on the 68040.
 
-![Time of each memory and C library benchmark in the 16.2 releases from rc5 to rc28, in ms](gcc-releases-memory-040.svg)
+![Time of each memory and C library benchmark in the 16.2 releases from rc5 to rc29, in ms](gcc-releases-memory-040.svg)
 
 ### 68000 (soft-float)
 
@@ -59,12 +61,11 @@ The same runs as the [application workloads](#68000-soft-float) on the 68000.
 
 The charts show the code size (`text`) of a few programs and object files.
 
-rc28 inlines larger functions at `-O2`, which makes Benchwork's object
-files 0.3% larger on the 68040 and 2% on the 68000. benchwork-000 is 3.7%
-smaller than with rc27, because newlib is built with `-Os` for the CPUs
-without an FPU. At `-Os`, Benchwork is 1% smaller on the 68040 and 6% on the
-68000. ODFileSystem, also built with `-Os`, is 0.5% smaller on the 68000, and
-the same size on the 68020. p96cts, built with `-O3`, is 4.3% larger.
+rc29 inlines fewer functions at `-O2` when tuning for the 68000, which makes
+Benchwork's object files 2.9% smaller there. benchwork-000 is also 2.9% smaller,
+and benchwork-040 0.2%. ODFileSystem, built with `-Os`, is 0.4% smaller on the
+68000. On the 68020 and 68040, inline string functions make cJSON.o 0.5% larger, and
+the other sizes are within 0.1% of rc28's.
 
 ### Benchwork and other programs
 
@@ -83,7 +84,7 @@ is built with `-Os`, the default of its ROM version, instead of `-O2`:
 | ODFileSystem | the [CD-ROM filesystem](https://github.com/reinauer/ODFileSystem) v1.0.0-rc1, 68020 version | `-Os -m68020 -msoft-float -mregparm=2` |
 | p96cts[^p96cts] | the [Picasso96 test suite](https://github.com/codewiz/p96cts) v1.2, with libnix | `-O3 -flto -m68020-60` |
 
-![Code size of each program and object in the 16.2 releases from rc5 to rc28, in bytes](gcc-releases-size-040.svg)
+![Code size of each program and object in the 16.2 releases from rc5 to rc29, in bytes](gcc-releases-size-040.svg)
 
 ### 68000 (soft-float)
 
@@ -96,7 +97,9 @@ inlining the 64-bit multiplications made curve25519.o 21% larger and x25519
 
 ## History of notable performance changes
 
-On the 68040 unless otherwise noted:
+On the 68040 unless otherwise noted. The percentages for the 68040 up to rc28 were
+measured when each release came out, with volamos versions that had other timings
+than the one of the tables:
 
 - rc11: LRA is the default register allocator, and small constant-size
   copies are inlined.
@@ -150,6 +153,26 @@ On the 68040 unless otherwise noted:
   - At `-Os`, the workloads take 8.2% less time on the 68040 (x25519 40%,
     quantize-floyd 29%) and 2.2% less on the 68000. memcpy-small takes 28%
     and 22% less.
+- rc29:
+  - On the CPUs without an FPU, float arithmetic and conversions are in libgcc
+    instead of the system's math libraries (AmigaPorts/gcc#347,
+    AmigaPorts/gcc#349). On the 68000, math-trans takes 26% less time,
+    nfs3-project 21%, wipeout-tris 20% and nfs3-clip 16%.
+  - The functions for integer multiplications and divisions are faster and take
+    their arguments in registers (AmigaPorts/gcc#334, AmigaPorts/gcc#343,
+    AmigaPorts/gcc#344). On the 68000, printf takes 22% less time, json-print 19%
+    and scene-2d 9%, and at `-Os` x25519 and chacha20poly1305 37%.
+  - `strlen()`, `strcmp()` and `strncmp()` are inlined (AmigaPorts/gcc#360).
+    json-parse takes 4% less time on the 68040 and 9% on the 68000, and qsort 5% and
+    10%. Dhrystone takes 4% more on the 68040.
+  - From the 68020 on, overlapping `memmove()`s at a known distance are inlined
+    (AmigaPorts/gcc#340). memmove-small takes 65% less time.
+  - Fewer functions are inlined at `-O2` when tuning for the 68000
+    (AmigaPorts/gcc#339), which makes Benchwork 1.7% smaller there.
+  - At `-O2`, the workloads take 6.4% less time on the 68000 and 0.4% less on the
+    68040. At `-Os`, they take 10.8% less on the 68000.
+  - [From rc28 to rc29](https://github.com/codewiz/benchwork-results/tree/main/since-rc28)
+    has the changes of each PR.
 
 [^releases]: The x86_64 Linux tarballs, with newlib, their default runtime.
 [^p96cts]: rc5 cannot build p96cts, because it has no libpng for libnix.

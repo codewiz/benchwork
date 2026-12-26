@@ -7,396 +7,452 @@
 <rect class="s4" x="162" y="8" width="14" height="14" rx="2"/>
 <text class="t big" x="182" y="21">libc</text>
 <line class="grid" x1="64.0" y1="44" x2="64.0" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="129.1" y1="44" x2="129.1" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="194.2" y1="44" x2="194.2" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="259.3" y1="44" x2="259.3" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="324.4" y1="44" x2="324.4" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="389.5" y1="44" x2="389.5" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="454.5" y1="44" x2="454.5" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="519.6" y1="44" x2="519.6" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="584.7" y1="44" x2="584.7" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="649.8" y1="44" x2="649.8" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="714.9" y1="44" x2="714.9" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="119.1" y1="44" x2="119.1" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="174.2" y1="44" x2="174.2" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="229.2" y1="44" x2="229.2" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="284.3" y1="44" x2="284.3" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="339.4" y1="44" x2="339.4" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="394.5" y1="44" x2="394.5" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="449.5" y1="44" x2="449.5" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="504.6" y1="44" x2="504.6" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="559.7" y1="44" x2="559.7" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="614.8" y1="44" x2="614.8" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="669.8" y1="44" x2="669.8" y2="650" stroke-dasharray="3 4"/>
+<line class="grid" x1="724.9" y1="44" x2="724.9" y2="650" stroke-dasharray="3 4"/>
 <line class="grid" x1="780.0" y1="44" x2="780.0" y2="650" stroke-dasharray="3 4"/>
-<line class="grid" x1="64" y1="583.7" x2="780" y2="583.7"/>
-<text class="t axis" x="58" y="587.7" text-anchor="end">50 ms</text>
-<line class="grid" x1="64" y1="508.0" x2="780" y2="508.0"/>
-<text class="t axis" x="58" y="512.0" text-anchor="end">100 ms</text>
-<line class="grid" x1="64" y1="432.2" x2="780" y2="432.2"/>
-<text class="t axis" x="58" y="436.2" text-anchor="end">200 ms</text>
-<line class="grid" x1="64" y1="387.9" x2="780" y2="387.9"/>
-<text class="t axis" x="58" y="391.9" text-anchor="end">300 ms</text>
-<line class="grid" x1="64" y1="332.0" x2="780" y2="332.0"/>
-<text class="t axis" x="58" y="336.0" text-anchor="end">500 ms</text>
-<line class="grid" x1="64" y1="256.3" x2="780" y2="256.3"/>
-<text class="t axis" x="58" y="260.3" text-anchor="end">1000 ms</text>
-<line class="grid" x1="64" y1="180.5" x2="780" y2="180.5"/>
-<text class="t axis" x="58" y="184.5" text-anchor="end">2000 ms</text>
-<line class="grid" x1="64" y1="136.2" x2="780" y2="136.2"/>
-<text class="t axis" x="58" y="140.2" text-anchor="end">3000 ms</text>
-<line class="grid" x1="64" y1="80.4" x2="780" y2="80.4"/>
-<text class="t axis" x="58" y="84.4" text-anchor="end">5 s</text>
+<line class="grid" x1="64" y1="611.4" x2="780" y2="611.4"/>
+<text class="t axis" x="58" y="615.4" text-anchor="end">50 ms</text>
+<line class="grid" x1="64" y1="532.5" x2="780" y2="532.5"/>
+<text class="t axis" x="58" y="536.5" text-anchor="end">100 ms</text>
+<line class="grid" x1="64" y1="453.7" x2="780" y2="453.7"/>
+<text class="t axis" x="58" y="457.7" text-anchor="end">200 ms</text>
+<line class="grid" x1="64" y1="407.5" x2="780" y2="407.5"/>
+<text class="t axis" x="58" y="411.5" text-anchor="end">300 ms</text>
+<line class="grid" x1="64" y1="349.4" x2="780" y2="349.4"/>
+<text class="t axis" x="58" y="353.4" text-anchor="end">500 ms</text>
+<line class="grid" x1="64" y1="270.5" x2="780" y2="270.5"/>
+<text class="t axis" x="58" y="274.5" text-anchor="end">1000 ms</text>
+<line class="grid" x1="64" y1="191.6" x2="780" y2="191.6"/>
+<text class="t axis" x="58" y="195.6" text-anchor="end">2000 ms</text>
+<line class="grid" x1="64" y1="145.5" x2="780" y2="145.5"/>
+<text class="t axis" x="58" y="149.5" text-anchor="end">3000 ms</text>
+<line class="grid" x1="64" y1="87.3" x2="780" y2="87.3"/>
+<text class="t axis" x="58" y="91.3" text-anchor="end">5 s</text>
 <text class="t axis" x="64.0" y="670" text-anchor="middle">rc5</text>
-<text class="t axis" x="129.1" y="670" text-anchor="middle">rc11</text>
-<text class="t axis" x="194.2" y="670" text-anchor="middle">rc12</text>
-<text class="t axis" x="259.3" y="670" text-anchor="middle">rc14</text>
-<text class="t axis" x="324.4" y="670" text-anchor="middle">rc18</text>
-<text class="t axis" x="389.5" y="670" text-anchor="middle">rc20</text>
-<text class="t axis" x="454.5" y="670" text-anchor="middle">rc22</text>
-<text class="t axis" x="519.6" y="670" text-anchor="middle">rc24</text>
-<text class="t axis" x="584.7" y="670" text-anchor="middle">rc25</text>
-<text class="t axis" x="649.8" y="670" text-anchor="middle">rc26</text>
-<text class="t axis" x="714.9" y="670" text-anchor="middle">rc27</text>
-<text class="t axis" x="766.0" y="670" text-anchor="start">rc28</text>
-<path class="k1" d="M64.0,328.9L129.1,327.9L194.2,327.2L259.3,350.5L324.4,350.9L389.5,349.4L454.5,350.5L519.6,346.2L584.7,347.6L649.8,346.0L714.9,346.0L780.0,363.5" fill="none" stroke-width="2" stroke-linejoin="round"><title>dhrystone</title></path>
-<circle class="s1 ring" cx="64.0" cy="328.9" r="4"/>
-<circle cx="64.0" cy="328.9" r="7" fill="transparent"><title>dhrystone rc5: 515 ms, 38860 Dhry/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="327.9" r="4"/>
-<circle cx="129.1" cy="327.9" r="7" fill="transparent"><title>dhrystone rc11: 519 ms, 38502 Dhry/s, -0.92% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="327.2" r="4"/>
-<circle cx="194.2" cy="327.2" r="7" fill="transparent"><title>dhrystone rc12: 523 ms, 38266 Dhry/s, -1.53% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="350.5" r="4"/>
-<circle cx="259.3" cy="350.5" r="7" fill="transparent"><title>dhrystone rc14: 422 ms, 47344 Dhry/s, +21.83% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="350.9" r="4"/>
-<circle cx="324.4" cy="350.9" r="7" fill="transparent"><title>dhrystone rc18: 421 ms, 47524 Dhry/s, +22.29% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="349.4" r="4"/>
-<circle cx="389.5" cy="349.4" r="7" fill="transparent"><title>dhrystone rc20: 426 ms, 46900 Dhry/s, +20.69% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="350.5" r="4"/>
-<circle cx="454.5" cy="350.5" r="7" fill="transparent"><title>dhrystone rc22: 422 ms, 47344 Dhry/s, +21.83% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="346.2" r="4"/>
-<circle cx="519.6" cy="346.2" r="7" fill="transparent"><title>dhrystone rc24: 439 ms, 45533 Dhry/s, +17.17% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="347.6" r="4"/>
-<circle cx="584.7" cy="347.6" r="7" fill="transparent"><title>dhrystone rc25: 434 ms, 46122 Dhry/s, +18.69% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="346.0" r="4"/>
-<circle cx="649.8" cy="346.0" r="7" fill="transparent"><title>dhrystone rc26: 440 ms, 45451 Dhry/s, +16.96% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="346.0" r="4"/>
-<circle cx="714.9" cy="346.0" r="7" fill="transparent"><title>dhrystone rc27: 440 ms, 45450 Dhry/s, +16.96% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="363.5" r="4"/>
-<circle cx="780.0" cy="363.5" r="7" fill="transparent"><title>dhrystone rc28: 375 ms, 53328 Dhry/s, +37.23% speed</title></circle>
-<path class="grid" d="M782,363.5 L790,373.3 h6" fill="none"/>
-<text class="t" x="800" y="377.3">dhrystone</text>
-<path class="k1" d="M64.0,93.4L129.1,99.0L194.2,99.1L259.3,151.1L324.4,151.1L389.5,151.1L454.5,151.0L519.6,151.1L584.7,153.3L649.8,153.4L714.9,153.4L780.0,153.6" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-small</title></path>
-<circle class="s1 ring" cx="64.0" cy="93.4" r="4"/>
-<circle cx="64.0" cy="93.4" r="7" fill="transparent"><title>memcpy-small rc5: 4439 ms, 12023 KB/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="99.0" r="4"/>
-<circle cx="129.1" cy="99.0" r="7" fill="transparent"><title>memcpy-small rc11: 4216 ms, 12658 KB/s, +5.28% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="99.1" r="4"/>
-<circle cx="194.2" cy="99.1" r="7" fill="transparent"><title>memcpy-small rc12: 4210 ms, 12674 KB/s, +5.42% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="151.1" r="4"/>
-<circle cx="259.3" cy="151.1" r="7" fill="transparent"><title>memcpy-small rc14: 2617 ms, 20392 KB/s, +69.62% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="151.1" r="4"/>
-<circle cx="324.4" cy="151.1" r="7" fill="transparent"><title>memcpy-small rc18: 2619 ms, 20378 KB/s, +69.50% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="151.1" r="4"/>
-<circle cx="389.5" cy="151.1" r="7" fill="transparent"><title>memcpy-small rc20: 2619 ms, 20378 KB/s, +69.50% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="151.0" r="4"/>
-<circle cx="454.5" cy="151.0" r="7" fill="transparent"><title>memcpy-small rc22: 2619 ms, 20376 KB/s, +69.48% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="151.1" r="4"/>
-<circle cx="519.6" cy="151.1" r="7" fill="transparent"><title>memcpy-small rc24: 2618 ms, 20385 KB/s, +69.56% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="153.3" r="4"/>
-<circle cx="584.7" cy="153.3" r="7" fill="transparent"><title>memcpy-small rc25: 2565 ms, 20801 KB/s, +73.02% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="153.4" r="4"/>
-<circle cx="649.8" cy="153.4" r="7" fill="transparent"><title>memcpy-small rc26: 2564 ms, 20816 KB/s, +73.14% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="153.4" r="4"/>
-<circle cx="714.9" cy="153.4" r="7" fill="transparent"><title>memcpy-small rc27: 2564 ms, 20816 KB/s, +73.14% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="153.6" r="4"/>
-<circle cx="780.0" cy="153.6" r="7" fill="transparent"><title>memcpy-small rc28: 2557 ms, 20866 KB/s, +73.55% speed</title></circle>
-<path class="grid" d="M782,153.6 L790,153.6 h6" fill="none"/>
-<text class="t" x="800" y="157.6">memcpy-small</text>
-<path class="k1" d="M64.0,84.1L129.1,83.8L194.2,84.1L259.3,88.2L324.4,88.2L389.5,88.2L454.5,88.2L519.6,88.2L584.7,88.2L649.8,88.2L714.9,88.2L780.0,88.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-large</title></path>
-<circle class="s1 ring" cx="64.0" cy="84.1" r="4"/>
-<circle cx="64.0" cy="84.1" r="7" fill="transparent"><title>memcpy-large rc5: 4832 ms, 4750 KB/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="83.8" r="4"/>
-<circle cx="129.1" cy="83.8" r="7" fill="transparent"><title>memcpy-large rc11: 4847 ms, 4736 KB/s, -0.30% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="84.1" r="4"/>
-<circle cx="194.2" cy="84.1" r="7" fill="transparent"><title>memcpy-large rc12: 4832 ms, 4750 KB/s, -0.00% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="88.2" r="4"/>
-<circle cx="259.3" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc14: 4654 ms, 4932 KB/s, +3.82% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="88.2" r="4"/>
-<circle cx="324.4" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc18: 4655 ms, 4931 KB/s, +3.81% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="88.2" r="4"/>
-<circle cx="389.5" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc20: 4655 ms, 4931 KB/s, +3.81% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="88.2" r="4"/>
-<circle cx="454.5" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc22: 4654 ms, 4932 KB/s, +3.82% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="88.2" r="4"/>
-<circle cx="519.6" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc24: 4654 ms, 4932 KB/s, +3.83% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="88.2" r="4"/>
-<circle cx="584.7" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc25: 4654 ms, 4932 KB/s, +3.82% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="88.2" r="4"/>
-<circle cx="649.8" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc26: 4655 ms, 4931 KB/s, +3.82% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="88.2" r="4"/>
-<circle cx="714.9" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc27: 4654 ms, 4932 KB/s, +3.82% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="88.2" r="4"/>
-<circle cx="780.0" cy="88.2" r="7" fill="transparent"><title>memcpy-large rc28: 4654 ms, 4932 KB/s, +3.82% speed</title></circle>
-<path class="grid" d="M782,88.2 L790,88.2 h6" fill="none"/>
-<text class="t" x="800" y="92.2">memcpy-large</text>
-<path class="k1" d="M64.0,177.1L129.1,175.1L194.2,175.6L259.3,175.9L324.4,173.1L389.5,174.6L454.5,174.7L519.6,173.1L584.7,172.4L649.8,176.5L714.9,177.1L780.0,175.1" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-var-small</title></path>
-<circle class="s1 ring" cx="64.0" cy="177.1" r="4"/>
-<circle cx="64.0" cy="177.1" r="7" fill="transparent"><title>memcpy-var-small rc5: 2064 ms, 3637 KB/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="175.1" r="4"/>
-<circle cx="129.1" cy="175.1" r="7" fill="transparent"><title>memcpy-var-small rc11: 2102 ms, 3571 KB/s, -1.83% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="175.6" r="4"/>
-<circle cx="194.2" cy="175.6" r="7" fill="transparent"><title>memcpy-var-small rc12: 2091 ms, 3589 KB/s, -1.32% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="175.9" r="4"/>
-<circle cx="259.3" cy="175.9" r="7" fill="transparent"><title>memcpy-var-small rc14: 2087 ms, 3596 KB/s, -1.13% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="173.1" r="4"/>
-<circle cx="324.4" cy="173.1" r="7" fill="transparent"><title>memcpy-var-small rc18: 2141 ms, 3506 KB/s, -3.61% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="174.6" r="4"/>
-<circle cx="389.5" cy="174.6" r="7" fill="transparent"><title>memcpy-var-small rc20: 2110 ms, 3557 KB/s, -2.22% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="174.7" r="4"/>
-<circle cx="454.5" cy="174.7" r="7" fill="transparent"><title>memcpy-var-small rc22: 2109 ms, 3560 KB/s, -2.13% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="173.1" r="4"/>
-<circle cx="519.6" cy="173.1" r="7" fill="transparent"><title>memcpy-var-small rc24: 2140 ms, 3507 KB/s, -3.59% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="172.4" r="4"/>
-<circle cx="584.7" cy="172.4" r="7" fill="transparent"><title>memcpy-var-small rc25: 2154 ms, 3485 KB/s, -4.19% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="176.5" r="4"/>
-<circle cx="649.8" cy="176.5" r="7" fill="transparent"><title>memcpy-var-small rc26: 2075 ms, 3616 KB/s, -0.58% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="177.1" r="4"/>
-<circle cx="714.9" cy="177.1" r="7" fill="transparent"><title>memcpy-var-small rc27: 2064 ms, 3637 KB/s, -0.00% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="175.1" r="4"/>
-<circle cx="780.0" cy="175.1" r="7" fill="transparent"><title>memcpy-var-small rc28: 2101 ms, 3573 KB/s, -1.76% speed</title></circle>
-<path class="grid" d="M782,175.1 L790,175.1 h6" fill="none"/>
-<text class="t" x="800" y="179.1">memcpy-var-small</text>
-<path class="k1" d="M64.0,54.7L129.1,54.4L194.2,54.6L259.3,54.9L324.4,54.7L389.5,54.5L454.5,54.6L519.6,54.7L584.7,54.8L649.8,54.7L714.9,55.0L780.0,54.6" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-var-large</title></path>
-<circle class="s1 ring" cx="64.0" cy="54.7" r="4"/>
-<circle cx="64.0" cy="54.7" r="7" fill="transparent"><title>memcpy-var-large rc5: 6321 ms, 4739 KB/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="54.4" r="4"/>
-<circle cx="129.1" cy="54.4" r="7" fill="transparent"><title>memcpy-var-large rc11: 6339 ms, 4725 KB/s, -0.29% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="54.6" r="4"/>
-<circle cx="194.2" cy="54.6" r="7" fill="transparent"><title>memcpy-var-large rc12: 6329 ms, 4733 KB/s, -0.13% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="54.9" r="4"/>
-<circle cx="259.3" cy="54.9" r="7" fill="transparent"><title>memcpy-var-large rc14: 6311 ms, 4746 KB/s, +0.15% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="54.7" r="4"/>
-<circle cx="324.4" cy="54.7" r="7" fill="transparent"><title>memcpy-var-large rc18: 6323 ms, 4737 KB/s, -0.03% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="54.5" r="4"/>
-<circle cx="389.5" cy="54.5" r="7" fill="transparent"><title>memcpy-var-large rc20: 6337 ms, 4727 KB/s, -0.26% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="54.6" r="4"/>
-<circle cx="454.5" cy="54.6" r="7" fill="transparent"><title>memcpy-var-large rc22: 6328 ms, 4734 KB/s, -0.11% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="54.7" r="4"/>
-<circle cx="519.6" cy="54.7" r="7" fill="transparent"><title>memcpy-var-large rc24: 6323 ms, 4737 KB/s, -0.04% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="54.8" r="4"/>
-<circle cx="584.7" cy="54.8" r="7" fill="transparent"><title>memcpy-var-large rc25: 6317 ms, 4741 KB/s, +0.06% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="54.7" r="4"/>
-<circle cx="649.8" cy="54.7" r="7" fill="transparent"><title>memcpy-var-large rc26: 6324 ms, 4736 KB/s, -0.06% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="55.0" r="4"/>
-<circle cx="714.9" cy="55.0" r="7" fill="transparent"><title>memcpy-var-large rc27: 6305 ms, 4750 KB/s, +0.24% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="54.6" r="4"/>
-<circle cx="780.0" cy="54.6" r="7" fill="transparent"><title>memcpy-var-large rc28: 6327 ms, 4734 KB/s, -0.09% speed</title></circle>
-<path class="grid" d="M782,54.6 L790,54.6 h6" fill="none"/>
-<text class="t" x="800" y="58.6">memcpy-var-large</text>
-<path class="k1" d="M64.0,234.6L129.1,224.7L194.2,222.5L259.3,240.6L324.4,263.2L389.5,264.9L454.5,264.9L519.6,264.9L584.7,265.4L649.8,266.7L714.9,267.3L780.0,354.9" fill="none" stroke-width="2" stroke-linejoin="round"><title>memmove-small</title></path>
-<circle class="s1 ring" cx="64.0" cy="234.6" r="4"/>
-<circle cx="64.0" cy="234.6" r="7" fill="transparent"><title>memmove-small rc5: 1220 ms, 5738 KB/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="224.7" r="4"/>
-<circle cx="129.1" cy="224.7" r="7" fill="transparent"><title>memmove-small rc11: 1335 ms, 5243 KB/s, -8.63% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="222.5" r="4"/>
-<circle cx="194.2" cy="222.5" r="7" fill="transparent"><title>memmove-small rc12: 1362 ms, 5140 KB/s, -10.43% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="240.6" r="4"/>
-<circle cx="259.3" cy="240.6" r="7" fill="transparent"><title>memmove-small rc14: 1155 ms, 6062 KB/s, +5.65% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="263.2" r="4"/>
-<circle cx="324.4" cy="263.2" r="7" fill="transparent"><title>memmove-small rc18: 939 ms, 7456 KB/s, +29.93% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="264.9" r="4"/>
-<circle cx="389.5" cy="264.9" r="7" fill="transparent"><title>memmove-small rc20: 924 ms, 7574 KB/s, +32.00% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="264.9" r="4"/>
-<circle cx="454.5" cy="264.9" r="7" fill="transparent"><title>memmove-small rc22: 924 ms, 7574 KB/s, +32.00% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="264.9" r="4"/>
-<circle cx="519.6" cy="264.9" r="7" fill="transparent"><title>memmove-small rc24: 924 ms, 7574 KB/s, +32.00% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="265.4" r="4"/>
-<circle cx="584.7" cy="265.4" r="7" fill="transparent"><title>memmove-small rc25: 920 ms, 7611 KB/s, +32.64% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="266.7" r="4"/>
-<circle cx="649.8" cy="266.7" r="7" fill="transparent"><title>memmove-small rc26: 909 ms, 7697 KB/s, +34.14% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="267.3" r="4"/>
-<circle cx="714.9" cy="267.3" r="7" fill="transparent"><title>memmove-small rc27: 904 ms, 7746 KB/s, +34.99% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="354.9" r="4"/>
-<circle cx="780.0" cy="354.9" r="7" fill="transparent"><title>memmove-small rc28: 406 ms, 17251 KB/s, +200.64% speed</title></circle>
-<path class="grid" d="M782,354.9 L790,360.3 h6" fill="none"/>
-<text class="t" x="800" y="364.3">memmove-small</text>
-<path class="k1" d="M64.0,85.8L129.1,85.5L194.2,85.5L259.3,100.4L324.4,160.5L389.5,160.7L454.5,160.8L519.6,160.7L584.7,160.7L649.8,160.7L714.9,160.8L780.0,188.7" fill="none" stroke-width="2" stroke-linejoin="round"><title>memmove-large</title></path>
-<circle class="s1 ring" cx="64.0" cy="85.8" r="4"/>
-<circle cx="64.0" cy="85.8" r="7" fill="transparent"><title>memmove-large rc5: 4756 ms, 6055 KB/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="85.5" r="4"/>
-<circle cx="129.1" cy="85.5" r="7" fill="transparent"><title>memmove-large rc11: 4771 ms, 6037 KB/s, -0.31% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="85.5" r="4"/>
-<circle cx="194.2" cy="85.5" r="7" fill="transparent"><title>memmove-large rc12: 4772 ms, 6036 KB/s, -0.32% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="100.4" r="4"/>
-<circle cx="259.3" cy="100.4" r="7" fill="transparent"><title>memmove-large rc14: 4162 ms, 6919 KB/s, +14.27% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="160.5" r="4"/>
-<circle cx="324.4" cy="160.5" r="7" fill="transparent"><title>memmove-large rc18: 2403 ms, 11987 KB/s, +97.97% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="160.7" r="4"/>
-<circle cx="389.5" cy="160.7" r="7" fill="transparent"><title>memmove-large rc20: 2397 ms, 12017 KB/s, +98.45% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="160.8" r="4"/>
-<circle cx="454.5" cy="160.8" r="7" fill="transparent"><title>memmove-large rc22: 2396 ms, 12022 KB/s, +98.54% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="160.7" r="4"/>
-<circle cx="519.6" cy="160.7" r="7" fill="transparent"><title>memmove-large rc24: 2396 ms, 12018 KB/s, +98.47% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="160.7" r="4"/>
-<circle cx="584.7" cy="160.7" r="7" fill="transparent"><title>memmove-large rc25: 2397 ms, 12017 KB/s, +98.46% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="160.7" r="4"/>
-<circle cx="649.8" cy="160.7" r="7" fill="transparent"><title>memmove-large rc26: 2397 ms, 12015 KB/s, +98.43% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="160.8" r="4"/>
-<circle cx="714.9" cy="160.8" r="7" fill="transparent"><title>memmove-large rc27: 2394 ms, 12028 KB/s, +98.64% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="188.7" r="4"/>
-<circle cx="780.0" cy="188.7" r="7" fill="transparent"><title>memmove-large rc28: 1855 ms, 15524 KB/s, +156.38% speed</title></circle>
-<path class="grid" d="M782,188.7 L790,188.7 h6" fill="none"/>
-<text class="t" x="800" y="192.7">memmove-large</text>
-<path class="k1" d="M64.0,242.4L129.1,240.6L194.2,240.6L259.3,253.8L324.4,253.8L389.5,253.8L454.5,253.8L519.6,253.8L584.7,254.6L649.8,251.9L714.9,251.9L780.0,255.6" fill="none" stroke-width="2" stroke-linejoin="round"><title>sort-long</title></path>
-<circle class="s1 ring" cx="64.0" cy="242.4" r="4"/>
-<circle cx="64.0" cy="242.4" r="7" fill="transparent"><title>sort-long rc5: 1136 ms, 902 sort/s, +0.00% speed</title></circle>
-<circle class="s1 ring" cx="129.1" cy="240.6" r="4"/>
-<circle cx="129.1" cy="240.6" r="7" fill="transparent"><title>sort-long rc11: 1154 ms, 887 sort/s, -1.62% speed</title></circle>
-<circle class="s1 ring" cx="194.2" cy="240.6" r="4"/>
-<circle cx="194.2" cy="240.6" r="7" fill="transparent"><title>sort-long rc12: 1154 ms, 887 sort/s, -1.62% speed</title></circle>
-<circle class="s1 ring" cx="259.3" cy="253.8" r="4"/>
-<circle cx="259.3" cy="253.8" r="7" fill="transparent"><title>sort-long rc14: 1023 ms, 1001 sort/s, +10.98% speed</title></circle>
-<circle class="s1 ring" cx="324.4" cy="253.8" r="4"/>
-<circle cx="324.4" cy="253.8" r="7" fill="transparent"><title>sort-long rc18: 1023 ms, 1001 sort/s, +10.98% speed</title></circle>
-<circle class="s1 ring" cx="389.5" cy="253.8" r="4"/>
-<circle cx="389.5" cy="253.8" r="7" fill="transparent"><title>sort-long rc20: 1023 ms, 1001 sort/s, +10.98% speed</title></circle>
-<circle class="s1 ring" cx="454.5" cy="253.8" r="4"/>
-<circle cx="454.5" cy="253.8" r="7" fill="transparent"><title>sort-long rc22: 1023 ms, 1001 sort/s, +10.98% speed</title></circle>
-<circle class="s1 ring" cx="519.6" cy="253.8" r="4"/>
-<circle cx="519.6" cy="253.8" r="7" fill="transparent"><title>sort-long rc24: 1023 ms, 1001 sort/s, +10.98% speed</title></circle>
-<circle class="s1 ring" cx="584.7" cy="254.6" r="4"/>
-<circle cx="584.7" cy="254.6" r="7" fill="transparent"><title>sort-long rc25: 1016 ms, 1008 sort/s, +11.79% speed</title></circle>
-<circle class="s1 ring" cx="649.8" cy="251.9" r="4"/>
-<circle cx="649.8" cy="251.9" r="7" fill="transparent"><title>sort-long rc26: 1041 ms, 983 sort/s, +9.04% speed</title></circle>
-<circle class="s1 ring" cx="714.9" cy="251.9" r="4"/>
-<circle cx="714.9" cy="251.9" r="7" fill="transparent"><title>sort-long rc27: 1041 ms, 983 sort/s, +9.04% speed</title></circle>
-<circle class="s1 ring" cx="780.0" cy="255.6" r="4"/>
-<circle cx="780.0" cy="255.6" r="7" fill="transparent"><title>sort-long rc28: 1006 ms, 1018 sort/s, +12.88% speed</title></circle>
-<path class="grid" d="M782,255.6 L790,255.6 h6" fill="none"/>
-<text class="t" x="800" y="259.6">sort-long</text>
-<path class="k4" d="M64.0,365.6L129.1,369.9L194.2,369.5L259.3,363.7L324.4,369.6L389.5,368.6L454.5,371.4L519.6,367.1L584.7,370.5L649.8,364.6L714.9,368.3L780.0,366.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>strtod</title></path>
-<circle class="s4 ring" cx="64.0" cy="365.6" r="4"/>
-<circle cx="64.0" cy="365.6" r="7" fill="transparent"><title>strtod rc5: 368 ms, 6119 num/s, +0.00% speed</title></circle>
-<circle class="s4 ring" cx="129.1" cy="369.9" r="4"/>
-<circle cx="129.1" cy="369.9" r="7" fill="transparent"><title>strtod rc11: 354 ms, 6364 num/s, +4.01% speed</title></circle>
-<circle class="s4 ring" cx="194.2" cy="369.5" r="4"/>
-<circle cx="194.2" cy="369.5" r="7" fill="transparent"><title>strtod rc12: 355 ms, 6341 num/s, +3.63% speed</title></circle>
-<circle class="s4 ring" cx="259.3" cy="363.7" r="4"/>
-<circle cx="259.3" cy="363.7" r="7" fill="transparent"><title>strtod rc14: 374 ms, 6014 num/s, -1.72% speed</title></circle>
-<circle class="s4 ring" cx="324.4" cy="369.6" r="4"/>
-<circle cx="324.4" cy="369.6" r="7" fill="transparent"><title>strtod rc18: 355 ms, 6343 num/s, +3.65% speed</title></circle>
-<circle class="s4 ring" cx="389.5" cy="368.6" r="4"/>
-<circle cx="389.5" cy="368.6" r="7" fill="transparent"><title>strtod rc20: 358 ms, 6287 num/s, +2.75% speed</title></circle>
-<circle class="s4 ring" cx="454.5" cy="371.4" r="4"/>
-<circle cx="454.5" cy="371.4" r="7" fill="transparent"><title>strtod rc22: 349 ms, 6448 num/s, +5.38% speed</title></circle>
-<circle class="s4 ring" cx="519.6" cy="367.1" r="4"/>
-<circle cx="519.6" cy="367.1" r="7" fill="transparent"><title>strtod rc24: 363 ms, 6202 num/s, +1.35% speed</title></circle>
-<circle class="s4 ring" cx="584.7" cy="370.5" r="4"/>
-<circle cx="584.7" cy="370.5" r="7" fill="transparent"><title>strtod rc25: 352 ms, 6399 num/s, +4.58% speed</title></circle>
-<circle class="s4 ring" cx="649.8" cy="364.6" r="4"/>
-<circle cx="649.8" cy="364.6" r="7" fill="transparent"><title>strtod rc26: 371 ms, 6059 num/s, -0.97% speed</title></circle>
-<circle class="s4 ring" cx="714.9" cy="368.3" r="4"/>
-<circle cx="714.9" cy="368.3" r="7" fill="transparent"><title>strtod rc27: 359 ms, 6273 num/s, +2.51% speed</title></circle>
-<circle class="s4 ring" cx="780.0" cy="366.2" r="4"/>
-<circle cx="780.0" cy="366.2" r="7" fill="transparent"><title>strtod rc28: 366 ms, 6149 num/s, +0.48% speed</title></circle>
-<path class="grid" d="M782,366.2 L790,386.3 h6" fill="none"/>
-<text class="t" x="800" y="390.3">strtod</text>
-<path class="k4" d="M64.0,291.7L129.1,293.1L194.2,290.2L259.3,290.4L324.4,288.1L389.5,288.8L454.5,297.8L519.6,297.8L584.7,297.0L649.8,297.8L714.9,299.5L780.0,301.9" fill="none" stroke-width="2" stroke-linejoin="round"><title>printf</title></path>
-<circle class="s4 ring" cx="64.0" cy="291.7" r="4"/>
-<circle cx="64.0" cy="291.7" r="7" fill="transparent"><title>printf rc5: 723 ms, 2490 num/s, +0.00% speed</title></circle>
-<circle class="s4 ring" cx="129.1" cy="293.1" r="4"/>
-<circle cx="129.1" cy="293.1" r="7" fill="transparent"><title>printf rc11: 714 ms, 2521 num/s, +1.27% speed</title></circle>
-<circle class="s4 ring" cx="194.2" cy="290.2" r="4"/>
-<circle cx="194.2" cy="290.2" r="7" fill="transparent"><title>printf rc12: 733 ms, 2456 num/s, -1.37% speed</title></circle>
-<circle class="s4 ring" cx="259.3" cy="290.4" r="4"/>
-<circle cx="259.3" cy="290.4" r="7" fill="transparent"><title>printf rc14: 732 ms, 2460 num/s, -1.21% speed</title></circle>
-<circle class="s4 ring" cx="324.4" cy="288.1" r="4"/>
-<circle cx="324.4" cy="288.1" r="7" fill="transparent"><title>printf rc18: 748 ms, 2408 num/s, -3.30% speed</title></circle>
-<circle class="s4 ring" cx="389.5" cy="288.8" r="4"/>
-<circle cx="389.5" cy="288.8" r="7" fill="transparent"><title>printf rc20: 742 ms, 2425 num/s, -2.61% speed</title></circle>
-<circle class="s4 ring" cx="454.5" cy="297.8" r="4"/>
-<circle cx="454.5" cy="297.8" r="7" fill="transparent"><title>printf rc22: 684 ms, 2632 num/s, +5.71% speed</title></circle>
-<circle class="s4 ring" cx="519.6" cy="297.8" r="4"/>
-<circle cx="519.6" cy="297.8" r="7" fill="transparent"><title>printf rc24: 684 ms, 2631 num/s, +5.66% speed</title></circle>
-<circle class="s4 ring" cx="584.7" cy="297.0" r="4"/>
-<circle cx="584.7" cy="297.0" r="7" fill="transparent"><title>printf rc25: 689 ms, 2613 num/s, +4.94% speed</title></circle>
-<circle class="s4 ring" cx="649.8" cy="297.8" r="4"/>
-<circle cx="649.8" cy="297.8" r="7" fill="transparent"><title>printf rc26: 684 ms, 2631 num/s, +5.68% speed</title></circle>
-<circle class="s4 ring" cx="714.9" cy="299.5" r="4"/>
-<circle cx="714.9" cy="299.5" r="7" fill="transparent"><title>printf rc27: 673 ms, 2674 num/s, +7.41% speed</title></circle>
-<circle class="s4 ring" cx="780.0" cy="301.9" r="4"/>
-<circle cx="780.0" cy="301.9" r="7" fill="transparent"><title>printf rc28: 659 ms, 2733 num/s, +9.78% speed</title></circle>
-<path class="grid" d="M782,301.9 L790,301.9 h6" fill="none"/>
-<text class="t" x="800" y="305.9">printf</text>
-<path class="k4" d="M64.0,348.7L129.1,348.8L194.2,347.2L259.3,347.6L324.4,347.6L389.5,347.6L454.5,347.6L519.6,347.1L584.7,347.2L649.8,347.2L714.9,347.2L780.0,347.3" fill="none" stroke-width="2" stroke-linejoin="round"><title>qsort</title></path>
-<circle class="s4 ring" cx="64.0" cy="348.7" r="4"/>
-<circle cx="64.0" cy="348.7" r="7" fill="transparent"><title>qsort rc5: 429 ms, 83883 elem/s, +0.00% speed</title></circle>
-<circle class="s4 ring" cx="129.1" cy="348.8" r="4"/>
-<circle cx="129.1" cy="348.8" r="7" fill="transparent"><title>qsort rc11: 429 ms, 83907 elem/s, +0.03% speed</title></circle>
-<circle class="s4 ring" cx="194.2" cy="347.2" r="4"/>
-<circle cx="194.2" cy="347.2" r="7" fill="transparent"><title>qsort rc12: 435 ms, 82735 elem/s, -1.37% speed</title></circle>
-<circle class="s4 ring" cx="259.3" cy="347.6" r="4"/>
-<circle cx="259.3" cy="347.6" r="7" fill="transparent"><title>qsort rc14: 434 ms, 82982 elem/s, -1.07% speed</title></circle>
-<circle class="s4 ring" cx="324.4" cy="347.6" r="4"/>
-<circle cx="324.4" cy="347.6" r="7" fill="transparent"><title>qsort rc18: 434 ms, 82992 elem/s, -1.06% speed</title></circle>
-<circle class="s4 ring" cx="389.5" cy="347.6" r="4"/>
-<circle cx="389.5" cy="347.6" r="7" fill="transparent"><title>qsort rc20: 434 ms, 82995 elem/s, -1.06% speed</title></circle>
-<circle class="s4 ring" cx="454.5" cy="347.6" r="4"/>
-<circle cx="454.5" cy="347.6" r="7" fill="transparent"><title>qsort rc22: 434 ms, 82985 elem/s, -1.07% speed</title></circle>
-<circle class="s4 ring" cx="519.6" cy="347.1" r="4"/>
-<circle cx="519.6" cy="347.1" r="7" fill="transparent"><title>qsort rc24: 436 ms, 82600 elem/s, -1.53% speed</title></circle>
-<circle class="s4 ring" cx="584.7" cy="347.2" r="4"/>
-<circle cx="584.7" cy="347.2" r="7" fill="transparent"><title>qsort rc25: 435 ms, 82734 elem/s, -1.37% speed</title></circle>
-<circle class="s4 ring" cx="649.8" cy="347.2" r="4"/>
-<circle cx="649.8" cy="347.2" r="7" fill="transparent"><title>qsort rc26: 435 ms, 82736 elem/s, -1.37% speed</title></circle>
-<circle class="s4 ring" cx="714.9" cy="347.2" r="4"/>
-<circle cx="714.9" cy="347.2" r="7" fill="transparent"><title>qsort rc27: 435 ms, 82681 elem/s, -1.43% speed</title></circle>
-<circle class="s4 ring" cx="780.0" cy="347.3" r="4"/>
-<circle cx="780.0" cy="347.3" r="7" fill="transparent"><title>qsort rc28: 435 ms, 82808 elem/s, -1.28% speed</title></circle>
-<path class="grid" d="M782,347.3 L790,347.3 h6" fill="none"/>
-<text class="t" x="800" y="351.3">qsort</text>
-<path class="k4" d="M64.0,574.7L129.1,585.7L194.2,596.4L259.3,599.3L324.4,598.9L389.5,600.4L454.5,626.4L519.6,623.3L584.7,621.3L649.8,612.4L714.9,612.3L780.0,638.5" fill="none" stroke-width="2" stroke-linejoin="round"><title>math-trans</title></path>
-<circle class="s4 ring" cx="64.0" cy="574.7" r="4"/>
-<circle cx="64.0" cy="574.7" r="7" fill="transparent"><title>math-trans rc5: 54.3 ms, 14145 call/s, +0.00% speed</title></circle>
-<circle class="s4 ring" cx="129.1" cy="585.7" r="4"/>
-<circle cx="129.1" cy="585.7" r="7" fill="transparent"><title>math-trans rc11: 49.1 ms, 15634 call/s, +10.52% speed</title></circle>
-<circle class="s4 ring" cx="194.2" cy="596.4" r="4"/>
-<circle cx="194.2" cy="596.4" r="7" fill="transparent"><title>math-trans rc12: 44.5 ms, 17244 call/s, +21.91% speed</title></circle>
-<circle class="s4 ring" cx="259.3" cy="599.3" r="4"/>
-<circle cx="259.3" cy="599.3" r="7" fill="transparent"><title>math-trans rc14: 43.4 ms, 17715 call/s, +25.23% speed</title></circle>
-<circle class="s4 ring" cx="324.4" cy="598.9" r="4"/>
-<circle cx="324.4" cy="598.9" r="7" fill="transparent"><title>math-trans rc18: 43.5 ms, 17641 call/s, +24.71% speed</title></circle>
-<circle class="s4 ring" cx="389.5" cy="600.4" r="4"/>
-<circle cx="389.5" cy="600.4" r="7" fill="transparent"><title>math-trans rc20: 42.9 ms, 17886 call/s, +26.44% speed</title></circle>
-<circle class="s4 ring" cx="454.5" cy="626.4" r="4"/>
-<circle cx="454.5" cy="626.4" r="7" fill="transparent"><title>math-trans rc22: 33.8 ms, 22698 call/s, +60.46% speed</title></circle>
-<circle class="s4 ring" cx="519.6" cy="623.3" r="4"/>
-<circle cx="519.6" cy="623.3" r="7" fill="transparent"><title>math-trans rc24: 34.8 ms, 22055 call/s, +55.92% speed</title></circle>
-<circle class="s4 ring" cx="584.7" cy="621.3" r="4"/>
-<circle cx="584.7" cy="621.3" r="7" fill="transparent"><title>math-trans rc25: 35.4 ms, 21669 call/s, +53.19% speed</title></circle>
-<circle class="s4 ring" cx="649.8" cy="612.4" r="4"/>
-<circle cx="649.8" cy="612.4" r="7" fill="transparent"><title>math-trans rc26: 38.5 ms, 19960 call/s, +41.11% speed</title></circle>
-<circle class="s4 ring" cx="714.9" cy="612.3" r="4"/>
-<circle cx="714.9" cy="612.3" r="7" fill="transparent"><title>math-trans rc27: 38.5 ms, 19942 call/s, +40.98% speed</title></circle>
-<circle class="s4 ring" cx="780.0" cy="638.5" r="4"/>
-<circle cx="780.0" cy="638.5" r="7" fill="transparent"><title>math-trans rc28: 30.3 ms, 25349 call/s, +79.20% speed</title></circle>
-<path class="grid" d="M782,638.5 L790,638.5 h6" fill="none"/>
-<text class="t" x="800" y="642.5">math-trans</text>
-<path class="ref" d="M64.0,240.1L129.1,240.7L194.2,241.1L259.3,251.4L324.4,258.3L389.5,258.5L454.5,261.8L519.6,260.7L584.7,261.1L649.8,260.0L714.9,260.6L780.0,274.0" fill="none" stroke-width="3" stroke-linejoin="round"><title>geomean</title></path>
-<circle class="dot ring" cx="64.0" cy="240.1" r="4"/>
-<circle cx="64.0" cy="240.1" r="7" fill="transparent"><title>geomean rc5: 1159 ms, +0.00% speed</title></circle>
-<circle class="dot ring" cx="129.1" cy="240.7" r="4"/>
-<circle cx="129.1" cy="240.7" r="7" fill="transparent"><title>geomean rc11: 1153 ms, +0.51% speed</title></circle>
-<circle class="dot ring" cx="194.2" cy="241.1" r="4"/>
-<circle cx="194.2" cy="241.1" r="7" fill="transparent"><title>geomean rc12: 1149 ms, +0.83% speed</title></circle>
-<circle class="dot ring" cx="259.3" cy="251.4" r="4"/>
-<circle cx="259.3" cy="251.4" r="7" fill="transparent"><title>geomean rc14: 1046 ms, +10.80% speed</title></circle>
-<circle class="dot ring" cx="324.4" cy="258.3" r="4"/>
-<circle cx="324.4" cy="258.3" r="7" fill="transparent"><title>geomean rc18: 982 ms, +18.05% speed</title></circle>
-<circle class="dot ring" cx="389.5" cy="258.5" r="4"/>
-<circle cx="389.5" cy="258.5" r="7" fill="transparent"><title>geomean rc20: 979 ms, +18.33% speed</title></circle>
-<circle class="dot ring" cx="454.5" cy="261.8" r="4"/>
-<circle cx="454.5" cy="261.8" r="7" fill="transparent"><title>geomean rc22: 951 ms, +21.91% speed</title></circle>
-<circle class="dot ring" cx="519.6" cy="260.7" r="4"/>
-<circle cx="519.6" cy="260.7" r="7" fill="transparent"><title>geomean rc24: 961 ms, +20.64% speed</title></circle>
-<circle class="dot ring" cx="584.7" cy="261.1" r="4"/>
-<circle cx="584.7" cy="261.1" r="7" fill="transparent"><title>geomean rc25: 957 ms, +21.13% speed</title></circle>
-<circle class="dot ring" cx="649.8" cy="260.0" r="4"/>
-<circle cx="649.8" cy="260.0" r="7" fill="transparent"><title>geomean rc26: 967 ms, +19.90% speed</title></circle>
-<circle class="dot ring" cx="714.9" cy="260.6" r="4"/>
-<circle cx="714.9" cy="260.6" r="7" fill="transparent"><title>geomean rc27: 961 ms, +20.56% speed</title></circle>
-<circle class="dot ring" cx="780.0" cy="274.0" r="4"/>
-<circle cx="780.0" cy="274.0" r="7" fill="transparent"><title>geomean rc28: 850 ms, +36.33% speed</title></circle>
-<path class="grid" d="M782,274.0 L790,274.0 h6" fill="none"/>
-<text class="t name" x="800" y="278.0">geomean</text>
+<text class="t axis" x="119.1" y="670" text-anchor="middle">rc11</text>
+<text class="t axis" x="174.2" y="670" text-anchor="middle">rc12</text>
+<text class="t axis" x="229.2" y="670" text-anchor="middle">rc14</text>
+<text class="t axis" x="284.3" y="670" text-anchor="middle">rc17</text>
+<text class="t axis" x="339.4" y="670" text-anchor="middle">rc18</text>
+<text class="t axis" x="394.5" y="670" text-anchor="middle">rc20</text>
+<text class="t axis" x="449.5" y="670" text-anchor="middle">rc22</text>
+<text class="t axis" x="504.6" y="670" text-anchor="middle">rc24</text>
+<text class="t axis" x="559.7" y="670" text-anchor="middle">rc25</text>
+<text class="t axis" x="614.8" y="670" text-anchor="middle">rc26</text>
+<text class="t axis" x="669.8" y="670" text-anchor="middle">rc27</text>
+<text class="t axis" x="724.9" y="670" text-anchor="middle">rc28</text>
+<text class="t axis" x="766.0" y="670" text-anchor="start">rc29</text>
+<path class="k1" d="M64.0,337.2L119.1,336.1L174.2,335.9L229.2,359.1L284.3,359.9L339.4,359.3L394.5,359.1L449.5,358.9L504.6,355.5L559.7,356.9L614.8,354.2L669.8,354.2L724.9,373.5L780.0,368.6" fill="none" stroke-width="2" stroke-linejoin="round"><title>dhrystone</title></path>
+<circle class="s1 ring" cx="64.0" cy="337.2" r="4"/>
+<circle cx="64.0" cy="337.2" r="7" fill="transparent"><title>dhrystone rc5: 556 ms, 35954 Dhry/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="336.1" r="4"/>
+<circle cx="119.1" cy="336.1" r="7" fill="transparent"><title>dhrystone rc11: 562 ms, 35596 Dhry/s, -1.00% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="335.9" r="4"/>
+<circle cx="174.2" cy="335.9" r="7" fill="transparent"><title>dhrystone rc12: 563 ms, 35546 Dhry/s, -1.13% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="359.1" r="4"/>
+<circle cx="229.2" cy="359.1" r="7" fill="transparent"><title>dhrystone rc14: 459 ms, 43551 Dhry/s, +21.13% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="359.9" r="4"/>
+<circle cx="284.3" cy="359.9" r="7" fill="transparent"><title>dhrystone rc17: 456 ms, 43856 Dhry/s, +21.98% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="359.3" r="4"/>
+<circle cx="339.4" cy="359.3" r="7" fill="transparent"><title>dhrystone rc18: 458 ms, 43627 Dhry/s, +21.34% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="359.1" r="4"/>
+<circle cx="394.5" cy="359.1" r="7" fill="transparent"><title>dhrystone rc20: 459 ms, 43550 Dhry/s, +21.13% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="358.9" r="4"/>
+<circle cx="449.5" cy="358.9" r="7" fill="transparent"><title>dhrystone rc22: 460 ms, 43475 Dhry/s, +20.92% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="355.5" r="4"/>
+<circle cx="504.6" cy="355.5" r="7" fill="transparent"><title>dhrystone rc24: 474 ms, 42226 Dhry/s, +17.44% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="356.9" r="4"/>
+<circle cx="559.7" cy="356.9" r="7" fill="transparent"><title>dhrystone rc25: 468 ms, 42731 Dhry/s, +18.85% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="354.2" r="4"/>
+<circle cx="614.8" cy="354.2" r="7" fill="transparent"><title>dhrystone rc26: 479 ms, 41733 Dhry/s, +16.07% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="354.2" r="4"/>
+<circle cx="669.8" cy="354.2" r="7" fill="transparent"><title>dhrystone rc27: 479 ms, 41733 Dhry/s, +16.07% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="373.5" r="4"/>
+<circle cx="724.9" cy="373.5" r="7" fill="transparent"><title>dhrystone rc28: 405 ms, 49427 Dhry/s, +37.47% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="368.6" r="4"/>
+<circle cx="780.0" cy="368.6" r="7" fill="transparent"><title>dhrystone rc29: 422 ms, 47366 Dhry/s, +31.74% speed</title></circle>
+<path class="grid" d="M782,368.6 L790,386.0 h6" fill="none"/>
+<text class="t" x="800" y="390.0">dhrystone</text>
+<path class="k1" d="M64.0,80.8L119.1,86.8L174.2,87.2L229.2,126.0L284.3,126.3L339.4,126.0L394.5,126.3L449.5,126.0L504.6,126.3L559.7,129.5L614.8,129.1L669.8,129.1L724.9,129.1L780.0,129.5" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-small</title></path>
+<circle class="s1 ring" cx="64.0" cy="80.8" r="4"/>
+<circle cx="64.0" cy="80.8" r="7" fill="transparent"><title>memcpy-small rc5: 5296 ms, 10076 KB/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="86.8" r="4"/>
+<circle cx="119.1" cy="86.8" r="7" fill="transparent"><title>memcpy-small rc11: 5025 ms, 10619 KB/s, +5.38% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="87.2" r="4"/>
+<circle cx="174.2" cy="87.2" r="7" fill="transparent"><title>memcpy-small rc12: 5005 ms, 10663 KB/s, +5.82% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="126.0" r="4"/>
+<circle cx="229.2" cy="126.0" r="7" fill="transparent"><title>memcpy-small rc14: 3559 ms, 14992 KB/s, +48.78% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="126.3" r="4"/>
+<circle cx="284.3" cy="126.3" r="7" fill="transparent"><title>memcpy-small rc17: 3549 ms, 15034 KB/s, +49.21% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="126.0" r="4"/>
+<circle cx="339.4" cy="126.0" r="7" fill="transparent"><title>memcpy-small rc18: 3561 ms, 14986 KB/s, +48.73% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="126.3" r="4"/>
+<circle cx="394.5" cy="126.3" r="7" fill="transparent"><title>memcpy-small rc20: 3549 ms, 15035 KB/s, +49.21% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="126.0" r="4"/>
+<circle cx="449.5" cy="126.0" r="7" fill="transparent"><title>memcpy-small rc22: 3561 ms, 14985 KB/s, +48.72% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="126.3" r="4"/>
+<circle cx="504.6" cy="126.3" r="7" fill="transparent"><title>memcpy-small rc24: 3549 ms, 15034 KB/s, +49.20% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="129.5" r="4"/>
+<circle cx="559.7" cy="129.5" r="7" fill="transparent"><title>memcpy-small rc25: 3453 ms, 15456 KB/s, +53.39% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="129.1" r="4"/>
+<circle cx="614.8" cy="129.1" r="7" fill="transparent"><title>memcpy-small rc26: 3464 ms, 15405 KB/s, +52.88% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="129.1" r="4"/>
+<circle cx="669.8" cy="129.1" r="7" fill="transparent"><title>memcpy-small rc27: 3464 ms, 15406 KB/s, +52.90% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="129.1" r="4"/>
+<circle cx="724.9" cy="129.1" r="7" fill="transparent"><title>memcpy-small rc28: 3464 ms, 15405 KB/s, +52.89% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="129.5" r="4"/>
+<circle cx="780.0" cy="129.5" r="7" fill="transparent"><title>memcpy-small rc29: 3453 ms, 15456 KB/s, +53.39% speed</title></circle>
+<path class="grid" d="M782,129.5 L790,129.5 h6" fill="none"/>
+<text class="t" x="800" y="133.5">memcpy-small</text>
+<path class="k1" d="M64.0,85.4L119.1,85.7L174.2,85.7L229.2,89.7L284.3,89.7L339.4,89.7L394.5,89.7L449.5,89.7L504.6,89.7L559.7,89.7L614.8,89.7L669.8,89.7L724.9,89.7L780.0,89.7" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-large</title></path>
+<circle class="s1 ring" cx="64.0" cy="85.4" r="4"/>
+<circle cx="64.0" cy="85.4" r="7" fill="transparent"><title>memcpy-large rc5: 5085 ms, 4514 KB/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="85.7" r="4"/>
+<circle cx="119.1" cy="85.7" r="7" fill="transparent"><title>memcpy-large rc11: 5072 ms, 4525 KB/s, +0.26% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="85.7" r="4"/>
+<circle cx="174.2" cy="85.7" r="7" fill="transparent"><title>memcpy-large rc12: 5071 ms, 4526 KB/s, +0.28% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="89.7" r="4"/>
+<circle cx="229.2" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc14: 4899 ms, 4686 KB/s, +3.81% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="89.7" r="4"/>
+<circle cx="284.3" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc17: 4898 ms, 4686 KB/s, +3.82% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="89.7" r="4"/>
+<circle cx="339.4" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc18: 4898 ms, 4686 KB/s, +3.83% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="89.7" r="4"/>
+<circle cx="394.5" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc20: 4898 ms, 4686 KB/s, +3.83% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="89.7" r="4"/>
+<circle cx="449.5" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc22: 4898 ms, 4686 KB/s, +3.82% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="89.7" r="4"/>
+<circle cx="504.6" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc24: 4899 ms, 4686 KB/s, +3.81% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="89.7" r="4"/>
+<circle cx="559.7" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc25: 4898 ms, 4686 KB/s, +3.82% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="89.7" r="4"/>
+<circle cx="614.8" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc26: 4898 ms, 4686 KB/s, +3.82% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="89.7" r="4"/>
+<circle cx="669.8" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc27: 4898 ms, 4686 KB/s, +3.82% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="89.7" r="4"/>
+<circle cx="724.9" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc28: 4898 ms, 4686 KB/s, +3.82% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="89.7" r="4"/>
+<circle cx="780.0" cy="89.7" r="7" fill="transparent"><title>memcpy-large rc29: 4898 ms, 4686 KB/s, +3.82% speed</title></circle>
+<path class="grid" d="M782,89.7 L790,89.7 h6" fill="none"/>
+<text class="t" x="800" y="93.7">memcpy-large</text>
+<path class="k1" d="M64.0,180.4L119.1,179.3L174.2,180.8L229.2,178.8L284.3,181.5L339.4,182.1L394.5,182.1L449.5,180.3L504.6,182.1L559.7,181.7L614.8,182.1L669.8,182.1L724.9,181.9L780.0,182.6" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-var-small</title></path>
+<circle class="s1 ring" cx="64.0" cy="180.4" r="4"/>
+<circle cx="64.0" cy="180.4" r="7" fill="transparent"><title>memcpy-var-small rc5: 2207 ms, 3402 KB/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="179.3" r="4"/>
+<circle cx="119.1" cy="179.3" r="7" fill="transparent"><title>memcpy-var-small rc11: 2228 ms, 3369 KB/s, -0.95% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="180.8" r="4"/>
+<circle cx="174.2" cy="180.8" r="7" fill="transparent"><title>memcpy-var-small rc12: 2199 ms, 3413 KB/s, +0.35% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="178.8" r="4"/>
+<circle cx="229.2" cy="178.8" r="7" fill="transparent"><title>memcpy-var-small rc14: 2239 ms, 3352 KB/s, -1.46% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="181.5" r="4"/>
+<circle cx="284.3" cy="181.5" r="7" fill="transparent"><title>memcpy-var-small rc17: 2186 ms, 3434 KB/s, +0.95% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="182.1" r="4"/>
+<circle cx="339.4" cy="182.1" r="7" fill="transparent"><title>memcpy-var-small rc18: 2174 ms, 3453 KB/s, +1.51% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="182.1" r="4"/>
+<circle cx="394.5" cy="182.1" r="7" fill="transparent"><title>memcpy-var-small rc20: 2174 ms, 3453 KB/s, +1.51% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="180.3" r="4"/>
+<circle cx="449.5" cy="180.3" r="7" fill="transparent"><title>memcpy-var-small rc22: 2209 ms, 3399 KB/s, -0.09% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="182.1" r="4"/>
+<circle cx="504.6" cy="182.1" r="7" fill="transparent"><title>memcpy-var-small rc24: 2174 ms, 3453 KB/s, +1.51% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="181.7" r="4"/>
+<circle cx="559.7" cy="181.7" r="7" fill="transparent"><title>memcpy-var-small rc25: 2182 ms, 3440 KB/s, +1.12% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="182.1" r="4"/>
+<circle cx="614.8" cy="182.1" r="7" fill="transparent"><title>memcpy-var-small rc26: 2174 ms, 3453 KB/s, +1.50% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="182.1" r="4"/>
+<circle cx="669.8" cy="182.1" r="7" fill="transparent"><title>memcpy-var-small rc27: 2174 ms, 3453 KB/s, +1.50% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="181.9" r="4"/>
+<circle cx="724.9" cy="181.9" r="7" fill="transparent"><title>memcpy-var-small rc28: 2178 ms, 3447 KB/s, +1.33% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="182.6" r="4"/>
+<circle cx="780.0" cy="182.6" r="7" fill="transparent"><title>memcpy-var-small rc29: 2166 ms, 3466 KB/s, +1.88% speed</title></circle>
+<path class="grid" d="M782,182.6 L790,182.6 h6" fill="none"/>
+<text class="t" x="800" y="186.6">memcpy-var-small</text>
+<path class="k1" d="M64.0,55.1L119.1,55.2L174.2,55.2L229.2,55.1L284.3,55.4L339.4,55.1L394.5,55.2L449.5,54.9L504.6,55.4L559.7,55.3L614.8,55.4L669.8,55.3L724.9,54.9L780.0,54.8" fill="none" stroke-width="2" stroke-linejoin="round"><title>memcpy-var-large</title></path>
+<circle class="s1 ring" cx="64.0" cy="55.1" r="4"/>
+<circle cx="64.0" cy="55.1" r="7" fill="transparent"><title>memcpy-var-large rc5: 6638 ms, 4513 KB/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="55.2" r="4"/>
+<circle cx="119.1" cy="55.2" r="7" fill="transparent"><title>memcpy-var-large rc11: 6633 ms, 4516 KB/s, +0.07% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="55.2" r="4"/>
+<circle cx="174.2" cy="55.2" r="7" fill="transparent"><title>memcpy-var-large rc12: 6634 ms, 4515 KB/s, +0.06% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="55.1" r="4"/>
+<circle cx="229.2" cy="55.1" r="7" fill="transparent"><title>memcpy-var-large rc14: 6640 ms, 4511 KB/s, -0.03% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="55.4" r="4"/>
+<circle cx="284.3" cy="55.4" r="7" fill="transparent"><title>memcpy-var-large rc17: 6622 ms, 4523 KB/s, +0.24% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="55.1" r="4"/>
+<circle cx="339.4" cy="55.1" r="7" fill="transparent"><title>memcpy-var-large rc18: 6635 ms, 4514 KB/s, +0.04% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="55.2" r="4"/>
+<circle cx="394.5" cy="55.2" r="7" fill="transparent"><title>memcpy-var-large rc20: 6630 ms, 4518 KB/s, +0.12% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="54.9" r="4"/>
+<circle cx="449.5" cy="54.9" r="7" fill="transparent"><title>memcpy-var-large rc22: 6646 ms, 4507 KB/s, -0.13% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="55.4" r="4"/>
+<circle cx="504.6" cy="55.4" r="7" fill="transparent"><title>memcpy-var-large rc24: 6621 ms, 4524 KB/s, +0.25% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="55.3" r="4"/>
+<circle cx="559.7" cy="55.3" r="7" fill="transparent"><title>memcpy-var-large rc25: 6625 ms, 4521 KB/s, +0.19% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="55.4" r="4"/>
+<circle cx="614.8" cy="55.4" r="7" fill="transparent"><title>memcpy-var-large rc26: 6619 ms, 4525 KB/s, +0.28% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="55.3" r="4"/>
+<circle cx="669.8" cy="55.3" r="7" fill="transparent"><title>memcpy-var-large rc27: 6629 ms, 4519 KB/s, +0.14% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="54.9" r="4"/>
+<circle cx="724.9" cy="54.9" r="7" fill="transparent"><title>memcpy-var-large rc28: 6652 ms, 4503 KB/s, -0.22% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="54.8" r="4"/>
+<circle cx="780.0" cy="54.8" r="7" fill="transparent"><title>memcpy-var-large rc29: 6652 ms, 4503 KB/s, -0.22% speed</title></circle>
+<path class="grid" d="M782,54.8 L790,54.8 h6" fill="none"/>
+<text class="t" x="800" y="58.8">memcpy-var-large</text>
+<path class="k1" d="M64.0,238.5L119.1,234.8L174.2,237.6L229.2,236.8L284.3,236.8L339.4,263.5L394.5,264.3L449.5,264.3L504.6,264.3L559.7,264.8L614.8,264.3L669.8,265.7L724.9,350.9L780.0,469.0" fill="none" stroke-width="2" stroke-linejoin="round"><title>memmove-small</title></path>
+<circle class="s1 ring" cx="64.0" cy="238.5" r="4"/>
+<circle cx="64.0" cy="238.5" r="7" fill="transparent"><title>memmove-small rc5: 1325 ms, 5284 KB/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="234.8" r="4"/>
+<circle cx="119.1" cy="234.8" r="7" fill="transparent"><title>memmove-small rc11: 1368 ms, 5115 KB/s, -3.18% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="237.6" r="4"/>
+<circle cx="174.2" cy="237.6" r="7" fill="transparent"><title>memmove-small rc12: 1335 ms, 5243 KB/s, -0.77% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="236.8" r="4"/>
+<circle cx="229.2" cy="236.8" r="7" fill="transparent"><title>memmove-small rc14: 1345 ms, 5206 KB/s, -1.48% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="236.8" r="4"/>
+<circle cx="284.3" cy="236.8" r="7" fill="transparent"><title>memmove-small rc17: 1345 ms, 5206 KB/s, -1.48% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="263.5" r="4"/>
+<circle cx="339.4" cy="263.5" r="7" fill="transparent"><title>memmove-small rc18: 1063 ms, 6584 KB/s, +24.62% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="264.3" r="4"/>
+<circle cx="394.5" cy="264.3" r="7" fill="transparent"><title>memmove-small rc20: 1056 ms, 6628 KB/s, +25.45% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="264.3" r="4"/>
+<circle cx="449.5" cy="264.3" r="7" fill="transparent"><title>memmove-small rc22: 1056 ms, 6628 KB/s, +25.45% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="264.3" r="4"/>
+<circle cx="504.6" cy="264.3" r="7" fill="transparent"><title>memmove-small rc24: 1056 ms, 6628 KB/s, +25.45% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="264.8" r="4"/>
+<circle cx="559.7" cy="264.8" r="7" fill="transparent"><title>memmove-small rc25: 1052 ms, 6657 KB/s, +25.99% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="264.3" r="4"/>
+<circle cx="614.8" cy="264.3" r="7" fill="transparent"><title>memmove-small rc26: 1056 ms, 6628 KB/s, +25.45% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="265.7" r="4"/>
+<circle cx="669.8" cy="265.7" r="7" fill="transparent"><title>memmove-small rc27: 1043 ms, 6710 KB/s, +26.99% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="350.9" r="4"/>
+<circle cx="724.9" cy="350.9" r="7" fill="transparent"><title>memmove-small rc28: 493 ms, 14186 KB/s, +168.49% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="469.0" r="4"/>
+<circle cx="780.0" cy="469.0" r="7" fill="transparent"><title>memmove-small rc29: 175 ms, 40063 KB/s, +658.26% speed</title></circle>
+<path class="grid" d="M782,469.0 L790,469.0 h6" fill="none"/>
+<text class="t" x="800" y="473.0">memmove-small</text>
+<path class="k1" d="M64.0,89.4L119.1,89.3L174.2,89.3L229.2,88.8L284.3,88.8L339.4,159.2L394.5,159.5L449.5,159.4L504.6,159.4L559.7,159.5L614.8,159.3L669.8,159.5L724.9,183.3L780.0,183.5" fill="none" stroke-width="2" stroke-linejoin="round"><title>memmove-large</title></path>
+<circle class="s1 ring" cx="64.0" cy="89.4" r="4"/>
+<circle cx="64.0" cy="89.4" r="7" fill="transparent"><title>memmove-large rc5: 4908 ms, 5868 KB/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="89.3" r="4"/>
+<circle cx="119.1" cy="89.3" r="7" fill="transparent"><title>memmove-large rc11: 4916 ms, 5858 KB/s, -0.16% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="89.3" r="4"/>
+<circle cx="174.2" cy="89.3" r="7" fill="transparent"><title>memmove-large rc12: 4916 ms, 5858 KB/s, -0.16% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="88.8" r="4"/>
+<circle cx="229.2" cy="88.8" r="7" fill="transparent"><title>memmove-large rc14: 4934 ms, 5837 KB/s, -0.53% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="88.8" r="4"/>
+<circle cx="284.3" cy="88.8" r="7" fill="transparent"><title>memmove-large rc17: 4934 ms, 5837 KB/s, -0.53% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="159.2" r="4"/>
+<circle cx="339.4" cy="159.2" r="7" fill="transparent"><title>memmove-large rc18: 2659 ms, 10831 KB/s, +84.59% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="159.5" r="4"/>
+<circle cx="394.5" cy="159.5" r="7" fill="transparent"><title>memmove-large rc20: 2653 ms, 10855 KB/s, +85.00% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="159.4" r="4"/>
+<circle cx="449.5" cy="159.4" r="7" fill="transparent"><title>memmove-large rc22: 2654 ms, 10852 KB/s, +84.94% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="159.4" r="4"/>
+<circle cx="504.6" cy="159.4" r="7" fill="transparent"><title>memmove-large rc24: 2655 ms, 10848 KB/s, +84.88% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="159.5" r="4"/>
+<circle cx="559.7" cy="159.5" r="7" fill="transparent"><title>memmove-large rc25: 2653 ms, 10855 KB/s, +84.99% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="159.3" r="4"/>
+<circle cx="614.8" cy="159.3" r="7" fill="transparent"><title>memmove-large rc26: 2656 ms, 10844 KB/s, +84.80% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="159.5" r="4"/>
+<circle cx="669.8" cy="159.5" r="7" fill="transparent"><title>memmove-large rc27: 2651 ms, 10863 KB/s, +85.13% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="183.3" r="4"/>
+<circle cx="724.9" cy="183.3" r="7" fill="transparent"><title>memmove-large rc28: 2151 ms, 13391 KB/s, +128.21% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="183.5" r="4"/>
+<circle cx="780.0" cy="183.5" r="7" fill="transparent"><title>memmove-large rc29: 2149 ms, 13404 KB/s, +128.43% speed</title></circle>
+<path class="grid" d="M782,183.5 L790,195.6 h6" fill="none"/>
+<text class="t" x="800" y="199.6">memmove-large</text>
+<path class="k1" d="M64.0,252.9L119.1,251.8L174.2,251.8L229.2,268.4L284.3,268.4L339.4,268.4L394.5,268.4L449.5,268.4L504.6,268.4L559.7,269.2L614.8,265.3L669.8,265.3L724.9,269.2L780.0,269.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>sort-long</title></path>
+<circle class="s1 ring" cx="64.0" cy="252.9" r="4"/>
+<circle cx="64.0" cy="252.9" r="7" fill="transparent"><title>sort-long rc5: 1167 ms, 877 sort/s, +0.00% speed</title></circle>
+<circle class="s1 ring" cx="119.1" cy="251.8" r="4"/>
+<circle cx="119.1" cy="251.8" r="7" fill="transparent"><title>sort-long rc11: 1178 ms, 869 sort/s, -0.96% speed</title></circle>
+<circle class="s1 ring" cx="174.2" cy="251.8" r="4"/>
+<circle cx="174.2" cy="251.8" r="7" fill="transparent"><title>sort-long rc12: 1178 ms, 869 sort/s, -0.96% speed</title></circle>
+<circle class="s1 ring" cx="229.2" cy="268.4" r="4"/>
+<circle cx="229.2" cy="268.4" r="7" fill="transparent"><title>sort-long rc14: 1019 ms, 1005 sort/s, +14.54% speed</title></circle>
+<circle class="s1 ring" cx="284.3" cy="268.4" r="4"/>
+<circle cx="284.3" cy="268.4" r="7" fill="transparent"><title>sort-long rc17: 1019 ms, 1005 sort/s, +14.54% speed</title></circle>
+<circle class="s1 ring" cx="339.4" cy="268.4" r="4"/>
+<circle cx="339.4" cy="268.4" r="7" fill="transparent"><title>sort-long rc18: 1019 ms, 1005 sort/s, +14.54% speed</title></circle>
+<circle class="s1 ring" cx="394.5" cy="268.4" r="4"/>
+<circle cx="394.5" cy="268.4" r="7" fill="transparent"><title>sort-long rc20: 1019 ms, 1005 sort/s, +14.54% speed</title></circle>
+<circle class="s1 ring" cx="449.5" cy="268.4" r="4"/>
+<circle cx="449.5" cy="268.4" r="7" fill="transparent"><title>sort-long rc22: 1019 ms, 1005 sort/s, +14.54% speed</title></circle>
+<circle class="s1 ring" cx="504.6" cy="268.4" r="4"/>
+<circle cx="504.6" cy="268.4" r="7" fill="transparent"><title>sort-long rc24: 1019 ms, 1005 sort/s, +14.54% speed</title></circle>
+<circle class="s1 ring" cx="559.7" cy="269.2" r="4"/>
+<circle cx="559.7" cy="269.2" r="7" fill="transparent"><title>sort-long rc25: 1012 ms, 1012 sort/s, +15.38% speed</title></circle>
+<circle class="s1 ring" cx="614.8" cy="265.3" r="4"/>
+<circle cx="614.8" cy="265.3" r="7" fill="transparent"><title>sort-long rc26: 1047 ms, 978 sort/s, +11.52% speed</title></circle>
+<circle class="s1 ring" cx="669.8" cy="265.3" r="4"/>
+<circle cx="669.8" cy="265.3" r="7" fill="transparent"><title>sort-long rc27: 1047 ms, 978 sort/s, +11.52% speed</title></circle>
+<circle class="s1 ring" cx="724.9" cy="269.2" r="4"/>
+<circle cx="724.9" cy="269.2" r="7" fill="transparent"><title>sort-long rc28: 1011 ms, 1013 sort/s, +15.42% speed</title></circle>
+<circle class="s1 ring" cx="780.0" cy="269.2" r="4"/>
+<circle cx="780.0" cy="269.2" r="7" fill="transparent"><title>sort-long rc29: 1011 ms, 1013 sort/s, +15.42% speed</title></circle>
+<path class="grid" d="M782,269.2 L790,269.2 h6" fill="none"/>
+<text class="t" x="800" y="273.2">sort-long</text>
+<path class="k4" d="M64.0,372.4L119.1,375.0L174.2,375.5L229.2,368.8L284.3,367.9L339.4,370.7L394.5,370.5L449.5,369.3L504.6,369.8L559.7,370.0L614.8,363.2L669.8,367.8L724.9,364.6L780.0,366.7" fill="none" stroke-width="2" stroke-linejoin="round"><title>strtod</title></path>
+<circle class="s4 ring" cx="64.0" cy="372.4" r="4"/>
+<circle cx="64.0" cy="372.4" r="7" fill="transparent"><title>strtod rc5: 408 ms, 5509 num/s, +0.00% speed</title></circle>
+<circle class="s4 ring" cx="119.1" cy="375.0" r="4"/>
+<circle cx="119.1" cy="375.0" r="7" fill="transparent"><title>strtod rc11: 399 ms, 5634 num/s, +2.26% speed</title></circle>
+<circle class="s4 ring" cx="174.2" cy="375.5" r="4"/>
+<circle cx="174.2" cy="375.5" r="7" fill="transparent"><title>strtod rc12: 397 ms, 5661 num/s, +2.76% speed</title></circle>
+<circle class="s4 ring" cx="229.2" cy="368.8" r="4"/>
+<circle cx="229.2" cy="368.8" r="7" fill="transparent"><title>strtod rc14: 422 ms, 5337 num/s, -3.12% speed</title></circle>
+<circle class="s4 ring" cx="284.3" cy="367.9" r="4"/>
+<circle cx="284.3" cy="367.9" r="7" fill="transparent"><title>strtod rc17: 425 ms, 5297 num/s, -3.85% speed</title></circle>
+<circle class="s4 ring" cx="339.4" cy="370.7" r="4"/>
+<circle cx="339.4" cy="370.7" r="7" fill="transparent"><title>strtod rc18: 415 ms, 5427 num/s, -1.50% speed</title></circle>
+<circle class="s4 ring" cx="394.5" cy="370.5" r="4"/>
+<circle cx="394.5" cy="370.5" r="7" fill="transparent"><title>strtod rc20: 415 ms, 5416 num/s, -1.70% speed</title></circle>
+<circle class="s4 ring" cx="449.5" cy="369.3" r="4"/>
+<circle cx="449.5" cy="369.3" r="7" fill="transparent"><title>strtod rc22: 420 ms, 5363 num/s, -2.66% speed</title></circle>
+<circle class="s4 ring" cx="504.6" cy="369.8" r="4"/>
+<circle cx="504.6" cy="369.8" r="7" fill="transparent"><title>strtod rc24: 418 ms, 5387 num/s, -2.23% speed</title></circle>
+<circle class="s4 ring" cx="559.7" cy="370.0" r="4"/>
+<circle cx="559.7" cy="370.0" r="7" fill="transparent"><title>strtod rc25: 417 ms, 5396 num/s, -2.06% speed</title></circle>
+<circle class="s4 ring" cx="614.8" cy="363.2" r="4"/>
+<circle cx="614.8" cy="363.2" r="7" fill="transparent"><title>strtod rc26: 443 ms, 5082 num/s, -7.76% speed</title></circle>
+<circle class="s4 ring" cx="669.8" cy="367.8" r="4"/>
+<circle cx="669.8" cy="367.8" r="7" fill="transparent"><title>strtod rc27: 425 ms, 5289 num/s, -3.99% speed</title></circle>
+<circle class="s4 ring" cx="724.9" cy="364.6" r="4"/>
+<circle cx="724.9" cy="364.6" r="7" fill="transparent"><title>strtod rc28: 437 ms, 5145 num/s, -6.61% speed</title></circle>
+<circle class="s4 ring" cx="780.0" cy="366.7" r="4"/>
+<circle cx="780.0" cy="366.7" r="7" fill="transparent"><title>strtod rc29: 429 ms, 5240 num/s, -4.89% speed</title></circle>
+<path class="grid" d="M782,366.7 L790,373.0 h6" fill="none"/>
+<text class="t" x="800" y="377.0">strtod</text>
+<path class="k4" d="M64.0,289.3L119.1,292.0L174.2,291.7L229.2,293.5L284.3,291.6L339.4,284.5L394.5,285.9L449.5,294.4L504.6,292.8L559.7,293.3L614.8,294.9L669.8,294.1L724.9,296.3L780.0,294.3" fill="none" stroke-width="2" stroke-linejoin="round"><title>printf</title></path>
+<circle class="s4 ring" cx="64.0" cy="289.3" r="4"/>
+<circle cx="64.0" cy="289.3" r="7" fill="transparent"><title>printf rc5: 847 ms, 2124 num/s, +0.00% speed</title></circle>
+<circle class="s4 ring" cx="119.1" cy="292.0" r="4"/>
+<circle cx="119.1" cy="292.0" r="7" fill="transparent"><title>printf rc11: 828 ms, 2175 num/s, +2.38% speed</title></circle>
+<circle class="s4 ring" cx="174.2" cy="291.7" r="4"/>
+<circle cx="174.2" cy="291.7" r="7" fill="transparent"><title>printf rc12: 830 ms, 2168 num/s, +2.05% speed</title></circle>
+<circle class="s4 ring" cx="229.2" cy="293.5" r="4"/>
+<circle cx="229.2" cy="293.5" r="7" fill="transparent"><title>printf rc14: 817 ms, 2203 num/s, +3.71% speed</title></circle>
+<circle class="s4 ring" cx="284.3" cy="291.6" r="4"/>
+<circle cx="284.3" cy="291.6" r="7" fill="transparent"><title>printf rc17: 830 ms, 2168 num/s, +2.04% speed</title></circle>
+<circle class="s4 ring" cx="339.4" cy="284.5" r="4"/>
+<circle cx="339.4" cy="284.5" r="7" fill="transparent"><title>printf rc18: 884 ms, 2036 num/s, -4.16% speed</title></circle>
+<circle class="s4 ring" cx="394.5" cy="285.9" r="4"/>
+<circle cx="394.5" cy="285.9" r="7" fill="transparent"><title>printf rc20: 873 ms, 2062 num/s, -2.95% speed</title></circle>
+<circle class="s4 ring" cx="449.5" cy="294.4" r="4"/>
+<circle cx="449.5" cy="294.4" r="7" fill="transparent"><title>printf rc22: 810 ms, 2222 num/s, +4.58% speed</title></circle>
+<circle class="s4 ring" cx="504.6" cy="292.8" r="4"/>
+<circle cx="504.6" cy="292.8" r="7" fill="transparent"><title>printf rc24: 822 ms, 2190 num/s, +3.10% speed</title></circle>
+<circle class="s4 ring" cx="559.7" cy="293.3" r="4"/>
+<circle cx="559.7" cy="293.3" r="7" fill="transparent"><title>printf rc25: 819 ms, 2199 num/s, +3.50% speed</title></circle>
+<circle class="s4 ring" cx="614.8" cy="294.9" r="4"/>
+<circle cx="614.8" cy="294.9" r="7" fill="transparent"><title>printf rc26: 807 ms, 2230 num/s, +4.98% speed</title></circle>
+<circle class="s4 ring" cx="669.8" cy="294.1" r="4"/>
+<circle cx="669.8" cy="294.1" r="7" fill="transparent"><title>printf rc27: 813 ms, 2215 num/s, +4.26% speed</title></circle>
+<circle class="s4 ring" cx="724.9" cy="296.3" r="4"/>
+<circle cx="724.9" cy="296.3" r="7" fill="transparent"><title>printf rc28: 797 ms, 2258 num/s, +6.28% speed</title></circle>
+<circle class="s4 ring" cx="780.0" cy="294.3" r="4"/>
+<circle cx="780.0" cy="294.3" r="7" fill="transparent"><title>printf rc29: 811 ms, 2218 num/s, +4.42% speed</title></circle>
+<path class="grid" d="M782,294.3 L790,296.7 h6" fill="none"/>
+<text class="t" x="800" y="300.7">printf</text>
+<path class="k4" d="M64.0,356.6L119.1,356.6L174.2,355.2L229.2,357.0L284.3,357.0L339.4,357.0L394.5,357.0L449.5,357.0L504.6,356.1L559.7,356.3L614.8,356.2L669.8,356.2L724.9,354.6L780.0,360.0" fill="none" stroke-width="2" stroke-linejoin="round"><title>qsort</title></path>
+<circle class="s4 ring" cx="64.0" cy="356.6" r="4"/>
+<circle cx="64.0" cy="356.6" r="7" fill="transparent"><title>qsort rc5: 469 ms, 76708 elem/s, +0.00% speed</title></circle>
+<circle class="s4 ring" cx="119.1" cy="356.6" r="4"/>
+<circle cx="119.1" cy="356.6" r="7" fill="transparent"><title>qsort rc11: 469 ms, 76703 elem/s, -0.01% speed</title></circle>
+<circle class="s4 ring" cx="174.2" cy="355.2" r="4"/>
+<circle cx="174.2" cy="355.2" r="7" fill="transparent"><title>qsort rc12: 475 ms, 75810 elem/s, -1.17% speed</title></circle>
+<circle class="s4 ring" cx="229.2" cy="357.0" r="4"/>
+<circle cx="229.2" cy="357.0" r="7" fill="transparent"><title>qsort rc14: 468 ms, 76981 elem/s, +0.36% speed</title></circle>
+<circle class="s4 ring" cx="284.3" cy="357.0" r="4"/>
+<circle cx="284.3" cy="357.0" r="7" fill="transparent"><title>qsort rc17: 468 ms, 76974 elem/s, +0.35% speed</title></circle>
+<circle class="s4 ring" cx="339.4" cy="357.0" r="4"/>
+<circle cx="339.4" cy="357.0" r="7" fill="transparent"><title>qsort rc18: 468 ms, 76965 elem/s, +0.34% speed</title></circle>
+<circle class="s4 ring" cx="394.5" cy="357.0" r="4"/>
+<circle cx="394.5" cy="357.0" r="7" fill="transparent"><title>qsort rc20: 468 ms, 76959 elem/s, +0.33% speed</title></circle>
+<circle class="s4 ring" cx="449.5" cy="357.0" r="4"/>
+<circle cx="449.5" cy="357.0" r="7" fill="transparent"><title>qsort rc22: 468 ms, 76965 elem/s, +0.34% speed</title></circle>
+<circle class="s4 ring" cx="504.6" cy="356.1" r="4"/>
+<circle cx="504.6" cy="356.1" r="7" fill="transparent"><title>qsort rc24: 471 ms, 76384 elem/s, -0.42% speed</title></circle>
+<circle class="s4 ring" cx="559.7" cy="356.3" r="4"/>
+<circle cx="559.7" cy="356.3" r="7" fill="transparent"><title>qsort rc25: 471 ms, 76497 elem/s, -0.28% speed</title></circle>
+<circle class="s4 ring" cx="614.8" cy="356.2" r="4"/>
+<circle cx="614.8" cy="356.2" r="7" fill="transparent"><title>qsort rc26: 471 ms, 76467 elem/s, -0.31% speed</title></circle>
+<circle class="s4 ring" cx="669.8" cy="356.2" r="4"/>
+<circle cx="669.8" cy="356.2" r="7" fill="transparent"><title>qsort rc27: 471 ms, 76459 elem/s, -0.32% speed</title></circle>
+<circle class="s4 ring" cx="724.9" cy="354.6" r="4"/>
+<circle cx="724.9" cy="354.6" r="7" fill="transparent"><title>qsort rc28: 478 ms, 75374 elem/s, -1.74% speed</title></circle>
+<circle class="s4 ring" cx="780.0" cy="360.0" r="4"/>
+<circle cx="780.0" cy="360.0" r="7" fill="transparent"><title>qsort rc29: 456 ms, 79032 elem/s, +3.03% speed</title></circle>
+<path class="grid" d="M782,360.0 L790,360.0 h6" fill="none"/>
+<text class="t" x="800" y="364.0">qsort</text>
+<path class="k4" d="M64.0,582.5L119.1,587.1L174.2,600.0L229.2,595.8L284.3,599.7L339.4,601.9L394.5,599.0L449.5,622.7L504.6,624.6L559.7,624.3L614.8,619.0L669.8,620.5L724.9,638.0L780.0,636.2" fill="none" stroke-width="2" stroke-linejoin="round"><title>math-trans</title></path>
+<circle class="s4 ring" cx="64.0" cy="582.5" r="4"/>
+<circle cx="64.0" cy="582.5" r="7" fill="transparent"><title>math-trans rc5: 64.4 ms, 11918 call/s, +0.00% speed</title></circle>
+<circle class="s4 ring" cx="119.1" cy="587.1" r="4"/>
+<circle cx="119.1" cy="587.1" r="7" fill="transparent"><title>math-trans rc11: 61.9 ms, 12406 call/s, +4.09% speed</title></circle>
+<circle class="s4 ring" cx="174.2" cy="600.0" r="4"/>
+<circle cx="174.2" cy="600.0" r="7" fill="transparent"><title>math-trans rc12: 55.3 ms, 13896 call/s, +16.59% speed</title></circle>
+<circle class="s4 ring" cx="229.2" cy="595.8" r="4"/>
+<circle cx="229.2" cy="595.8" r="7" fill="transparent"><title>math-trans rc14: 57.4 ms, 13386 call/s, +12.32% speed</title></circle>
+<circle class="s4 ring" cx="284.3" cy="599.7" r="4"/>
+<circle cx="284.3" cy="599.7" r="7" fill="transparent"><title>math-trans rc17: 55.4 ms, 13861 call/s, +16.30% speed</title></circle>
+<circle class="s4 ring" cx="339.4" cy="601.9" r="4"/>
+<circle cx="339.4" cy="601.9" r="7" fill="transparent"><title>math-trans rc18: 54.4 ms, 14128 call/s, +18.54% speed</title></circle>
+<circle class="s4 ring" cx="394.5" cy="599.0" r="4"/>
+<circle cx="394.5" cy="599.0" r="7" fill="transparent"><title>math-trans rc20: 55.8 ms, 13768 call/s, +15.53% speed</title></circle>
+<circle class="s4 ring" cx="449.5" cy="622.7" r="4"/>
+<circle cx="449.5" cy="622.7" r="7" fill="transparent"><title>math-trans rc22: 45.3 ms, 16954 call/s, +42.25% speed</title></circle>
+<circle class="s4 ring" cx="504.6" cy="624.6" r="4"/>
+<circle cx="504.6" cy="624.6" r="7" fill="transparent"><title>math-trans rc24: 44.5 ms, 17248 call/s, +44.72% speed</title></circle>
+<circle class="s4 ring" cx="559.7" cy="624.3" r="4"/>
+<circle cx="559.7" cy="624.3" r="7" fill="transparent"><title>math-trans rc25: 44.7 ms, 17197 call/s, +44.29% speed</title></circle>
+<circle class="s4 ring" cx="614.8" cy="619.0" r="4"/>
+<circle cx="614.8" cy="619.0" r="7" fill="transparent"><title>math-trans rc26: 46.8 ms, 16416 call/s, +37.74% speed</title></circle>
+<circle class="s4 ring" cx="669.8" cy="620.5" r="4"/>
+<circle cx="669.8" cy="620.5" r="7" fill="transparent"><title>math-trans rc27: 46.2 ms, 16641 call/s, +39.63% speed</title></circle>
+<circle class="s4 ring" cx="724.9" cy="638.0" r="4"/>
+<circle cx="724.9" cy="638.0" r="7" fill="transparent"><title>math-trans rc28: 39.6 ms, 19404 call/s, +62.81% speed</title></circle>
+<circle class="s4 ring" cx="780.0" cy="636.2" r="4"/>
+<circle cx="780.0" cy="636.2" r="7" fill="transparent"><title>math-trans rc29: 40.2 ms, 19105 call/s, +60.31% speed</title></circle>
+<path class="grid" d="M782,636.2 L790,636.2 h6" fill="none"/>
+<text class="t" x="800" y="640.2">math-trans</text>
+<path class="ref" d="M64.0,243.4L119.1,244.1L174.2,245.5L229.2,251.5L284.3,251.9L339.4,259.8L394.5,259.7L449.5,262.1L504.6,262.0L559.7,262.5L614.8,261.1L669.8,261.6L724.9,273.8L780.0,283.7" fill="none" stroke-width="3" stroke-linejoin="round"><title>geomean</title></path>
+<circle class="dot ring" cx="64.0" cy="243.4" r="4"/>
+<circle cx="64.0" cy="243.4" r="7" fill="transparent"><title>geomean rc5: 1269 ms, +0.00% speed</title></circle>
+<circle class="dot ring" cx="119.1" cy="244.1" r="4"/>
+<circle cx="119.1" cy="244.1" r="7" fill="transparent"><title>geomean rc11: 1261 ms, +0.66% speed</title></circle>
+<circle class="dot ring" cx="174.2" cy="245.5" r="4"/>
+<circle cx="174.2" cy="245.5" r="7" fill="transparent"><title>geomean rc12: 1246 ms, +1.87% speed</title></circle>
+<circle class="dot ring" cx="229.2" cy="251.5" r="4"/>
+<circle cx="229.2" cy="251.5" r="7" fill="transparent"><title>geomean rc14: 1182 ms, +7.35% speed</title></circle>
+<circle class="dot ring" cx="284.3" cy="251.9" r="4"/>
+<circle cx="284.3" cy="251.9" r="7" fill="transparent"><title>geomean rc17: 1177 ms, +7.78% speed</title></circle>
+<circle class="dot ring" cx="339.4" cy="259.8" r="4"/>
+<circle cx="339.4" cy="259.8" r="7" fill="transparent"><title>geomean rc18: 1099 ms, +15.49% speed</title></circle>
+<circle class="dot ring" cx="394.5" cy="259.7" r="4"/>
+<circle cx="394.5" cy="259.7" r="7" fill="transparent"><title>geomean rc20: 1099 ms, +15.45% speed</title></circle>
+<circle class="dot ring" cx="449.5" cy="262.1" r="4"/>
+<circle cx="449.5" cy="262.1" r="7" fill="transparent"><title>geomean rc22: 1077 ms, +17.87% speed</title></circle>
+<circle class="dot ring" cx="504.6" cy="262.0" r="4"/>
+<circle cx="504.6" cy="262.0" r="7" fill="transparent"><title>geomean rc24: 1077 ms, +17.80% speed</title></circle>
+<circle class="dot ring" cx="559.7" cy="262.5" r="4"/>
+<circle cx="559.7" cy="262.5" r="7" fill="transparent"><title>geomean rc25: 1073 ms, +18.31% speed</title></circle>
+<circle class="dot ring" cx="614.8" cy="261.1" r="4"/>
+<circle cx="614.8" cy="261.1" r="7" fill="transparent"><title>geomean rc26: 1086 ms, +16.80% speed</title></circle>
+<circle class="dot ring" cx="669.8" cy="261.6" r="4"/>
+<circle cx="669.8" cy="261.6" r="7" fill="transparent"><title>geomean rc27: 1081 ms, +17.38% speed</title></circle>
+<circle class="dot ring" cx="724.9" cy="273.8" r="4"/>
+<circle cx="724.9" cy="273.8" r="7" fill="transparent"><title>geomean rc28: 971 ms, +30.67% speed</title></circle>
+<circle class="dot ring" cx="780.0" cy="283.7" r="4"/>
+<circle cx="780.0" cy="283.7" r="7" fill="transparent"><title>geomean rc29: 891 ms, +42.47% speed</title></circle>
+<path class="grid" d="M782,283.7 L790,283.7 h6" fill="none"/>
+<text class="t name" x="800" y="287.7">geomean</text>
 </svg>
