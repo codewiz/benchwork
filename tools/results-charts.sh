@@ -27,14 +27,14 @@ compilers_skip=strtod,printf,nfs3-project,nfs3-clip,sha512,aesgcm,chacha20poly13
 compilers_chart() {
     tools/results-chart.py --geomean-skip="$2" -o "results/compilers-$1.svg" \
         -t "m68k compilers on benchwork-$1, speed relative to AmigaDev's gcc 6.5.0b" \
-        "6.5 AmigaDev=$3" "6.5 bebbo=$4" "16.2-rc28=$5" "vbcc=$6" "SAS/C 6.58=$7"
+        "6.5 AmigaDev=$3" "6.5 bebbo=$4" "16.2-rc29=$5" "vbcc=$6" "SAS/C 6.58=$7"
 }
 compilers_chart 040 "$compilers_skip" \
     "$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt" \
-    "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt"
+    "$G-rc29-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt"
 compilers_chart 000 "$compilers_skip,math-trans" \
     "$R/gcc-6.5.0b-O2-000.txt" "$R/gcc-6.5.0b-bebbo-O2-000.txt" \
-    "$R/releases/gcc-16.2-rc28-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
+    "$R/releases/gcc-16.2-rc29-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
     "$R/sasc-6.58-000-000.txt"
 # Their code sizes when optimizing for size, the totals of the table.
 common_size() { awk 'NR == 1 { print $2 }' "$R/sizes/common-$1"; }
@@ -42,13 +42,13 @@ tools/results-chart.py --sizes -o results/compilers-size-040.svg \
     -t "Code size with each compiler optimizing for size, relative to AmigaDev's gcc 6.5.0b" \
     "6.5 AmigaDev=$(common_size gcc-6.5.0b-Os-040)" \
     "6.5 bebbo=$(common_size gcc-6.5.0b-bebbo-Os-040)" \
-    "16.2-rc28=$(common_size gcc-16.2-rc28-Os-040)" \
+    "16.2-rc29=$(common_size gcc-16.2-rc29-Os-040)" \
     "vbcc=$(common_size vbcc-20260112-Os-040)" \
     "SAS/C 6.58=$(common_size sasc-6.58-Os-040)"
 
 # The releases, the application workloads apart from the memory and libc
 # groups: each chart has the releases in which one of its benchmarks moves by
-# more than 1%, and the latest.
+# more than 2%, and the latest.
 L=$R/releases/gcc-16.2
 tools/results-chart.py --lines --skip-groups=memory,libc -o results/gcc-releases-040.svg \
     -t "GCC 16.2 releases on benchwork-040, time in ms" \
@@ -56,23 +56,26 @@ tools/results-chart.py --lines --skip-groups=memory,libc -o results/gcc-releases
     "rc14=$L-rc14-O2-040.txt" "rc15=$L-rc15-O2-040.txt" "rc17=$L-rc17-O2-040.txt" \
     "rc18=$L-rc18-O2-040.txt" "rc20=$L-rc20-O2-040.txt" "rc22=$L-rc22-O2-040.txt" \
     "rc23=$L-rc23-O2-040.txt" "rc24=$L-rc24-O2-040.txt" "rc25=$L-rc25-O2-040.txt" \
-    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt"
+    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" \
+    "rc29=$L-rc29-O2-040.txt"
 tools/results-chart.py --lines --groups=memory,libc -o results/gcc-releases-memory-040.svg \
     -t "GCC 16.2 releases on benchwork-040, memory and C library benchmarks, time in ms" \
     "rc5=$L-rc5-O2-040.txt" "rc11=$L-rc11-O2-040.txt" "rc12=$L-rc12-O2-040.txt" \
-    "rc14=$L-rc14-O2-040.txt" "rc18=$L-rc18-O2-040.txt" "rc20=$L-rc20-O2-040.txt" \
+    "rc14=$L-rc14-O2-040.txt" "rc17=$L-rc17-O2-040.txt" \
+    "rc18=$L-rc18-O2-040.txt" "rc20=$L-rc20-O2-040.txt" \
     "rc22=$L-rc22-O2-040.txt" "rc24=$L-rc24-O2-040.txt" "rc25=$L-rc25-O2-040.txt" \
-    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt"
+    "rc26=$L-rc26-O2-040.txt" "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" \
+    "rc29=$L-rc29-O2-040.txt"
 # The same on the 68000.
 r000() { for r in "$@"; do echo "$r=$L-$r-000-O2-000.txt"; done; }
 # shellcheck disable=SC2046 # one word per release
 tools/results-chart.py --lines --skip-groups=memory,libc -o results/gcc-releases-000.svg \
     -t "GCC 16.2 releases on benchwork-000 on a 68000, time in ms" \
-    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27 rc28)
+    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27 rc28 rc29)
 # shellcheck disable=SC2046
 tools/results-chart.py --lines --groups=memory,libc -o results/gcc-releases-memory-000.svg \
     -t "GCC 16.2 releases on benchwork-000 on a 68000, memory and C library benchmarks, time in ms" \
-    $(r000 rc5 rc11 rc14 rc18 rc20 rc21 rc22 rc24 rc26 rc27 rc28)
+    $(r000 rc5 rc11 rc14 rc18 rc20 rc21 rc22 rc24 rc26 rc27 rc28 rc29)
 tools/results-chart.py --size-lines "$R/releases/release-sizes.txt" \
     -o results/gcc-releases-size-040.svg \
     -t "Code size in the GCC 16.2 releases, in bytes"
@@ -81,22 +84,22 @@ tools/results-chart.py --size-lines "$R/releases/release-sizes-000.txt" \
     -t "Code size in the GCC 16.2 releases, built for the 68000, in bytes"
 
 tools/results-chart.py --hide-base -o results/opt-levels-030.svg \
-    -t "GCC 16.2-rc28 optimization levels on a 68030 with cache, speed relative to -O2" \
-    -- "-O2=$G-rc28-030-O2-030-cache.txt" "-Os=$G-rc28-030-Os-030-cache.txt" \
-    "-O3=$G-rc28-030-O3-030-cache.txt" \
-    "-O2 -flto=$G-rc28-030-O2-lto-030-cache.txt"
+    -t "GCC 16.2-rc29 optimization levels on a 68030 with cache, speed relative to -O2" \
+    -- "-O2=$G-rc29-030-O2-030-cache.txt" "-Os=$G-rc29-030-Os-030-cache.txt" \
+    "-O3=$G-rc29-030-O3-030-cache.txt" \
+    "-O2 -flto=$G-rc29-030-O2-lto-030-cache.txt"
 
 tools/results-chart.py --sizes -o results/opt-levels-size-030.svg \
     -t "Code size of each optimization level relative to -O2" \
-    -- "-O2=$(size rc28-030-O2-030-cache)" "-Os=$(size rc28-030-Os-030-cache)" \
-    "-O3=$(size rc28-030-O3-030-cache)" \
-    "-O2 -flto=$(size rc28-030-O2-lto-030-cache)"
+    -- "-O2=$(size rc29-030-O2-030-cache)" "-Os=$(size rc29-030-Os-030-cache)" \
+    "-O3=$(size rc29-030-O3-030-cache)" \
+    "-O2 -flto=$(size rc29-030-O2-lto-030-cache)"
 
 tools/results-chart.py --hide-base -o results/regparm-040.svg \
-    -t "GCC 16.2-rc28 register arguments on a 68040, speed relative to stack arguments" \
-    -- "stack args=$G-rc28-base-040.txt" "-mregparm=2=$G-rc28-regparm2-040.txt" \
-    "-mregparm=4=$G-rc28-regparm4-040.txt" \
-    "-msasregparm=$G-rc28-sasregparm-040.txt"
+    -t "GCC 16.2-rc29 register arguments on a 68040, speed relative to stack arguments" \
+    -- "stack args=$G-rc29-base-040.txt" "-mregparm=2=$G-rc29-regparm2-040.txt" \
+    "-mregparm=4=$G-rc29-regparm4-040.txt" \
+    "-msasregparm=$G-rc29-sasregparm-040.txt"
 
 C=$R/runtimes
 tools/results-chart.py --hide-base -o results/runtimes-040.svg \

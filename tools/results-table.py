@@ -26,7 +26,7 @@
 #
 # The check values are compared across the files, or a column's against its
 # BASE, and a mismatch is reported on stderr, since differing output means
-# the times cannot be compared.
+# the times cannot be compared. ROUNDED lists the exceptions.
 
 import glob
 import math
@@ -41,6 +41,14 @@ ROW = re.compile(r"^([a-z][a-z0-9-]*) +(\d+) +(\d+\.\d+) +(\d+\.\d+) +(\d+\.\d+)
 # A benchmark's name and group in its struct Bench initializer.
 BENCH = re.compile(r'/\* \.name= \*/ "([^"]+)",.*?/\* \.group= \*/ GROUP_([A-Z]+)',
                    re.DOTALL)
+
+# The check values of soft-float builds that call mathieeesingbas.library, which
+# rounds some results wrongly, and the values of the builds that round
+# correctly: with an FPU, or with gcc's own functions since 16.2-rc29.
+ROUNDED = {
+    ("nfs3-project", "ce184046"): "a12e9d08",
+    ("nfs3-clip", "d025b2b2"): "b256492e",
+}
 
 
 def groups():
@@ -83,7 +91,7 @@ def parse(path, skip=(), keep=None):
             if m:
                 times[m[1]] = float(m[3])
                 rates[m[1]] = (float(m[5]), m[6])
-                checks[m[1]] = m[7]
+                checks[m[1]] = ROUNDED.get((m[1], m[7]), m[7])
             elif line.lower().startswith("geomean"):
                 printed = float(line.split()[1])
     # The geomean is recomputed from the rows rather than taken from the

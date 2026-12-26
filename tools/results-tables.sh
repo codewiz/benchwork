@@ -37,7 +37,7 @@ compilers_table() {
     local name=$1 skip=$2
     shift 2
     { tools/results-table.py --best --geomean-skip="$skip" \
-        "6.5.0b AmigaDev=$1" "6.5.0b bebbo=$2" "16.2-rc28=$3" \
+        "6.5.0b AmigaDev=$1" "6.5.0b bebbo=$2" "16.2-rc29=$3" \
         "vbcc 2026-01-12=$4" "SAS/C 6.58=$5" 2>"$T/$name.err" ||
         true; } |
         sed -E -e 's/^\| (nfs3-[a-z]+) /| \1[^cxx] /' \
@@ -49,17 +49,17 @@ compilers_table() {
 }
 compilers_table compilers "$compilers_skip" \
     "$R/gcc-6.5.0b-O2-040.txt" "$R/gcc-6.5.0b-bebbo-O2-040.txt" \
-    "$G-rc28-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt"
-sizes common-{gcc-6.5.0b-O2-040,gcc-6.5.0b-bebbo-O2-040,gcc-16.2-rc28-O2-040,vbcc-20260112-O3-040,sasc-6.58-040-040} |
+    "$G-rc29-O2-040.txt" "$R/vbcc-20260112-O3-040.txt" "$R/sasc-6.58-040-040.txt"
+sizes common-{gcc-6.5.0b-O2-040,gcc-6.5.0b-bebbo-O2-040,gcc-16.2-rc29-O2-040,vbcc-20260112-O3-040,sasc-6.58-040-040} |
     sed 's/CODE SIZE\*\*/&[^size]/' >>"$T/compilers.md"
 # SAS/C's soft-float log() is wrong, so math-trans fails too.
 compilers_table compilers-000 "$compilers_skip,math-trans" \
     "$R/gcc-6.5.0b-O2-000.txt" "$R/gcc-6.5.0b-bebbo-O2-000.txt" \
-    "$R/releases/gcc-16.2-rc28-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
+    "$R/releases/gcc-16.2-rc29-000-O2-000.txt" "$R/vbcc-20260112-O3-000.txt" \
     "$R/sasc-6.58-000-000.txt"
 tools/common-sizes-table.py --results-dir "$R" \
     "6.5.0b AmigaDev=gcc-6.5.0b-Os-040" "6.5.0b bebbo=gcc-6.5.0b-bebbo-Os-040" \
-    "16.2-rc28=gcc-16.2-rc28-Os-040" "vbcc 2026-01-12=vbcc-20260112-Os-040" \
+    "16.2-rc29=gcc-16.2-rc29-Os-040" "vbcc 2026-01-12=vbcc-20260112-Os-040" \
     "SAS/C 6.58=sasc-6.58-Os-040" >"$T/compilers-size.md"
 tools/results-splice.py results/compilers-raw.md "$T/compilers.md" "$T/compilers-000.md" \
     "$T/compilers-size.md"
@@ -76,37 +76,39 @@ tools/results-table.py --best --skip-groups=memory,libc \
     "rc20=$L-rc20-O2-040.txt" "rc22=$L-rc22-O2-040.txt" \
     "rc23=$L-rc23-O2-040.txt" "rc24=$L-rc24-O2-040.txt" \
     "rc25=$L-rc25-O2-040.txt" "rc26=$L-rc26-O2-040.txt" \
-    "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" >"$T/releases.md"
+    "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" \
+    "rc29=$L-rc29-O2-040.txt" >"$T/releases.md"
 tools/results-sizes.py --results-dir "$R/releases" \
-    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc22,rc23,rc24,rc25,rc26,rc27,rc28}-O2-040 \
+    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc22,rc23,rc24,rc25,rc26,rc27,rc28,rc29}-O2-040 \
     >>"$T/releases.md"
 tools/results-table.py --best --groups=memory,libc \
     "rc5=$L-rc5-O2-040.txt" "rc11=$L-rc11-O2-040.txt" "rc12=$L-rc12-O2-040.txt" \
-    "rc14=$L-rc14-O2-040.txt" \
+    "rc14=$L-rc14-O2-040.txt" "rc17=$L-rc17-O2-040.txt" \
     "rc18=$L-rc18-O2-040.txt" "rc20=$L-rc20-O2-040.txt" \
     "rc22=$L-rc22-O2-040.txt" "rc24=$L-rc24-O2-040.txt" \
     "rc25=$L-rc25-O2-040.txt" "rc26=$L-rc26-O2-040.txt" \
-    "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" >"$T/releases-memory.md"
+    "rc27=$L-rc27-O2-040.txt" "rc28=$L-rc28-O2-040.txt" \
+    "rc29=$L-rc29-O2-040.txt" >"$T/releases-memory.md"
 # The same on the 68000, with the releases its charts show.
 r000() { for r in "$@"; do echo "$r=$L-$r-000-O2-000.txt"; done; }
 # shellcheck disable=SC2046 # one word per release
 tools/results-table.py --best --skip-groups=memory,libc \
-    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27 rc28) \
+    $(r000 rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc21 rc22 rc24 rc25 rc26 rc27 rc28 rc29) \
     >"$T/releases-000.md"
 tools/results-sizes.py --results-dir "$R/releases" \
-    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc21,rc22,rc24,rc25,rc26,rc27,rc28}-000-O2-000 \
+    gcc-16.2-{rc5,rc11,rc12,rc14,rc17,rc18,rc20,rc21,rc22,rc24,rc25,rc26,rc27,rc28,rc29}-000-O2-000 \
     >>"$T/releases-000.md"
 # shellcheck disable=SC2046
 tools/results-table.py --best --groups=memory,libc \
-    $(r000 rc5 rc11 rc14 rc18 rc20 rc21 rc22 rc24 rc26 rc27 rc28) \
+    $(r000 rc5 rc11 rc14 rc18 rc20 rc21 rc22 rc24 rc26 rc27 rc28 rc29) \
     >"$T/releases-memory-000.md"
 # Their code sizes: the releases in which a size changes, and rc6, the first
 # that builds p96cts.
 tools/results-sizes-table.py "$R/releases/release-sizes.txt" \
-    rc5 rc6 rc11 rc12 rc14 rc17 rc22 rc23 rc24 rc25 rc26 rc27 rc28 >"$T/releases-size.md"
+    rc5 rc6 rc11 rc12 rc14 rc17 rc22 rc23 rc24 rc25 rc26 rc27 rc28 rc29 >"$T/releases-size.md"
 # The same objects built for the 68000; rc20 stands for rc19, as above.
 tools/results-sizes-table.py "$R/releases/release-sizes-000.txt" \
-    rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc22 rc23 rc24 rc25 rc26 rc27 rc28 \
+    rc5 rc11 rc12 rc14 rc17 rc18 rc20 rc22 rc23 rc24 rc25 rc26 rc27 rc28 rc29 \
     >"$T/releases-size-000.md"
 tools/results-splice.py results/gcc-releases-raw.md "$T/releases.md" \
     "$T/releases-memory.md" "$T/releases-000.md" "$T/releases-memory-000.md" \
@@ -114,34 +116,34 @@ tools/results-splice.py results/gcc-releases-raw.md "$T/releases.md" \
 
 # Optimization levels, on the 68030 with its cache.
 tools/results-table.py --best \
-    "-O2=$G-rc28-030-O2-030-cache.txt" "-Os=$G-rc28-030-Os-030-cache.txt" \
-    "-O3=$G-rc28-030-O3-030-cache.txt" \
-    "-O2 -flto=$G-rc28-030-O2-lto-030-cache.txt" |
+    "-O2=$G-rc29-030-O2-030-cache.txt" "-Os=$G-rc29-030-Os-030-cache.txt" \
+    "-O3=$G-rc29-030-O3-030-cache.txt" \
+    "-O2 -flto=$G-rc29-030-O2-lto-030-cache.txt" |
     sed 's/^| dhrystone /| dhrystone[^dhry-lto] /' >"$T/opt.md"
-sizes gcc-16.2-rc28-030-{O2,Os,O3,O2-lto}-030-cache >>"$T/opt.md"
+sizes gcc-16.2-rc29-030-{O2,Os,O3,O2-lto}-030-cache >>"$T/opt.md"
 tools/results-splice.py results/opt-levels.md "$T/opt.md"
 
 # The release binaries on a 68040, then -m68020-60 against -m68060 on a
 # 68060.
 tools/results-table.py \
-    "68000=$G-rc28-000-040.txt" "68020=$G-rc28-020-040.txt" \
-    "68020-60-FP=$G-rc28-020fp-040.txt" "68040-FP=$G-rc28-O2-040.txt" |
+    "68000=$G-rc29-000-040.txt" "68020=$G-rc29-020-040.txt" \
+    "68020-60-FP=$G-rc29-020fp-040.txt" "68040-FP=$G-rc29-O2-040.txt" |
     sed -E 's/^\| (wipeout-tris|nfs3-[a-z]+) /| \1[^softfloat] /' \
     >"$T/cpus.md"
-sizes gcc-16.2-rc28-{000,020,020fp,O2}-040 >>"$T/cpus.md"
+sizes gcc-16.2-rc29-{000,020,020fp,O2}-040 >>"$T/cpus.md"
 tools/results-table.py --best \
-    "-m68020-60 -m68881=$G-rc28-020fp-060-cache.txt" \
-    "-m68060 -m68881=$G-rc28-060fp-060-cache.txt" >"$T/060.md"
-sizes gcc-16.2-rc28-{020fp,060fp}-060-cache >>"$T/060.md"
+    "-m68020-60 -m68881=$G-rc29-020fp-060-cache.txt" \
+    "-m68060 -m68881=$G-rc29-060fp-060-cache.txt" >"$T/060.md"
+sizes gcc-16.2-rc29-{020fp,060fp}-060-cache >>"$T/060.md"
 tools/results-splice.py results/cpus.md "$T/cpus.md" "$T/060.md"
 
 # Register arguments.
 tools/results-table.py --best \
-    "stack args=$G-rc28-base-040.txt" \
-    "-mregparm=2=$G-rc28-regparm2-040.txt" \
-    "-mregparm=4=$G-rc28-regparm4-040.txt" \
-    "-msasregparm=$G-rc28-sasregparm-040.txt" >"$T/regparm.md"
-sizes gcc-16.2-rc28-{base,regparm2,regparm4,sasregparm}-040 >>"$T/regparm.md"
+    "stack args=$G-rc29-base-040.txt" \
+    "-mregparm=2=$G-rc29-regparm2-040.txt" \
+    "-mregparm=4=$G-rc29-regparm4-040.txt" \
+    "-msasregparm=$G-rc29-sasregparm-040.txt" >"$T/regparm.md"
+sizes gcc-16.2-rc29-{base,regparm2,regparm4,sasregparm}-040 >>"$T/regparm.md"
 tools/results-splice.py results/regparm.md "$T/regparm.md"
 
 # The C runtimes. Their runs are not part of regen-results.sh: they boot
@@ -153,10 +155,10 @@ sizes runtimes-{newlib,nix20,clib2} >>"$T/runtimes.md"
 # The JSON benchmarks across releases, a table each. The clib2 of rc21 and
 # rc22 hangs before printing anything, so there is no file for it.
 for b in json-parse json-print; do
-    tools/results-releases-table.py --releases rc21,rc22,rc23,rc24,rc25,rc26,rc27 --bench "$b" \
-        "newlib=$(printf "$C/json-rc%s-newlib.txt," 21 22 23 24 25 26 27 | sed 's/,$//')" \
-        "libnix=$(printf "$C/json-rc%s-nix20.txt," 21 22 23 24 25 26 27 | sed 's/,$//')" \
-        "clib2=hangs,hangs,$(printf "$C/json-rc%s-clib2.txt," 23 24 25 26 27 | sed 's/,$//')" \
+    tools/results-releases-table.py --releases "$(echo rc{21..29} | tr ' ' ,)" --bench "$b" \
+        "newlib=$(printf "$C/json-rc%s-newlib.txt," {21..29} | sed 's/,$//')" \
+        "libnix=$(printf "$C/json-rc%s-nix20.txt," {21..29} | sed 's/,$//')" \
+        "clib2=hangs,hangs,$(printf "$C/json-rc%s-clib2.txt," {23..29} | sed 's/,$//')" \
         >"$T/runtimes-$b.md"
 done
 tools/results-splice.py results/runtimes.md "$T/runtimes.md" \

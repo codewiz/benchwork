@@ -4,9 +4,11 @@
 # Rerun every measurement behind the results pages.
 #
 # Runs every build under volamos, then regenerates the tables and charts.
-# Takes about an hour. The raw results go to --results-dir, usually
-# results/raw, and the tables and charts are built from there. The prose of
-# the pages quotes numbers too: review it before committing.
+# The raw results go to --results-dir, usually results/raw, and the tables and
+# charts are built from there. The prose of the pages quotes numbers too:
+# review it before committing.
+#
+# volamos counts cycles, so several runs at once don't change the times.
 #
 # --libs-dir takes the libraries directory of an AmigaOS or AROS m68k
 # installation, such as a Workbench partition's Libs/, and volamos runs the
@@ -32,6 +34,9 @@
 #               $TOOLCHAINS/m68k-amigaos-gcc-16.2-rc20)
 #   SC          a wrapper that runs SAS/C's sc under volamos
 #               (default sc-volamos)
+#   VOLAMOS_DIR  the directory of the volamos that runs everything
+#               (default ~/amiga/volamos/0.28.0, an official release)
+#   JOBS        how many builds and runs at once (default 8)
 
 set -Eeuo pipefail
 trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
@@ -104,9 +109,34 @@ SC=${SC:-sc-volamos}
 tc=$TOOLCHAINS/m68k-amigaos-gcc
 rc18=$tc-16.2-rc18
 rc20=$tc-16.2-rc20
-rc28=$tc-16.2-rc28
+rc29=$tc-16.2-rc29
 vbcc_tc=${VBCC_TOOLCHAIN:-$rc20}
-run=(tools/bench-run.sh --results-dir "$results")
+export PATH=${VOLAMOS_DIR:-$HOME/amiga/volamos/0.28.0}:$PATH
+tools/volamos-version.sh
+
+# Start a command in the background, once fewer than JOBS are running.
+pids=()
+start() {
+    while [ "$(jobs -rp | wc -l)" -ge "${JOBS:-8}" ]; do
+        sleep 0.2
+    done
+    "$@" &
+    pids+=($!)
+}
+
+# Wait for the commands started, and fail if one of them did.
+finish() {
+    local pid
+    for pid in "${pids[@]}"; do
+        wait "$pid"
+    done
+    pids=()
+}
+
+run() { tools/bench-run.sh --results-dir "$results" "$@"; }
+
+# A run in which known benchmarks fail, and with them the run
+run_failing() { run "$@" || true; }
 
 # --fpsp: emulates the FPU instructions that the 68040 and 68060 lack, which
 # 68040.library and 68060.library do on a booted machine. volamos does it in
@@ -125,79 +155,75 @@ v040=(--clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640 "${libs[@]}")
 v040_fpsp=("${v040[@]}" --fpsp)
 v060=(--clock-mhz 50 --cpu 68060 --fpu --cache --mem-wait "13.1,9.1" "${libs[@]}")
 
-# A 16.2 release with -m68040, in a results directory
+# The 68000 has no 32-bit multiply or divide, nor an FPU. It has no cache, and
+# fast RAM has no wait states.
+v000=(--clock-mhz 7.09 --cpu 68000 "${libs[@]}")
+
+# A 16.2 release on the 68040 and on the 68000
 run_release() {
-    local dir=$1 rc=$2 args=("${v040[@]}")
+    local rc=$1 args=("${v040[@]}")
     if [ "$rc" -le 17 ]; then
         args=("${v040_fpsp[@]}")
     fi
-    tools/bench-run.sh --results-dir "$dir" "$tc-16.2-rc$rc" \
+    start tools/bench-run.sh --results-dir "$results/releases" "$tc-16.2-rc$rc" \
         "gcc-16.2-rc$rc-O2-040" "-m68040 -m68881" -O2 "${args[@]}"
+    start tools/bench-run.sh --results-dir "$results/releases" "$tc-16.2-rc$rc" \
+        "gcc-16.2-rc$rc-000-O2-000" -m68000 -O2 "${v000[@]}"
 }
 
-# gcc 6.5 and the 16.2 releases the compilers page compares it with. Unlike
-# 16.2, 6.5 uses a frame pointer by default. Its printf prints some numbers
-# wrong on the 68040, so the printf benchmark fails, and with it the run.
-"${run[@]}" "$tc-6.5-final" gcc-6.5.0b-O2-040 "-m68040 -m68881" \
-    "-O2 -fomit-frame-pointer" "${v040_fpsp[@]}" || true
-"${run[@]}" "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-040 "-m68040 -m68881" \
-    "-O2 -fomit-frame-pointer" "${v040_fpsp[@]}" || true
-for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 25 26 27 28; do
-    run_release "$results" "$rc"
-done
-
-# Every 16.2 release for the releases page, in a directory of its own: these
-# include the JSON benchmarks, which the pages above have no other column for.
-for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28; do
-    run_release "$results/releases" "$rc"
-done
-
-# The same on the 68000, soft float: the code that has no 32-bit multiply
-# or divide, nor an FPU. It has no cache, and fast RAM has no wait states.
-v000=(--clock-mhz 7.09 --cpu 68000 "${libs[@]}")
-for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28; do
-    tools/bench-run.sh --results-dir "$results/releases" "$tc-16.2-rc$rc" \
-        "gcc-16.2-rc$rc-000-O2-000" -m68000 -O2 "${v000[@]}"
-done
-
-# gcc 6.5 on the 68000, for the compilers page. The AmigaDev build
-# miscompiles x25519 for this CPU, so the benchmark fails, and with it the run.
-"${run[@]}" "$tc-6.5-final" gcc-6.5.0b-O2-000 -m68000 "-O2 -fomit-frame-pointer" \
-    "${v000[@]}" || true
-"${run[@]}" "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-000 -m68000 \
+# gcc 6.5, for the compilers page. Unlike 16.2, it uses a frame pointer by
+# default. On the 68040, its printf prints some numbers wrong. On the 68000,
+# the AmigaDev build miscompiles x25519.
+start run_failing "$tc-6.5-final" gcc-6.5.0b-O2-040 "-m68040 -m68881" \
+    "-O2 -fomit-frame-pointer" "${v040_fpsp[@]}"
+start run_failing "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-040 "-m68040 -m68881" \
+    "-O2 -fomit-frame-pointer" "${v040_fpsp[@]}"
+start run_failing "$tc-6.5-final" gcc-6.5.0b-O2-000 -m68000 \
+    "-O2 -fomit-frame-pointer" "${v000[@]}"
+start run "$tc-6.5-bebbo" gcc-6.5.0b-bebbo-O2-000 -m68000 \
     "-O2 -fomit-frame-pointer" "${v000[@]}"
 
-# The releases' code sizes, from the builds above and two other programs.
-if [ -n "$odfs" ] && [ -n "$p96cts" ]; then
-    tools/release-sizes.sh --results-dir "$results/releases" --odfs "$odfs" \
-        --p96cts "$p96cts"
-fi
+# Every 16.2 release, for the releases page
+for rc in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29; do
+    run_release "$rc"
+done
 
-# rc28's release binaries on the 68040.
-"${run[@]}" "$rc28" gcc-16.2-rc28-000-040 -m68000 -O2 "${v040_fpsp[@]}"
-"${run[@]}" "$rc28" gcc-16.2-rc28-020-040 -m68020 -O2 "${v040_fpsp[@]}"
-"${run[@]}" "$rc28" gcc-16.2-rc28-020fp-040 "-m68020-60 -m68881" -O2 "${v040[@]}"
+# rc29's release binaries on the 68040.
+start run "$rc29" gcc-16.2-rc29-000-040 -m68000 -O2 "${v040_fpsp[@]}"
+start run "$rc29" gcc-16.2-rc29-020-040 -m68020 -O2 "${v040_fpsp[@]}"
+start run "$rc29" gcc-16.2-rc29-020fp-040 "-m68020-60 -m68881" -O2 "${v040[@]}"
 
 # Optimization levels, on a 68030 with its instruction cache.
 for opt in O2 Os O3; do
-    "${run[@]}" "$rc28" "gcc-16.2-rc28-030-$opt-030-cache" "-m68030 -m68881" \
+    start run "$rc29" "gcc-16.2-rc29-030-$opt-030-cache" "-m68030 -m68881" \
         "-$opt" "${v030[@]}"
 done
-"${run[@]}" "$rc28" gcc-16.2-rc28-030-O2-lto-030-cache "-m68030 -m68881" \
+start run "$rc29" gcc-16.2-rc29-030-O2-lto-030-cache "-m68030 -m68881" \
     "-O2 -flto" "${v030[@]}"
 
 # The 68060.
-"${run[@]}" "$rc28" gcc-16.2-rc28-020fp-060-cache "-m68020-60 -m68881" -O2 \
+start run "$rc29" gcc-16.2-rc29-020fp-060-cache "-m68020-60 -m68881" -O2 \
     "${v060[@]}"
-"${run[@]}" "$rc28" gcc-16.2-rc28-060fp-060-cache "-m68060 -m68881" -O2 \
+start run "$rc29" gcc-16.2-rc29-060fp-060-cache "-m68060 -m68881" -O2 \
     "${v060[@]}"
 
 # Register arguments, two repetitions.
 for v in base: regparm2:-mregparm=2 regparm4:-mregparm=4 \
     sasregparm:-msasregparm; do
-    "${run[@]}" --repeat 2 "$rc28" "gcc-16.2-rc28-${v%%:*}-040" \
+    start run --repeat 2 "$rc29" "gcc-16.2-rc29-${v%%:*}-040" \
         "-m68040 -m68881" "-O2 ${v#*:}" "${v040[@]}"
 done
+finish
+
+# rc29's 68040 run is on the other pages too.
+cp "$results/releases/gcc-16.2-rc29-O2-040.txt" "$results/"
+cp "$results/releases/sizes/gcc-16.2-rc29-O2-040" "$results/sizes/"
+
+# The releases' code sizes, from the builds above and two other programs.
+if [ -n "$odfs" ] && [ -n "$p96cts" ]; then
+    start tools/release-sizes.sh --results-dir "$results/releases" --odfs "$odfs" \
+        --p96cts "$p96cts"
+fi
 
 # vbcc: the compiler from VBCC_TOOLCHAIN, with rc18's vc, config, headers
 # and libraries. rc18's config names the paths the tarball was built at, so
@@ -231,8 +257,8 @@ run_vbcc() {
     tools/volamos-version.sh >>"$out"
     echo "vbcc-$cpu: $(grep GEOMEAN "$out")"
 }
-run_vbcc 040 "${v040[@]}"
-run_vbcc 000 "${v000[@]}"
+start run_vbcc 040 "${v040[@]}"
+start run_vbcc 000 "${v000[@]}"
 
 # SAS/C, compiled under volamos: slow, and two jobs at most.
 rm -rf "$work"/build-sasc-0[04]0 "$work"/benchwork-sasc-0[04]0
@@ -248,11 +274,11 @@ run_sasc() {
     tools/volamos-version.sh >>"$out"
     echo "sasc-$cpu: $(grep GEOMEAN "$out")"
 }
-run_sasc 040 "${v040[@]}"
+start run_sasc 040 "${v040[@]}"
 # wipeout-tris takes 337 s, and volamos 0.25 loses 2^31 cycles, 303 s at this
 # clock, when that many pass without a library call. With --profile, it
 # counts them one instruction at a time.
-run_sasc 000 "${v000[@]}" --profile "$work/sasc-000.callgrind"
+start run_sasc 000 "${v000[@]}" --profile "$work/sasc-000.callgrind"
 
 # The same compilers optimizing for size, for the code size table of the
 # compilers page: built, not run. These vbcc and SAS/C options give the
@@ -269,30 +295,31 @@ for v in 6.5-final 6.5-bebbo; do
     build_os "gcc-$v-Os" -j"$(nproc)" CC="$tc-$v/bin/m68k-amigaos-gcc" \
         CPUFLAGS="-m68040 -m68881" OPT="-Os -fomit-frame-pointer"
 done
-build_os gcc-16.2-rc28-Os -j"$(nproc)" CC="$rc28/bin/m68k-amigaos-gcc" \
+build_os gcc-16.2-rc29-Os -j"$(nproc)" CC="$rc29/bin/m68k-amigaos-gcc" \
     CPUFLAGS="-m68040 -m68881" OPT=-Os
 build_os vbcc-Os -j"$(nproc)" CC="$rc18/bin/vc +$PWD/$work/aos68k" OPT="-O1 -size" \
     WIPEOUT_KERNEL_OPT="-O1 -size" release-040
 build_os sasc-Os -j2 CC="$SC" OPT="OPTIMIZE OPTIMIZERSIZE OPTIMIZERINLINELOCAL \
 OPTIMIZERCOMPLEXITY=8 OPTIMIZERDEPTH=8 OPTIMIZERRECURDEPTH=8" release-040
-tools/common-sizes.py --results-dir "$results" --size "$rc28/bin/m68k-amigaos-size" \
+finish
+tools/common-sizes.py --results-dir "$results" --size "$rc29/bin/m68k-amigaos-size" \
     "gcc-6.5.0b-Os-040=$work/build-gcc-6.5-final-Os" \
     "gcc-6.5.0b-bebbo-Os-040=$work/build-gcc-6.5-bebbo-Os" \
-    "gcc-16.2-rc28-Os-040=$work/build-gcc-16.2-rc28-Os" \
+    "gcc-16.2-rc29-Os-040=$work/build-gcc-16.2-rc29-Os" \
     "vbcc-20260112-Os-040=$work/build-vbcc-Os-040" \
     "sasc-6.58-Os-040=$work/build-sasc-Os-040"
 
 # The code sizes of the builds that ran.
-tools/common-sizes.py --results-dir "$results" --size "$rc28/bin/m68k-amigaos-size" \
+tools/common-sizes.py --results-dir "$results" --size "$rc29/bin/m68k-amigaos-size" \
     "gcc-6.5.0b-O2-040=$work/build-gcc-6.5.0b-O2-040" \
     "gcc-6.5.0b-bebbo-O2-040=$work/build-gcc-6.5.0b-bebbo-O2-040" \
-    "gcc-16.2-rc28-O2-040=$work/build-gcc-16.2-rc28-O2-040" \
+    "gcc-16.2-rc29-O2-040=$work/build-gcc-16.2-rc29-O2-040" \
     "vbcc-20260112-O3-040=$work/build-vbcc-040" \
     "sasc-6.58-040-040=$work/build-sasc-040"
 
 # Any failure but the known ones of vbcc and of gcc 6.5 on the 68000 would
 # make the tables lie.
-if grep -lE 'fail|changed|unknown benchmark' "$results"/*.txt |
+if grep -lE 'fail|changed|unknown benchmark' "$results"/*.txt "$results"/releases/*-rc*.txt |
     grep -vE 'vbcc|gcc-6\.5\.0b-O2-000'
 then
     echo "unexpected failures above"
